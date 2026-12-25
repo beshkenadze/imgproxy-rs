@@ -2,8 +2,10 @@ use std::io::IsTerminal;
 
 use imgproxy_base::errctx::Result;
 use imgproxy_env::{self as env, Env};
+use imgproxy_logger_syslog as syslog;
 
 use crate::Level;
+use crate::syslog::syslog_level;
 
 /// The log format.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -36,7 +38,6 @@ static IMGPROXY_LOG_LEVEL: env::Enum<Level> = env::enum_(
         ("error", Level::Error),
     ],
 );
-static IMGPROXY_SYSLOG_ENABLE: env::Bool = env::bool("IMGPROXY_SYSLOG_ENABLE");
 
 pub(crate) static IMGPROXY_FAIL_ON_DEPRECATION: env::Bool =
     env::bool("IMGPROXY_FAIL_ON_DEPRECATION");
@@ -45,6 +46,7 @@ pub(crate) static IMGPROXY_FAIL_ON_DEPRECATION: env::Bool =
 pub struct Config {
     pub level: Level,
     pub format: Format,
+    pub syslog: syslog::Config,
 }
 
 impl Default for Config {
@@ -56,6 +58,7 @@ impl Default for Config {
             } else {
                 Format::Structured
             },
+            syslog: syslog::Config::default(),
         }
     }
 }
@@ -63,25 +66,19 @@ impl Default for Config {
 impl Config {
     pub fn load_from_env(env: &Env) -> Result<Self> {
         let mut c = Self::default();
-        let mut syslog = false;
 
-        env::join([
+        let logger = env::join([
             IMGPROXY_LOG_FORMAT.parse(env, &mut c.format),
             IMGPROXY_LOG_LEVEL.parse(env, &mut c.level),
-            IMGPROXY_SYSLOG_ENABLE.parse(env, &mut syslog),
-            // Go sends the logs to syslog here; this port has no syslog hook.
-            if syslog {
-                Err(IMGPROXY_SYSLOG_ENABLE.errorf("syslog is not supported"))
-            } else {
-                Ok(())
-            },
-        ])?;
+        ]);
+        let syslog = syslog::Config::load_from_env(env, syslog_level(c.level))
+            .map(|config| c.syslog = config);
+        env::join([logger, syslog])?;
 
         Ok(c)
     }
 
-    /// Go validates only the syslog settings here.
     pub fn validate(&self) -> Result<()> {
-        Ok(())
+        self.syslog.validate()
     }
 }

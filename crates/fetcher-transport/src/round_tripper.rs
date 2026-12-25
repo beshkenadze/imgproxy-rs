@@ -3,8 +3,9 @@ use std::sync::Arc;
 use async_trait::async_trait;
 use http::{HeaderMap, Response};
 use imgproxy_base::errctx::Result;
-use imgproxy_storage::{Body, Context, Reader};
+use imgproxy_storage::{Body, Context, ObjectReader, Reader};
 
+use crate::generichttp::HttpBody;
 use crate::{Url, get_bucket_and_key};
 
 /// A GET request. A `Host` header overrides the host of the URL, like
@@ -48,5 +49,31 @@ impl RoundTripper for StorageRoundTripper {
             .await?;
 
         Ok(object.response())
+    }
+}
+
+/// A cloud storage. Go passes the context of the request to the client of the
+/// storage, so the context limits the reading of the body too.
+pub(crate) struct BoundToContext<S>(pub(crate) S);
+
+#[async_trait]
+impl<S: Reader> Reader for BoundToContext<S> {
+    async fn get_object(
+        &self,
+        ctx: &Context,
+        req_header: &HeaderMap,
+        bucket: &str,
+        key: &str,
+        query: &str,
+    ) -> Result<ObjectReader> {
+        let storage = &self.0;
+        let mut object = storage
+            .get_object(ctx, req_header, bucket, key, query)
+            .await?;
+
+        object.body = object
+            .body
+            .map(|body| Box::new(HttpBody::new(body, ctx, false)) as Body);
+        Ok(object)
     }
 }

@@ -1,0 +1,4591 @@
+[
+ {
+  "name": "default",
+  "env": null,
+  "out": {
+   "traceparent": "00-<>-<>-01",
+   "tracestate": "dd=s:1;p:<>;t.dm:-1;t.tid:<>",
+   "x-datadog-parent-id": "<>",
+   "x-datadog-sampling-priority": "1",
+   "x-datadog-tags": "_dd.p.tid=<>,_dd.p.dm=-1",
+   "x-datadog-trace-id": "<>"
+  },
+  "headers": {
+   "accept-encoding": "gzip",
+   "content-length": "3188",
+   "content-type": "application/msgpack",
+   "datadog-client-computed-top-level": "t",
+   "datadog-client-dropped-p0-spans": "0",
+   "datadog-client-dropped-p0-traces": "0",
+   "datadog-meta-lang": "go",
+   "datadog-meta-lang-interpreter": "gc-arm64-darwin",
+   "datadog-meta-lang-version": "1.27.4",
+   "datadog-meta-tracer-version": "v2.12.0",
+   "idempotency-key": "62c096b016a8039b56aeb6093f207ca9",
+   "user-agent": "Go-http-client/1.1",
+   "x-datadog-trace-count": "1"
+  },
+  "traces": [
+   [
+    {
+     "duration": 717000,
+     "error": 0,
+     "meta": {
+      "_dd.p.dm": "-1",
+      "_dd.p.tid": "6b2e3f7d00000000",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "e11d2c58-bc15-46b9-941b-22c63156277c",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.agent_psr": 1,
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": 1,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7213
+     },
+     "name": "request",
+     "parent_id": 0,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 7067995760601803016,
+     "start": 1798193021170636000,
+     "trace_id": 7067995760601803016,
+     "type": "web"
+    },
+    {
+     "duration": 477000,
+     "error": 1,
+     "meta": {
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "e11d2c58-bc15-46b9-941b-22c63156277c",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 1,
+      "process_id": 7213
+     },
+     "name": "downloading_image",
+     "parent_id": 7067995760601803016,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 9074559036703455578,
+     "start": 1798193021170835000,
+     "trace_id": 7067995760601803016,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "settings",
+  "env": {
+   "DD_ENV": "prod",
+   "DD_EXTERNAL_ENV": "it-false",
+   "DD_GIT_REPOSITORY_URL": "https://user:pass@example.com/repo.git",
+   "DD_SERVICE": "my-service",
+   "DD_TAGS": "team:img,git.commit.sha:abc,http.method:over, empty",
+   "DD_TRACE_SOURCE_HOSTNAME": "host1",
+   "DD_TRACE_SPAN_ATTRIBUTE_SCHEMA": "v1",
+   "DD_VERSION": "ignored"
+  },
+  "out": {
+   "traceparent": "00-<>-<>-01",
+   "tracestate": "dd=s:1;p:<>;t.tid:<>;t.dm:-1",
+   "x-datadog-parent-id": "<>",
+   "x-datadog-sampling-priority": "1",
+   "x-datadog-tags": "_dd.p.dm=-1,_dd.p.tid=<>",
+   "x-datadog-trace-id": "<>"
+  },
+  "headers": {
+   "accept-encoding": "gzip",
+   "content-length": "3373",
+   "content-type": "application/msgpack",
+   "datadog-client-computed-top-level": "t",
+   "datadog-client-dropped-p0-spans": "0",
+   "datadog-client-dropped-p0-traces": "0",
+   "datadog-external-env": "it-false",
+   "datadog-meta-lang": "go",
+   "datadog-meta-lang-interpreter": "gc-arm64-darwin",
+   "datadog-meta-lang-version": "1.27.4",
+   "datadog-meta-tracer-version": "v2.12.0",
+   "idempotency-key": "3eca36f51ce35385c3fcffcd911015a1",
+   "user-agent": "Go-http-client/1.1",
+   "x-datadog-trace-count": "1"
+  },
+  "traces": [
+   [
+    {
+     "duration": 8461000,
+     "error": 0,
+     "meta": {
+      "_dd.git.commit.sha": "abc",
+      "_dd.git.repository_url": "https://example.com/repo.git",
+      "_dd.hostname": "host1",
+      "_dd.p.dm": "-1",
+      "_dd.p.tid": "6b2e3f7d00000000",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "empty": "",
+      "env": "prod",
+      "http.method": "over",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "66f81063-8052-413c-aba3-b4161923f405",
+      "team": "img",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.agent_psr": 1,
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 1,
+      "_sampling_priority_v1": 1,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7232
+     },
+     "name": "request",
+     "parent_id": 0,
+     "resource": "request",
+     "service": "my-service",
+     "span_id": 1421247608938448926,
+     "start": 1798193021596208000,
+     "trace_id": 1421247608938448926,
+     "type": "web"
+    },
+    {
+     "duration": 7603000,
+     "error": 1,
+     "meta": {
+      "_dd.hostname": "host1",
+      "empty": "",
+      "env": "prod",
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "http.method": "over",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "66f81063-8052-413c-aba3-b4161923f405",
+      "team": "img",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 1,
+      "process_id": 7232
+     },
+     "name": "downloading_image",
+     "parent_id": 1421247608938448926,
+     "resource": "downloading_image",
+     "service": "my-service",
+     "span_id": 2325688552600462373,
+     "start": 1798193021596235000,
+     "trace_id": 1421247608938448926,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "service from tags",
+  "env": {
+   "DD_TAGS": "service:other env:dev version:3"
+  },
+  "out": {
+   "traceparent": "00-<>-<>-01",
+   "tracestate": "dd=s:1;p:<>;t.dm:-1;t.tid:<>",
+   "x-datadog-parent-id": "<>",
+   "x-datadog-sampling-priority": "1",
+   "x-datadog-tags": "_dd.p.dm=-1,_dd.p.tid=<>",
+   "x-datadog-trace-id": "<>"
+  },
+  "traces": [
+   [
+    {
+     "duration": 539000,
+     "error": 0,
+     "meta": {
+      "_dd.p.dm": "-1",
+      "_dd.p.tid": "6b2e3f7d00000000",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "env": "dev",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "0320e5c7-544f-4939-adf4-f5e9bbe06a89",
+      "service": "other",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.agent_psr": 1,
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": 1,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7236
+     },
+     "name": "request",
+     "parent_id": 0,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 789267662757462010,
+     "start": 1798193021853751000,
+     "trace_id": 789267662757462010,
+     "type": "web"
+    },
+    {
+     "duration": 144000,
+     "error": 1,
+     "meta": {
+      "env": "dev",
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "0320e5c7-544f-4939-adf4-f5e9bbe06a89",
+      "service": "other",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 1,
+      "process_id": 7236
+     },
+     "name": "downloading_image",
+     "parent_id": 789267662757462010,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 2917195153461399068,
+     "start": 1798193021854111000,
+     "trace_id": 789267662757462010,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "service mapping",
+  "env": {
+   "DD_SERVICE_MAPPING": "imgproxy:mapped,a:b"
+  },
+  "out": {
+   "traceparent": "00-<>-<>-01",
+   "tracestate": "dd=s:1;p:<>;t.dm:-1;t.tid:<>",
+   "x-datadog-parent-id": "<>",
+   "x-datadog-sampling-priority": "1",
+   "x-datadog-tags": "_dd.p.dm=-1,_dd.p.tid=<>",
+   "x-datadog-trace-id": "<>"
+  },
+  "traces": [
+   [
+    {
+     "duration": 231000,
+     "error": 0,
+     "meta": {
+      "_dd.base_service": "imgproxy",
+      "_dd.p.dm": "-1",
+      "_dd.p.tid": "6b2e3f7e00000000",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.svc_src": "opt.mapping",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "babd2434-a784-4c50-a591-12f8138acf57",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.agent_psr": 1,
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": 1,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7237
+     },
+     "name": "request",
+     "parent_id": 0,
+     "resource": "request",
+     "service": "mapped",
+     "span_id": 7305450651023380470,
+     "start": 1798193022182989000,
+     "trace_id": 7305450651023380470,
+     "type": "web"
+    },
+    {
+     "duration": 84000,
+     "error": 1,
+     "meta": {
+      "_dd.base_service": "imgproxy",
+      "_dd.svc_src": "opt.mapping",
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "babd2434-a784-4c50-a591-12f8138acf57"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 1,
+      "process_id": 7237
+     },
+     "name": "downloading_image",
+     "parent_id": 7305450651023380470,
+     "resource": "downloading_image",
+     "service": "mapped",
+     "span_id": 6656121227065810273,
+     "start": 1798193022183029000,
+     "trace_id": 7305450651023380470,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "opentelemetry names",
+  "env": {
+   "OTEL_PROPAGATORS": "b3multi,datadog",
+   "OTEL_RESOURCE_ATTRIBUTES": "deployment.environment.name=stage,service.version=2,k=v",
+   "OTEL_SERVICE_NAME": "ignored",
+   "OTEL_TRACES_SAMPLER": "traceidratio",
+   "OTEL_TRACES_SAMPLER_ARG": "0"
+  },
+  "out": {
+   "x-b3-sampled": "0",
+   "x-b3-spanid": "<>",
+   "x-b3-traceid": "<>",
+   "x-datadog-parent-id": "<>",
+   "x-datadog-sampling-priority": "-1",
+   "x-datadog-tags": "_dd.p.tid=<>",
+   "x-datadog-trace-id": "<>"
+  },
+  "traces": [
+   [
+    {
+     "duration": 132000,
+     "error": 0,
+     "meta": {
+      "_dd.p.ksr": "0",
+      "_dd.p.tid": "6b2e3f7e00000000",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "env": "stage",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "k": "v",
+      "language": "go",
+      "runtime-id": "6476df58-32b4-45d9-b842-8341e4e9f13b",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.profiling.enabled": 0,
+      "_dd.rule_psr": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": -1,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7239
+     },
+     "name": "request",
+     "parent_id": 0,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 5229055096105814346,
+     "start": 1798193022474842000,
+     "trace_id": 5229055096105814346,
+     "type": "web"
+    },
+    {
+     "duration": 83000,
+     "error": 1,
+     "meta": {
+      "env": "stage",
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "k": "v",
+      "language": "go",
+      "runtime-id": "6476df58-32b4-45d9-b842-8341e4e9f13b",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": -1,
+      "process_id": 7239
+     },
+     "name": "downloading_image",
+     "parent_id": 5229055096105814346,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 3938750677807089082,
+     "start": 1798193022474869000,
+     "trace_id": 5229055096105814346,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "no process tags",
+  "env": {
+   "DD_EXPERIMENTAL_PROPAGATE_PROCESS_TAGS_ENABLED": "false",
+   "DD_GIT_COMMIT_SHA": "abc",
+   "DD_TRACE_128_BIT_TRACEID_GENERATION_ENABLED": "false",
+   "DD_TRACE_GIT_METADATA_ENABLED": "false"
+  },
+  "out": {
+   "traceparent": "00-<>-<>-01",
+   "tracestate": "dd=s:1;p:<>;t.dm:-1",
+   "x-datadog-parent-id": "<>",
+   "x-datadog-sampling-priority": "1",
+   "x-datadog-tags": "_dd.p.dm=-1",
+   "x-datadog-trace-id": "<>"
+  },
+  "traces": [
+   [
+    {
+     "duration": 114000,
+     "error": 0,
+     "meta": {
+      "_dd.p.dm": "-1",
+      "_dd.sdk.otlp_export": "false",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "521c9d25-3569-4430-af4e-0ac8fc8492a5",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.agent_psr": 1,
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": 1,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7240
+     },
+     "name": "request",
+     "parent_id": 0,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 1080603584409027552,
+     "start": 1798193022766451000,
+     "trace_id": 1080603584409027552,
+     "type": "web"
+    },
+    {
+     "duration": 70000,
+     "error": 1,
+     "meta": {
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "521c9d25-3569-4430-af4e-0ac8fc8492a5",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 1,
+      "process_id": 7240
+     },
+     "name": "downloading_image",
+     "parent_id": 1080603584409027552,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 2835430351766809802,
+     "start": 1798193022766479000,
+     "trace_id": 1080603584409027552,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "peer service",
+  "env": {
+   "DD_TAGS": "peer.service:db",
+   "DD_TRACE_PEER_SERVICE_MAPPING": "db:database,x:y"
+  },
+  "out": {
+   "traceparent": "00-<>-<>-01",
+   "tracestate": "dd=s:1;p:<>;t.dm:-1;t.tid:<>",
+   "x-datadog-parent-id": "<>",
+   "x-datadog-sampling-priority": "1",
+   "x-datadog-tags": "_dd.p.dm=-1,_dd.p.tid=<>",
+   "x-datadog-trace-id": "<>"
+  },
+  "traces": [
+   [
+    {
+     "duration": 122000,
+     "error": 0,
+     "meta": {
+      "_dd.p.dm": "-1",
+      "_dd.p.tid": "6b2e3f7f00000000",
+      "_dd.peer.service.remapped_from": "db",
+      "_dd.peer.service.source": "peer.service",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "peer.service": "database",
+      "runtime-id": "963994cd-df4d-4ab9-82bc-f2c69603d0c0",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.agent_psr": 1,
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": 1,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7241
+     },
+     "name": "request",
+     "parent_id": 0,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 7588198925004126658,
+     "start": 1798193023079923000,
+     "trace_id": 7588198925004126658,
+     "type": "web"
+    },
+    {
+     "duration": 75000,
+     "error": 1,
+     "meta": {
+      "_dd.peer.service.remapped_from": "db",
+      "_dd.peer.service.source": "peer.service",
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "peer.service": "database",
+      "runtime-id": "963994cd-df4d-4ab9-82bc-f2c69603d0c0",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 1,
+      "process_id": 7241
+     },
+     "name": "downloading_image",
+     "parent_id": 7588198925004126658,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 4639676764797392563,
+     "start": 1798193023079951000,
+     "trace_id": 7588198925004126658,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "peer service not mapped",
+  "env": {
+   "DD_TAGS": "peer.service:db",
+   "DD_TRACE_PEER_SERVICE_MAPPING": "x:y"
+  },
+  "out": {
+   "traceparent": "00-<>-<>-01",
+   "tracestate": "dd=s:1;p:<>;t.dm:-1;t.tid:<>",
+   "x-datadog-parent-id": "<>",
+   "x-datadog-sampling-priority": "1",
+   "x-datadog-tags": "_dd.p.dm=-1,_dd.p.tid=<>",
+   "x-datadog-trace-id": "<>"
+  },
+  "traces": [
+   [
+    {
+     "duration": 138000,
+     "error": 0,
+     "meta": {
+      "_dd.p.dm": "-1",
+      "_dd.p.tid": "6b2e3f7f00000000",
+      "_dd.peer.service.source": "peer.service",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "peer.service": "db",
+      "runtime-id": "9d975979-54cc-412f-8f33-b18c7ffbb71d",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.agent_psr": 1,
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": 1,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7247
+     },
+     "name": "request",
+     "parent_id": 0,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 2957831394109273484,
+     "start": 1798193023342795000,
+     "trace_id": 2957831394109273484,
+     "type": "web"
+    },
+    {
+     "duration": 83000,
+     "error": 1,
+     "meta": {
+      "_dd.peer.service.source": "peer.service",
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "peer.service": "db",
+      "runtime-id": "9d975979-54cc-412f-8f33-b18c7ffbb71d",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 1,
+      "process_id": 7247
+     },
+     "name": "downloading_image",
+     "parent_id": 2957831394109273484,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 8220698234280818759,
+     "start": 1798193023342829000,
+     "trace_id": 2957831394109273484,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "git",
+  "env": {
+   "DD_GIT_COMMIT_SHA": "abc",
+   "DD_TAGS": "git.commit.sha:over,git.repository_url:git@example.com:a/b.git,go_path:x"
+  },
+  "out": {
+   "traceparent": "00-<>-<>-01",
+   "tracestate": "dd=s:1;p:<>;t.dm:-1;t.tid:<>",
+   "x-datadog-parent-id": "<>",
+   "x-datadog-sampling-priority": "1",
+   "x-datadog-tags": "_dd.p.dm=-1,_dd.p.tid=<>",
+   "x-datadog-trace-id": "<>"
+  },
+  "traces": [
+   [
+    {
+     "duration": 118000,
+     "error": 0,
+     "meta": {
+      "_dd.git.commit.sha": "abc",
+      "_dd.git.repository_url": "git@example.com:a/b.git",
+      "_dd.go_path": "x",
+      "_dd.p.dm": "-1",
+      "_dd.p.tid": "6b2e3f7f00000000",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "aee3e208-e1ff-41e3-bec4-c1e19f4b6688",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.agent_psr": 1,
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": 1,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7248
+     },
+     "name": "request",
+     "parent_id": 0,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 8860061396339685707,
+     "start": 1798193023593992000,
+     "trace_id": 8860061396339685707,
+     "type": "web"
+    },
+    {
+     "duration": 70000,
+     "error": 1,
+     "meta": {
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "aee3e208-e1ff-41e3-bec4-c1e19f4b6688",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 1,
+      "process_id": 7248
+     },
+     "name": "downloading_image",
+     "parent_id": 8860061396339685707,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 4723792027482489380,
+     "start": 1798193023594022000,
+     "trace_id": 8860061396339685707,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "sample rate 1",
+  "env": {
+   "DD_TRACE_SAMPLE_RATE": "1"
+  },
+  "out": {
+   "traceparent": "00-<>-<>-01",
+   "tracestate": "dd=s:2;p:<>;t.dm:-3;t.tid:<>,ot=rv:<>;th:0",
+   "x-datadog-parent-id": "<>",
+   "x-datadog-sampling-priority": "2",
+   "x-datadog-tags": "_dd.p.dm=-3,_dd.p.tid=<>",
+   "x-datadog-trace-id": "<>"
+  },
+  "traces": [
+   [
+    {
+     "duration": 134000,
+     "error": 0,
+     "meta": {
+      "_dd.p.dm": "-3",
+      "_dd.p.ksr": "1",
+      "_dd.p.tid": "6b2e3f7f00000000",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "8c6baa32-4e64-4c58-b621-37fda37dc4bf",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.limit_psr": 1,
+      "_dd.profiling.enabled": 0,
+      "_dd.rule_psr": 1,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": 2,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7256
+     },
+     "name": "request",
+     "parent_id": 0,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 5780258214950741507,
+     "start": 1798193023868001000,
+     "trace_id": 5780258214950741507,
+     "type": "web"
+    },
+    {
+     "duration": 76000,
+     "error": 1,
+     "meta": {
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "8c6baa32-4e64-4c58-b621-37fda37dc4bf",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 2,
+      "process_id": 7256
+     },
+     "name": "downloading_image",
+     "parent_id": 5780258214950741507,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 8983070603217646316,
+     "start": 1798193023868042000,
+     "trace_id": 5780258214950741507,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "sample rate 0",
+  "env": {
+   "DD_TRACE_SAMPLE_RATE": "0"
+  },
+  "out": {
+   "traceparent": "00-<>-<>-00",
+   "tracestate": "dd=s:-1;p:<>;t.tid:<>",
+   "x-datadog-parent-id": "<>",
+   "x-datadog-sampling-priority": "-1",
+   "x-datadog-tags": "_dd.p.tid=<>",
+   "x-datadog-trace-id": "<>"
+  },
+  "traces": [
+   [
+    {
+     "duration": 519000,
+     "error": 0,
+     "meta": {
+      "_dd.p.ksr": "0",
+      "_dd.p.tid": "6b2e3f8000000000",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "842da0d1-58d8-4fd6-a7e0-68ee38d56c9b",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.profiling.enabled": 0,
+      "_dd.rule_psr": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": -1,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7257
+     },
+     "name": "request",
+     "parent_id": 0,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 7660963976364903687,
+     "start": 1798193024198656000,
+     "trace_id": 7660963976364903687,
+     "type": "web"
+    },
+    {
+     "duration": 111000,
+     "error": 1,
+     "meta": {
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "842da0d1-58d8-4fd6-a7e0-68ee38d56c9b",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": -1,
+      "process_id": 7257
+     },
+     "name": "downloading_image",
+     "parent_id": 7660963976364903687,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 7886276689319241406,
+     "start": 1798193024198692000,
+     "trace_id": 7660963976364903687,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "bad sample rate",
+  "env": {
+   "DD_TRACE_SAMPLE_RATE": "2"
+  },
+  "out": {
+   "traceparent": "00-<>-<>-01",
+   "tracestate": "dd=s:1;p:<>;t.dm:-1;t.tid:<>",
+   "x-datadog-parent-id": "<>",
+   "x-datadog-sampling-priority": "1",
+   "x-datadog-tags": "_dd.p.dm=-1,_dd.p.tid=<>",
+   "x-datadog-trace-id": "<>"
+  },
+  "traces": [
+   [
+    {
+     "duration": 390000,
+     "error": 0,
+     "meta": {
+      "_dd.p.dm": "-1",
+      "_dd.p.tid": "6b2e3f8000000000",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "8d8049fd-40ac-4668-b93e-c73410a60617",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.agent_psr": 1,
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": 1,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7261
+     },
+     "name": "request",
+     "parent_id": 0,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 2773613012174379450,
+     "start": 1798193024510522000,
+     "trace_id": 2773613012174379450,
+     "type": "web"
+    },
+    {
+     "duration": 294000,
+     "error": 1,
+     "meta": {
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "8d8049fd-40ac-4668-b93e-c73410a60617",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 1,
+      "process_id": 7261
+     },
+     "name": "downloading_image",
+     "parent_id": 2773613012174379450,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 7969381302919713233,
+     "start": 1798193024510592000,
+     "trace_id": 2773613012174379450,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "rate limit",
+  "env": {
+   "DD_TRACE_RATE_LIMIT": "0",
+   "DD_TRACE_SAMPLE_RATE": "1"
+  },
+  "out": {
+   "traceparent": "00-<>-<>-00",
+   "tracestate": "dd=s:-1;p:<>;t.tid:<>",
+   "x-datadog-parent-id": "<>",
+   "x-datadog-sampling-priority": "-1",
+   "x-datadog-tags": "_dd.p.tid=<>",
+   "x-datadog-trace-id": "<>"
+  },
+  "traces": [
+   [
+    {
+     "duration": 133000,
+     "error": 0,
+     "meta": {
+      "_dd.p.ksr": "1",
+      "_dd.p.tid": "6b2e3f8100000000",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "04be8c8d-447c-4393-a0d4-fbb02ab67996",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.limit_psr": 0,
+      "_dd.profiling.enabled": 0,
+      "_dd.rule_psr": 1,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": -1,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7263
+     },
+     "name": "request",
+     "parent_id": 0,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 2891226343808410817,
+     "start": 1798193025094470000,
+     "trace_id": 2891226343808410817,
+     "type": "web"
+    },
+    {
+     "duration": 77000,
+     "error": 1,
+     "meta": {
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "04be8c8d-447c-4393-a0d4-fbb02ab67996",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": -1,
+      "process_id": 7263
+     },
+     "name": "downloading_image",
+     "parent_id": 2891226343808410817,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 3963205225732949880,
+     "start": 1798193025094509000,
+     "trace_id": 2891226343808410817,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "disabled",
+  "env": {
+   "DD_TRACE_ENABLED": "false"
+  },
+  "traces": []
+ },
+ {
+  "name": "tags length",
+  "env": {
+   "DD_TRACE_X_DATADOG_TAGS_MAX_LENGTH": "20"
+  },
+  "out": {
+   "traceparent": "00-<>-<>-01",
+   "tracestate": "dd=s:1;p:<>;t.dm:-1;t.tid:<>",
+   "x-datadog-parent-id": "<>",
+   "x-datadog-sampling-priority": "1",
+   "x-datadog-trace-id": "<>"
+  },
+  "traces": [
+   [
+    {
+     "duration": 294000,
+     "error": 0,
+     "meta": {
+      "_dd.p.dm": "-1",
+      "_dd.p.tid": "6b2e3f8100000000",
+      "_dd.propagation_error": "inject_max_size",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "575444e4-324d-42c5-964c-73c6cca29308",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.agent_psr": 1,
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": 1,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7272
+     },
+     "name": "request",
+     "parent_id": 0,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 750422593770667691,
+     "start": 1798193025585105000,
+     "trace_id": 750422593770667691,
+     "type": "web"
+    },
+    {
+     "duration": 243000,
+     "error": 1,
+     "meta": {
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "575444e4-324d-42c5-964c-73c6cca29308",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 1,
+      "process_id": 7272
+     },
+     "name": "downloading_image",
+     "parent_id": 750422593770667691,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 7664866471502689401,
+     "start": 1798193025585137000,
+     "trace_id": 750422593770667691,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "datadog",
+  "env": null,
+  "in": {
+   "x-datadog-origin": "synthetics",
+   "x-datadog-parent-id": "13235353014750950193",
+   "x-datadog-sampling-priority": "2",
+   "x-datadog-tags": "_dd.p.dm=-4,_dd.p.tid=0af7651916cd43dd,_dd.p.usr.id=a=b",
+   "x-datadog-trace-id": "9532127138774266268"
+  },
+  "out": {
+   "traceparent": "00-<>-<>-01",
+   "tracestate": "dd=s:2;o:synthetics;p:<>;t.tid:0af7651916cd43dd;t.usr.id:a~b;t.dm:-4",
+   "x-datadog-origin": "synthetics",
+   "x-datadog-parent-id": "<>",
+   "x-datadog-sampling-priority": "2",
+   "x-datadog-tags": "_dd.p.dm=-4,_dd.p.tid=0af7651916cd43dd,_dd.p.usr.id=a=b",
+   "x-datadog-trace-id": "9532127138774266268"
+  },
+  "traces": [
+   [
+    {
+     "duration": 28214000,
+     "error": 0,
+     "meta": {
+      "_dd.origin": "synthetics",
+      "_dd.p.dm": "-4",
+      "_dd.p.tid": "0af7651916cd43dd",
+      "_dd.p.usr.id": "a=b",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "860564f2-ff49-4d3e-a2b8-1481cb20cf42",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": 2,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7278
+     },
+     "name": "request",
+     "parent_id": 13235353014750950193,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 3580512346278435158,
+     "start": 1798193026271341000,
+     "trace_id": 9532127138774266268,
+     "type": "web"
+    },
+    {
+     "duration": 28112000,
+     "error": 1,
+     "meta": {
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "860564f2-ff49-4d3e-a2b8-1481cb20cf42",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 2,
+      "process_id": 7278
+     },
+     "name": "downloading_image",
+     "parent_id": 3580512346278435158,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 8516755749105234179,
+     "start": 1798193026271375000,
+     "trace_id": 9532127138774266268,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "datadog 64 bit",
+  "env": null,
+  "in": {
+   "x-datadog-parent-id": "13235353014750950193",
+   "x-datadog-sampling-priority": "-1",
+   "x-datadog-trace-id": "9532127138774266268"
+  },
+  "out": {
+   "traceparent": "00-<>-<>-00",
+   "tracestate": "dd=s:-1;p:<>",
+   "x-datadog-parent-id": "<>",
+   "x-datadog-sampling-priority": "-1",
+   "x-datadog-trace-id": "9532127138774266268"
+  },
+  "traces": [
+   [
+    {
+     "duration": 500000,
+     "error": 0,
+     "meta": {
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "adb31888-9bf7-47ff-bdc4-18d85109034a",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": -1,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7293
+     },
+     "name": "request",
+     "parent_id": 13235353014750950193,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 5502347458067650645,
+     "start": 1798193026629853000,
+     "trace_id": 9532127138774266268,
+     "type": "web"
+    },
+    {
+     "duration": 223000,
+     "error": 1,
+     "meta": {
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "adb31888-9bf7-47ff-bdc4-18d85109034a",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": -1,
+      "process_id": 7293
+     },
+     "name": "downloading_image",
+     "parent_id": 5502347458067650645,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 87004963339100779,
+     "start": 1798193026629901000,
+     "trace_id": 9532127138774266268,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "datadog no priority",
+  "env": null,
+  "in": {
+   "x-datadog-parent-id": "13235353014750950193",
+   "x-datadog-tags": "bad",
+   "x-datadog-trace-id": "-1"
+  },
+  "out": {
+   "traceparent": "00-<>-<>-01",
+   "tracestate": "dd=s:1;p:<>;t.dm:-1",
+   "x-datadog-parent-id": "<>",
+   "x-datadog-sampling-priority": "1",
+   "x-datadog-tags": "_dd.p.dm=-1",
+   "x-datadog-trace-id": "<>"
+  },
+  "traces": [
+   [
+    {
+     "duration": 132000,
+     "error": 0,
+     "meta": {
+      "_dd.p.dm": "-1",
+      "_dd.propagation_error": "decoding_error",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "09d5293d-db24-4f2b-a901-3af9bb3189d9",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.agent_psr": 1,
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": 1,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7296
+     },
+     "name": "request",
+     "parent_id": 13235353014750950193,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 2855216173652040677,
+     "start": 1798193027014556000,
+     "trace_id": 18446744073709551615,
+     "type": "web"
+    },
+    {
+     "duration": 80000,
+     "error": 1,
+     "meta": {
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "09d5293d-db24-4f2b-a901-3af9bb3189d9",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 1,
+      "process_id": 7296
+     },
+     "name": "downloading_image",
+     "parent_id": 2855216173652040677,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 2361617223995692198,
+     "start": 1798193027014588000,
+     "trace_id": 18446744073709551615,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "datadog bad id",
+  "env": null,
+  "in": {
+   "traceparent": "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01",
+   "x-datadog-parent-id": "13235353014750950193",
+   "x-datadog-trace-id": "x"
+  },
+  "out": {
+   "traceparent": "00-<>-<>-01",
+   "tracestate": "dd=s:1;p:<>;t.dm:-1;t.tid:<>",
+   "x-datadog-parent-id": "<>",
+   "x-datadog-sampling-priority": "1",
+   "x-datadog-tags": "_dd.p.dm=-1,_dd.p.tid=<>",
+   "x-datadog-trace-id": "<>"
+  },
+  "traces": [
+   [
+    {
+     "duration": 167000,
+     "error": 0,
+     "meta": {
+      "_dd.p.dm": "-1",
+      "_dd.p.tid": "6b2e3f8300000000",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "e6c9f57e-016c-476e-9ca6-6624dfe67468",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.agent_psr": 1,
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": 1,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7299
+     },
+     "name": "request",
+     "parent_id": 0,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 8953466886750866813,
+     "start": 1798193027444076000,
+     "trace_id": 8953466886750866813,
+     "type": "web"
+    },
+    {
+     "duration": 78000,
+     "error": 1,
+     "meta": {
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "e6c9f57e-016c-476e-9ca6-6624dfe67468",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 1,
+      "process_id": 7299
+     },
+     "name": "downloading_image",
+     "parent_id": 8953466886750866813,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 4571602710756442286,
+     "start": 1798193027444148000,
+     "trace_id": 8953466886750866813,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "datadog bad tid",
+  "env": null,
+  "in": {
+   "x-datadog-origin": "synthetics",
+   "x-datadog-parent-id": "13235353014750950193",
+   "x-datadog-sampling-priority": "2",
+   "x-datadog-tags": "_dd.p.tid=0AF,_dd.p.x=é",
+   "x-datadog-trace-id": "9532127138774266268"
+  },
+  "out": {
+   "traceparent": "00-<>-<>-01",
+   "tracestate": "dd=s:2;o:synthetics;p:<>;t.x:_",
+   "x-datadog-origin": "synthetics",
+   "x-datadog-parent-id": "<>",
+   "x-datadog-sampling-priority": "2",
+   "x-datadog-trace-id": "9532127138774266268"
+  },
+  "traces": [
+   [
+    {
+     "duration": 193000,
+     "error": 0,
+     "meta": {
+      "_dd.origin": "synthetics",
+      "_dd.p.x": "é",
+      "_dd.propagation_error": "encoding_error",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "e55dd590-14c7-4e25-82d4-da34e1efe4d1",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": 2,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7304
+     },
+     "name": "request",
+     "parent_id": 13235353014750950193,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 8434336045434300166,
+     "start": 1798193027643185000,
+     "trace_id": 9532127138774266268,
+     "type": "web"
+    },
+    {
+     "duration": 153000,
+     "error": 1,
+     "meta": {
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "e55dd590-14c7-4e25-82d4-da34e1efe4d1",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 2,
+      "process_id": 7304
+     },
+     "name": "downloading_image",
+     "parent_id": 8434336045434300166,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 3114154160300014132,
+     "start": 1798193027643207000,
+     "trace_id": 9532127138774266268,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "datadog long tags",
+  "env": null,
+  "in": {
+   "x-datadog-origin": "synthetics",
+   "x-datadog-parent-id": "13235353014750950193",
+   "x-datadog-sampling-priority": "2",
+   "x-datadog-tags": "_dd.p.x=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "x-datadog-trace-id": "9532127138774266268"
+  },
+  "out": {
+   "traceparent": "00-<>-<>-01",
+   "tracestate": "dd=s:2;o:synthetics;p:<>",
+   "x-datadog-origin": "synthetics",
+   "x-datadog-parent-id": "<>",
+   "x-datadog-sampling-priority": "2",
+   "x-datadog-trace-id": "9532127138774266268"
+  },
+  "traces": [
+   [
+    {
+     "duration": 101000,
+     "error": 0,
+     "meta": {
+      "_dd.origin": "synthetics",
+      "_dd.propagation_error": "extract_max_size",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "da5edded-4b1e-477f-b597-fe468c300d5a",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": 2,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7306
+     },
+     "name": "request",
+     "parent_id": 13235353014750950193,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 4846826166245133188,
+     "start": 1798193027830064000,
+     "trace_id": 9532127138774266268,
+     "type": "web"
+    },
+    {
+     "duration": 61000,
+     "error": 1,
+     "meta": {
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "da5edded-4b1e-477f-b597-fe468c300d5a",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 2,
+      "process_id": 7306
+     },
+     "name": "downloading_image",
+     "parent_id": 4846826166245133188,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 6892888031853643915,
+     "start": 1798193027830087000,
+     "trace_id": 9532127138774266268,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "datadog header names in tags",
+  "env": null,
+  "in": {
+   "x-datadog-origin": "synthetics",
+   "x-datadog-parent-id": "13235353014750950193",
+   "x-datadog-sampling-priority": "2",
+   "x-datadog-tags": "traceparent=abc,tracestate=a=b,_dd.p.x=y",
+   "x-datadog-trace-id": "9532127138774266268"
+  },
+  "out": {
+   "traceparent": "00-<>-<>-01",
+   "tracestate": "dd=s:2;o:synthetics;p:<>;t.x:y,a=b",
+   "x-datadog-origin": "synthetics",
+   "x-datadog-parent-id": "<>",
+   "x-datadog-sampling-priority": "2",
+   "x-datadog-tags": "_dd.p.x=y",
+   "x-datadog-trace-id": "9532127138774266268"
+  },
+  "traces": [
+   [
+    {
+     "duration": 125000,
+     "error": 0,
+     "meta": {
+      "_dd.origin": "synthetics",
+      "_dd.p.x": "y",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "4103ebae-3361-4608-9cad-9f3c868912bc",
+      "traceparent": "abc",
+      "tracestate": "a=b",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": 2,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7308
+     },
+     "name": "request",
+     "parent_id": 13235353014750950193,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 5553672228374030975,
+     "start": 1798193028005593000,
+     "trace_id": 9532127138774266268,
+     "type": "web"
+    },
+    {
+     "duration": 82000,
+     "error": 1,
+     "meta": {
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "4103ebae-3361-4608-9cad-9f3c868912bc",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 2,
+      "process_id": 7308
+     },
+     "name": "downloading_image",
+     "parent_id": 5553672228374030975,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 8841020515684513905,
+     "start": 1798193028005618000,
+     "trace_id": 9532127138774266268,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "ot baggage",
+  "env": null,
+  "in": {
+   "baggage": "k1=v%2C1, k2 = v2;p=1",
+   "ot-baggage-Key": "a%20b",
+   "x-datadog-origin": "synthetics",
+   "x-datadog-parent-id": "13235353014750950193",
+   "x-datadog-sampling-priority": "2",
+   "x-datadog-tags": "_dd.p.dm=-4,_dd.p.tid=0af7651916cd43dd,_dd.p.usr.id=a=b",
+   "x-datadog-trace-id": "9532127138774266268"
+  },
+  "out": {
+   "baggage": "k2=v2%3Bp%3D1,key=a+b,k1=v%2C1",
+   "ot-baggage-k1": "v%2C1",
+   "ot-baggage-k2": "v2%3Bp%3D1",
+   "ot-baggage-key": "a+b",
+   "traceparent": "00-<>-<>-01",
+   "tracestate": "dd=s:2;o:synthetics;p:<>;t.dm:-4;t.tid:0af7651916cd43dd;t.usr.id:a~b",
+   "x-datadog-origin": "synthetics",
+   "x-datadog-parent-id": "<>",
+   "x-datadog-sampling-priority": "2",
+   "x-datadog-tags": "_dd.p.dm=-4,_dd.p.tid=0af7651916cd43dd,_dd.p.usr.id=a=b",
+   "x-datadog-trace-id": "9532127138774266268"
+  },
+  "traces": [
+   [
+    {
+     "duration": 310000,
+     "error": 0,
+     "meta": {
+      "_dd.origin": "synthetics",
+      "_dd.p.dm": "-4",
+      "_dd.p.tid": "0af7651916cd43dd",
+      "_dd.p.usr.id": "a=b",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "79f6fb5c-6446-47fc-b141-6b8dc5e5b009",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": 2,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7311
+     },
+     "name": "request",
+     "parent_id": 13235353014750950193,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 392062486455172295,
+     "start": 1798193028241563000,
+     "trace_id": 9532127138774266268,
+     "type": "web"
+    },
+    {
+     "duration": 72000,
+     "error": 1,
+     "meta": {
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "79f6fb5c-6446-47fc-b141-6b8dc5e5b009",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 2,
+      "process_id": 7311
+     },
+     "name": "downloading_image",
+     "parent_id": 392062486455172295,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 3584498640895278163,
+     "start": 1798193028241588000,
+     "trace_id": 9532127138774266268,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "tracecontext",
+  "env": null,
+  "in": {
+   "traceparent": "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01",
+   "tracestate": "a=b, dd=s:2;o:rum~x;p:00f067aa0ba902b7;t.dm:-4;t.usr.id:x~y,c=d"
+  },
+  "out": {
+   "traceparent": "00-0af7651916cd43dd8448eb211c80319c-<>-01",
+   "tracestate": "dd=s:2;o:rum~x;p:<>;t.tid:<>;t.dm:-4;t.usr.id:x~y,a=b,c=d",
+   "x-datadog-origin": "rum=x",
+   "x-datadog-parent-id": "<>",
+   "x-datadog-sampling-priority": "2",
+   "x-datadog-tags": "_dd.p.dm=-4,_dd.p.usr.id=x=y,_dd.p.tid=<>",
+   "x-datadog-trace-id": "<>"
+  },
+  "traces": [
+   [
+    {
+     "duration": 117000,
+     "error": 0,
+     "meta": {
+      "_dd.origin": "rum=x",
+      "_dd.p.dm": "-4",
+      "_dd.p.tid": "0af7651916cd43dd",
+      "_dd.p.usr.id": "x=y",
+      "_dd.parent_id": "00f067aa0ba902b7",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "a46accb6-0ab1-406b-b24c-a5109747bd54",
+      "tracestate": "a=b, dd=s:2;o:rum~x;p:00f067aa0ba902b7;t.dm:-4;t.usr.id:x~y,c=d",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": 2,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7322
+     },
+     "name": "request",
+     "parent_id": 13235353014750950193,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 4570452077420655729,
+     "start": 1798193028443417000,
+     "trace_id": 9532127138774266268,
+     "type": "web"
+    },
+    {
+     "duration": 76000,
+     "error": 1,
+     "meta": {
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "a46accb6-0ab1-406b-b24c-a5109747bd54",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 2,
+      "process_id": 7322
+     },
+     "name": "downloading_image",
+     "parent_id": 4570452077420655729,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 3028349184532937461,
+     "start": 1798193028443439000,
+     "trace_id": 9532127138774266268,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "tracecontext dropped",
+  "env": null,
+  "in": {
+   "traceparent": "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-00",
+   "tracestate": "dd=s:2;t.dm:-4"
+  },
+  "out": {
+   "traceparent": "00-0af7651916cd43dd8448eb211c80319c-<>-00",
+   "tracestate": "dd=s:0;p:<>;t.tid:<>",
+   "x-datadog-parent-id": "<>",
+   "x-datadog-sampling-priority": "0",
+   "x-datadog-tags": "_dd.p.tid=<>",
+   "x-datadog-trace-id": "<>"
+  },
+  "traces": [
+   [
+    {
+     "duration": 171000,
+     "error": 0,
+     "meta": {
+      "_dd.p.tid": "0af7651916cd43dd",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "b7fa48e8-9060-4682-9ab7-1cd8d1e4817e",
+      "tracestate": "dd=s:2;t.dm:-4",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": 0,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7326
+     },
+     "name": "request",
+     "parent_id": 13235353014750950193,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 888238057328584358,
+     "start": 1798193028714890000,
+     "trace_id": 9532127138774266268,
+     "type": "web"
+    },
+    {
+     "duration": 91000,
+     "error": 1,
+     "meta": {
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "b7fa48e8-9060-4682-9ab7-1cd8d1e4817e",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 0,
+      "process_id": 7326
+     },
+     "name": "downloading_image",
+     "parent_id": 888238057328584358,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 5007609814212924356,
+     "start": 1798193028714951000,
+     "trace_id": 9532127138774266268,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "tracecontext kept",
+  "env": null,
+  "in": {
+   "traceparent": "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01",
+   "tracestate": "dd=s:-1;t.dm:-4"
+  },
+  "out": {
+   "traceparent": "00-0af7651916cd43dd8448eb211c80319c-<>-01",
+   "tracestate": "dd=s:1;p:<>;t.dm:-0;t.tid:<>",
+   "x-datadog-parent-id": "<>",
+   "x-datadog-sampling-priority": "1",
+   "x-datadog-tags": "_dd.p.dm=-0,_dd.p.tid=<>",
+   "x-datadog-trace-id": "<>"
+  },
+  "traces": [
+   [
+    {
+     "duration": 5503000,
+     "error": 0,
+     "meta": {
+      "_dd.p.dm": "-0",
+      "_dd.p.tid": "0af7651916cd43dd",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "d85b4b0f-b8d6-40f5-86a8-b4bc7c271003",
+      "tracestate": "dd=s:-1;t.dm:-4",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": 1,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7328
+     },
+     "name": "request",
+     "parent_id": 13235353014750950193,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 7069212744391732030,
+     "start": 1798193028975684000,
+     "trace_id": 9532127138774266268,
+     "type": "web"
+    },
+    {
+     "duration": 5389000,
+     "error": 1,
+     "meta": {
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "d85b4b0f-b8d6-40f5-86a8-b4bc7c271003",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 1,
+      "process_id": 7328
+     },
+     "name": "downloading_image",
+     "parent_id": 7069212744391732030,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 7074851966957116846,
+     "start": 1798193028975728000,
+     "trace_id": 9532127138774266268,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "tracecontext otel",
+  "env": null,
+  "in": {
+   "traceparent": "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01",
+   "tracestate": "ot=rv:0123456789abcd;th:8;x:y,foo=bar"
+  },
+  "out": {
+   "traceparent": "00-0af7651916cd43dd8448eb211c80319c-<>-01",
+   "tracestate": "dd=s:1;p:<>;t.tid:<>,ot=rv:0123456789abcd;th:8;x:y,foo=bar",
+   "x-datadog-parent-id": "<>",
+   "x-datadog-sampling-priority": "1",
+   "x-datadog-tags": "_dd.p.tid=<>",
+   "x-datadog-trace-id": "<>"
+  },
+  "traces": [
+   [
+    {
+     "duration": 180000,
+     "error": 0,
+     "meta": {
+      "_dd.p.tid": "0af7651916cd43dd",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "5b283775-1c37-4c06-97ff-4be59b9b64d0",
+      "tracestate": "ot=rv:0123456789abcd;th:8;x:y,foo=bar",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": 1,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7330
+     },
+     "name": "request",
+     "parent_id": 13235353014750950193,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 8421753772311071674,
+     "start": 1798193029181065000,
+     "trace_id": 9532127138774266268,
+     "type": "web"
+    },
+    {
+     "duration": 142000,
+     "error": 1,
+     "meta": {
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "5b283775-1c37-4c06-97ff-4be59b9b64d0",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 1,
+      "process_id": 7330
+     },
+     "name": "downloading_image",
+     "parent_id": 8421753772311071674,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 1946157594824281873,
+     "start": 1798193029181087000,
+     "trace_id": 9532127138774266268,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "tracecontext otel unknown",
+  "env": null,
+  "in": {
+   "traceparent": "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01",
+   "tracestate": "ot=th:XY;x:y;bad"
+  },
+  "out": {
+   "traceparent": "00-0af7651916cd43dd8448eb211c80319c-<>-01",
+   "tracestate": "dd=s:1;p:<>;t.tid:<>,ot=x:y",
+   "x-datadog-parent-id": "<>",
+   "x-datadog-sampling-priority": "1",
+   "x-datadog-tags": "_dd.p.tid=<>",
+   "x-datadog-trace-id": "<>"
+  },
+  "traces": [
+   [
+    {
+     "duration": 225000,
+     "error": 0,
+     "meta": {
+      "_dd.p.tid": "0af7651916cd43dd",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "4efbb2b2-ff89-4de4-a408-d8e991123cc5",
+      "tracestate": "ot=th:XY;x:y;bad",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": 1,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7332
+     },
+     "name": "request",
+     "parent_id": 13235353014750950193,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 661254495549154330,
+     "start": 1798193029348471000,
+     "trace_id": 9532127138774266268,
+     "type": "web"
+    },
+    {
+     "duration": 179000,
+     "error": 1,
+     "meta": {
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "4efbb2b2-ff89-4de4-a408-d8e991123cc5",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 1,
+      "process_id": 7332
+     },
+     "name": "downloading_image",
+     "parent_id": 661254495549154330,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 1390268015274093587,
+     "start": 1798193029348500000,
+     "trace_id": 9532127138774266268,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "tracecontext long",
+  "env": null,
+  "in": {
+   "traceparent": "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01",
+   "tracestate": "a=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx,b=1,dd=yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy,c=2"
+  },
+  "out": {
+   "traceparent": "00-0af7651916cd43dd8448eb211c80319c-<>-01",
+   "tracestate": "dd=s:1;p:<>;t.tid:<>,b=1,c=2",
+   "x-datadog-parent-id": "<>",
+   "x-datadog-sampling-priority": "1",
+   "x-datadog-tags": "_dd.p.tid=<>",
+   "x-datadog-trace-id": "<>"
+  },
+  "traces": [
+   [
+    {
+     "duration": 120000,
+     "error": 0,
+     "meta": {
+      "_dd.p.tid": "0af7651916cd43dd",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "9942acd5-283a-4614-a47c-6389e4968b5b",
+      "tracestate": "b=1,c=2",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": 1,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7342
+     },
+     "name": "request",
+     "parent_id": 13235353014750950193,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 8732057046746534678,
+     "start": 1798193029581761000,
+     "trace_id": 9532127138774266268,
+     "type": "web"
+    },
+    {
+     "duration": 77000,
+     "error": 1,
+     "meta": {
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "9942acd5-283a-4614-a47c-6389e4968b5b",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 1,
+      "process_id": 7342
+     },
+     "name": "downloading_image",
+     "parent_id": 8732057046746534678,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 374715160105407885,
+     "start": 1798193029581784000,
+     "trace_id": 9532127138774266268,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "tracecontext many",
+  "env": null,
+  "in": {
+   "traceparent": "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01",
+   "tracestate": "a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,z=z"
+  },
+  "out": {
+   "traceparent": "00-0af7651916cd43dd8448eb211c80319c-<>-01",
+   "tracestate": "dd=s:1;p:<>;t.tid:<>,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b",
+   "x-datadog-parent-id": "<>",
+   "x-datadog-sampling-priority": "1",
+   "x-datadog-tags": "_dd.p.tid=<>",
+   "x-datadog-trace-id": "<>"
+  },
+  "traces": [
+   [
+    {
+     "duration": 239000,
+     "error": 0,
+     "meta": {
+      "_dd.p.tid": "0af7651916cd43dd",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "66c71cba-8af7-4a07-a462-021f740db283",
+      "tracestate": "a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,a=b,z=z",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": 1,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7344
+     },
+     "name": "request",
+     "parent_id": 13235353014750950193,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 2147656978575957416,
+     "start": 1798193029828446000,
+     "trace_id": 9532127138774266268,
+     "type": "web"
+    },
+    {
+     "duration": 154000,
+     "error": 1,
+     "meta": {
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "66c71cba-8af7-4a07-a462-021f740db283",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 1,
+      "process_id": 7344
+     },
+     "name": "downloading_image",
+     "parent_id": 2147656978575957416,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 5674014994045735778,
+     "start": 1798193029828499000,
+     "trace_id": 9532127138774266268,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "tracecontext version",
+  "env": null,
+  "in": {
+   "traceparent": "01-0AF7651916CD43DD8448EB211C80319C-b7ad6b7169203331-01-more"
+  },
+  "out": {
+   "traceparent": "00-<>-<>-01",
+   "tracestate": "dd=s:1;p:<>;t.tid:<>",
+   "x-datadog-parent-id": "<>",
+   "x-datadog-sampling-priority": "1",
+   "x-datadog-tags": "_dd.p.tid=<>",
+   "x-datadog-trace-id": "<>"
+  },
+  "traces": [
+   [
+    {
+     "duration": 122000,
+     "error": 0,
+     "meta": {
+      "_dd.p.tid": "0af7651916cd43dd",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "99c870d9-c1a3-4864-9416-6b0eca9b5040",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": 1,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7349
+     },
+     "name": "request",
+     "parent_id": 13235353014750950193,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 1811830407563329188,
+     "start": 1798193030211247000,
+     "trace_id": 9532127138774266268,
+     "type": "web"
+    },
+    {
+     "duration": 80000,
+     "error": 1,
+     "meta": {
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "99c870d9-c1a3-4864-9416-6b0eca9b5040",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 1,
+      "process_id": 7349
+     },
+     "name": "downloading_image",
+     "parent_id": 1811830407563329188,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 5542874791990582349,
+     "start": 1798193030211271000,
+     "trace_id": 9532127138774266268,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "tracecontext bad",
+  "env": null,
+  "in": {
+   "traceparent": "ff-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01"
+  },
+  "out": {
+   "traceparent": "00-<>-<>-01",
+   "tracestate": "dd=s:1;p:<>;t.dm:-1;t.tid:<>",
+   "x-datadog-parent-id": "<>",
+   "x-datadog-sampling-priority": "1",
+   "x-datadog-tags": "_dd.p.dm=-1,_dd.p.tid=<>",
+   "x-datadog-trace-id": "<>"
+  },
+  "traces": [
+   [
+    {
+     "duration": 312000,
+     "error": 0,
+     "meta": {
+      "_dd.p.dm": "-1",
+      "_dd.p.tid": "6b2e3f8600000000",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "31ec89cd-2cec-46e7-9e3b-e6573d7e90a2",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.agent_psr": 1,
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": 1,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7356
+     },
+     "name": "request",
+     "parent_id": 0,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 8880486500623311379,
+     "start": 1798193030625714000,
+     "trace_id": 8880486500623311379,
+     "type": "web"
+    },
+    {
+     "duration": 97000,
+     "error": 1,
+     "meta": {
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "31ec89cd-2cec-46e7-9e3b-e6573d7e90a2",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 1,
+      "process_id": 7356
+     },
+     "name": "downloading_image",
+     "parent_id": 8880486500623311379,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 1127729882132224120,
+     "start": 1798193030625908000,
+     "trace_id": 8880486500623311379,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "tracecontext zero",
+  "env": null,
+  "in": {
+   "traceparent": "00-0af7651916cd43dd8448eb211c80319c-0000000000000000-01"
+  },
+  "out": {
+   "traceparent": "00-<>-<>-01",
+   "tracestate": "dd=s:1;p:<>;t.dm:-1;t.tid:<>",
+   "x-datadog-parent-id": "<>",
+   "x-datadog-sampling-priority": "1",
+   "x-datadog-tags": "_dd.p.dm=-1,_dd.p.tid=<>",
+   "x-datadog-trace-id": "<>"
+  },
+  "traces": [
+   [
+    {
+     "duration": 242000,
+     "error": 0,
+     "meta": {
+      "_dd.p.dm": "-1",
+      "_dd.p.tid": "6b2e3f8700000000",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "e32a5ea1-a331-4d2a-b6a3-586ef4ca7a8a",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.agent_psr": 1,
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": 1,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7367
+     },
+     "name": "request",
+     "parent_id": 0,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 8256166209664232131,
+     "start": 1798193031005488000,
+     "trace_id": 8256166209664232131,
+     "type": "web"
+    },
+    {
+     "duration": 148000,
+     "error": 1,
+     "meta": {
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "e32a5ea1-a331-4d2a-b6a3-586ef4ca7a8a",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 1,
+      "process_id": 7367
+     },
+     "name": "downloading_image",
+     "parent_id": 8256166209664232131,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 6175650919459433560,
+     "start": 1798193031005544000,
+     "trace_id": 8256166209664232131,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "both same",
+  "env": null,
+  "in": {
+   "traceparent": "00-0af7651916cd43dd8448eb211c80319c-00f067aa0ba902b7-01",
+   "tracestate": "dd=s:2;p:1111111111111111,ot=th:8,a=b",
+   "x-datadog-origin": "synthetics",
+   "x-datadog-parent-id": "13235353014750950193",
+   "x-datadog-sampling-priority": "2",
+   "x-datadog-tags": "_dd.p.dm=-4,_dd.p.tid=0af7651916cd43dd,_dd.p.usr.id=a=b",
+   "x-datadog-trace-id": "9532127138774266268"
+  },
+  "out": {
+   "traceparent": "00-0af7651916cd43dd8448eb211c80319c-<>-01",
+   "tracestate": "dd=s:2;o:synthetics;p:<>;t.tid:0af7651916cd43dd;t.usr.id:a~b;t.dm:-4,ot=th:8,a=b",
+   "x-datadog-origin": "synthetics",
+   "x-datadog-parent-id": "<>",
+   "x-datadog-sampling-priority": "2",
+   "x-datadog-tags": "_dd.p.dm=-4,_dd.p.tid=0af7651916cd43dd,_dd.p.usr.id=a=b",
+   "x-datadog-trace-id": "9532127138774266268"
+  },
+  "traces": [
+   [
+    {
+     "duration": 271000,
+     "error": 0,
+     "meta": {
+      "_dd.origin": "synthetics",
+      "_dd.p.dm": "-4",
+      "_dd.p.tid": "0af7651916cd43dd",
+      "_dd.p.usr.id": "a=b",
+      "_dd.parent_id": "1111111111111111",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "f945db59-2c5c-4e7d-ae72-1f3c0816a8ef",
+      "tracestate": "dd=s:2;o:synthetics;p:b7ad6b7169203331;t.dm:-4;t.tid:0af7651916cd43dd;t.usr.id:a~b,ot=th:8,a=b",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": 2,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7369
+     },
+     "name": "request",
+     "parent_id": 67667974448284343,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 2346919942441788549,
+     "start": 1798193031468576000,
+     "trace_id": 9532127138774266268,
+     "type": "web"
+    },
+    {
+     "duration": 159000,
+     "error": 1,
+     "meta": {
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "f945db59-2c5c-4e7d-ae72-1f3c0816a8ef",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 2,
+      "process_id": 7369
+     },
+     "name": "downloading_image",
+     "parent_id": 2346919942441788549,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 3955166793914422317,
+     "start": 1798193031468666000,
+     "trace_id": 9532127138774266268,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "both same no reparent",
+  "env": null,
+  "in": {
+   "traceparent": "00-0af7651916cd43dd8448eb211c80319c-00f067aa0ba902b7-01",
+   "tracestate": "a=b",
+   "x-datadog-origin": "synthetics",
+   "x-datadog-parent-id": "13235353014750950193",
+   "x-datadog-sampling-priority": "2",
+   "x-datadog-tags": "_dd.p.dm=-4,_dd.p.tid=0af7651916cd43dd,_dd.p.usr.id=a=b",
+   "x-datadog-trace-id": "9532127138774266268"
+  },
+  "out": {
+   "traceparent": "00-0af7651916cd43dd8448eb211c80319c-<>-01",
+   "tracestate": "dd=s:2;o:synthetics;p:<>;t.tid:0af7651916cd43dd;t.usr.id:a~b;t.dm:-4,a=b",
+   "x-datadog-origin": "synthetics",
+   "x-datadog-parent-id": "<>",
+   "x-datadog-sampling-priority": "2",
+   "x-datadog-tags": "_dd.p.dm=-4,_dd.p.tid=0af7651916cd43dd,_dd.p.usr.id=a=b",
+   "x-datadog-trace-id": "9532127138774266268"
+  },
+  "traces": [
+   [
+    {
+     "duration": 1567000,
+     "error": 0,
+     "meta": {
+      "_dd.origin": "synthetics",
+      "_dd.p.dm": "-4",
+      "_dd.p.tid": "0af7651916cd43dd",
+      "_dd.p.usr.id": "a=b",
+      "_dd.parent_id": "b7ad6b7169203331",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "bcf22ff9-c1a2-44f1-b162-66626cb963ce",
+      "tracestate": "dd=s:2;o:synthetics;p:b7ad6b7169203331;t.dm:-4;t.tid:0af7651916cd43dd;t.usr.id:a~b,a=b",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": 2,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7373
+     },
+     "name": "request",
+     "parent_id": 67667974448284343,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 2109644084359742824,
+     "start": 1798193032148513000,
+     "trace_id": 9532127138774266268,
+     "type": "web"
+    },
+    {
+     "duration": 1336000,
+     "error": 1,
+     "meta": {
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "bcf22ff9-c1a2-44f1-b162-66626cb963ce",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 2,
+      "process_id": 7373
+     },
+     "name": "downloading_image",
+     "parent_id": 2109644084359742824,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 6785411745664837931,
+     "start": 1798193032148562000,
+     "trace_id": 9532127138774266268,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "both differ",
+  "env": null,
+  "in": {
+   "traceparent": "00-11111111111111112222222222222222-00f067aa0ba902b7-01",
+   "tracestate": "a=b",
+   "x-datadog-origin": "synthetics",
+   "x-datadog-parent-id": "13235353014750950193",
+   "x-datadog-sampling-priority": "2",
+   "x-datadog-tags": "_dd.p.dm=-4,_dd.p.tid=0af7651916cd43dd,_dd.p.usr.id=a=b",
+   "x-datadog-trace-id": "9532127138774266268"
+  },
+  "out": {
+   "traceparent": "00-<>-<>-01",
+   "tracestate": "dd=s:2;o:synthetics;p:<>;t.usr.id:a~b;t.dm:-4;t.tid:0af7651916cd43dd",
+   "x-datadog-origin": "synthetics",
+   "x-datadog-parent-id": "<>",
+   "x-datadog-sampling-priority": "2",
+   "x-datadog-tags": "_dd.p.dm=-4,_dd.p.tid=0af7651916cd43dd,_dd.p.usr.id=a=b",
+   "x-datadog-trace-id": "9532127138774266268"
+  },
+  "traces": [
+   [
+    {
+     "duration": 107000,
+     "error": 0,
+     "meta": {
+      "_dd.origin": "synthetics",
+      "_dd.p.dm": "-4",
+      "_dd.p.tid": "0af7651916cd43dd",
+      "_dd.p.usr.id": "a=b",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "604cd67d-c9a2-47ec-8c62-9549f67944e3",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": 2,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7390
+     },
+     "name": "request",
+     "parent_id": 13235353014750950193,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 5423537751742603345,
+     "start": 1798193032793353000,
+     "trace_id": 9532127138774266268,
+     "type": "web"
+    },
+    {
+     "duration": 70000,
+     "error": 1,
+     "meta": {
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "604cd67d-c9a2-47ec-8c62-9549f67944e3",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 2,
+      "process_id": 7390
+     },
+     "name": "downloading_image",
+     "parent_id": 5423537751742603345,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 3815218450409263177,
+     "start": 1798193032793374000,
+     "trace_id": 9532127138774266268,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "extract first",
+  "env": {
+   "DD_TRACE_PROPAGATION_EXTRACT_FIRST": "true"
+  },
+  "in": {
+   "baggage": "k=v",
+   "traceparent": "00-0af7651916cd43dd8448eb211c80319c-00f067aa0ba902b7-01",
+   "tracestate": "a=b",
+   "x-datadog-origin": "synthetics",
+   "x-datadog-parent-id": "13235353014750950193",
+   "x-datadog-sampling-priority": "2",
+   "x-datadog-tags": "_dd.p.dm=-4,_dd.p.tid=0af7651916cd43dd,_dd.p.usr.id=a=b",
+   "x-datadog-trace-id": "9532127138774266268"
+  },
+  "out": {
+   "baggage": "k=v",
+   "ot-baggage-k": "v",
+   "traceparent": "00-0af7651916cd43dd8448eb211c80319c-<>-01",
+   "tracestate": "dd=s:2;o:synthetics;p:<>;t.dm:-4;t.tid:0af7651916cd43dd;t.usr.id:a~b",
+   "x-datadog-origin": "synthetics",
+   "x-datadog-parent-id": "<>",
+   "x-datadog-sampling-priority": "2",
+   "x-datadog-tags": "_dd.p.dm=-4,_dd.p.tid=0af7651916cd43dd,_dd.p.usr.id=a=b",
+   "x-datadog-trace-id": "9532127138774266268"
+  },
+  "traces": [
+   [
+    {
+     "duration": 160000,
+     "error": 0,
+     "meta": {
+      "_dd.origin": "synthetics",
+      "_dd.p.dm": "-4",
+      "_dd.p.tid": "0af7651916cd43dd",
+      "_dd.p.usr.id": "a=b",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "a1dfcb65-01e8-4d10-af40-71b90a0a4dc9",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": 2,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7408
+     },
+     "name": "request",
+     "parent_id": 13235353014750950193,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 6625029399493251737,
+     "start": 1798193033621844000,
+     "trace_id": 9532127138774266268,
+     "type": "web"
+    },
+    {
+     "duration": 105000,
+     "error": 1,
+     "meta": {
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "a1dfcb65-01e8-4d10-af40-71b90a0a4dc9",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 2,
+      "process_id": 7408
+     },
+     "name": "downloading_image",
+     "parent_id": 6625029399493251737,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 1500020389637939274,
+     "start": 1798193033621877000,
+     "trace_id": 9532127138774266268,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "restart",
+  "env": {
+   "DD_TRACE_PROPAGATION_BEHAVIOR_EXTRACT": "restart"
+  },
+  "in": {
+   "baggage": "k=v",
+   "x-datadog-origin": "synthetics",
+   "x-datadog-parent-id": "13235353014750950193",
+   "x-datadog-sampling-priority": "2",
+   "x-datadog-tags": "_dd.p.dm=-4,_dd.p.tid=0af7651916cd43dd,_dd.p.usr.id=a=b",
+   "x-datadog-trace-id": "9532127138774266268"
+  },
+  "out": {
+   "baggage": "k=v",
+   "ot-baggage-k": "v",
+   "traceparent": "00-<>-<>-01",
+   "tracestate": "dd=s:1;p:<>;t.dm:-1;t.tid:<>",
+   "x-datadog-parent-id": "<>",
+   "x-datadog-sampling-priority": "1",
+   "x-datadog-tags": "_dd.p.dm=-1,_dd.p.tid=<>",
+   "x-datadog-trace-id": "<>"
+  },
+  "traces": [
+   [
+    {
+     "duration": 131000,
+     "error": 0,
+     "meta": {
+      "_dd.p.dm": "-1",
+      "_dd.p.tid": "6b2e3f8a00000000",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "8f9d8ab2-2070-4c48-ae54-9c3bc5f17c94",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.agent_psr": 1,
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": 1,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7430
+     },
+     "name": "request",
+     "parent_id": 0,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 3013498451356836084,
+     "start": 1798193034467412000,
+     "trace_id": 3013498451356836084,
+     "type": "web"
+    },
+    {
+     "duration": 76000,
+     "error": 1,
+     "meta": {
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "8f9d8ab2-2070-4c48-ae54-9c3bc5f17c94",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 1,
+      "process_id": 7430
+     },
+     "name": "downloading_image",
+     "parent_id": 3013498451356836084,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 3869238165378096460,
+     "start": 1798193034467442000,
+     "trace_id": 3013498451356836084,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "ignore",
+  "env": {
+   "DD_TRACE_PROPAGATION_BEHAVIOR_EXTRACT": "ignore"
+  },
+  "in": {
+   "baggage": "k=v",
+   "x-datadog-origin": "synthetics",
+   "x-datadog-parent-id": "13235353014750950193",
+   "x-datadog-sampling-priority": "2",
+   "x-datadog-tags": "_dd.p.dm=-4,_dd.p.tid=0af7651916cd43dd,_dd.p.usr.id=a=b",
+   "x-datadog-trace-id": "9532127138774266268"
+  },
+  "out": {
+   "traceparent": "00-<>-<>-01",
+   "tracestate": "dd=s:1;p:<>;t.dm:-1;t.tid:<>",
+   "x-datadog-parent-id": "<>",
+   "x-datadog-sampling-priority": "1",
+   "x-datadog-tags": "_dd.p.dm=-1,_dd.p.tid=<>",
+   "x-datadog-trace-id": "<>"
+  },
+  "traces": [
+   [
+    {
+     "duration": 480000,
+     "error": 0,
+     "meta": {
+      "_dd.p.dm": "-1",
+      "_dd.p.tid": "6b2e3f8b00000000",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "ba392ffc-8413-4995-be7a-4a7a60adfac9",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.agent_psr": 1,
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": 1,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7456
+     },
+     "name": "request",
+     "parent_id": 0,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 5330959977667193457,
+     "start": 1798193035433825000,
+     "trace_id": 5330959977667193457,
+     "type": "web"
+    },
+    {
+     "duration": 429000,
+     "error": 1,
+     "meta": {
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "ba392ffc-8413-4995-be7a-4a7a60adfac9",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 1,
+      "process_id": 7456
+     },
+     "name": "downloading_image",
+     "parent_id": 5330959977667193457,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 6959474896960065710,
+     "start": 1798193035433854000,
+     "trace_id": 5330959977667193457,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "baggage only",
+  "env": null,
+  "in": {
+   "baggage": "k=v,uni=%C3%A9+x"
+  },
+  "out": {
+   "baggage": "uni=%C3%A9+x,k=v",
+   "ot-baggage-k": "v",
+   "ot-baggage-uni": "%C3%A9+x",
+   "traceparent": "00-<>-<>-01",
+   "tracestate": "dd=s:1;p:<>;t.dm:-1;t.tid:<>",
+   "x-datadog-parent-id": "<>",
+   "x-datadog-sampling-priority": "1",
+   "x-datadog-tags": "_dd.p.dm=-1,_dd.p.tid=<>",
+   "x-datadog-trace-id": "<>"
+  },
+  "traces": [
+   [
+    {
+     "duration": 154000,
+     "error": 0,
+     "meta": {
+      "_dd.p.dm": "-1",
+      "_dd.p.tid": "6b2e3f8c00000000",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "c89e3023-885d-42c3-ad40-da5f8d9fa941",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.agent_psr": 1,
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": 1,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7501
+     },
+     "name": "request",
+     "parent_id": 0,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 4844964444476742838,
+     "start": 1798193036160619000,
+     "trace_id": 4844964444476742838,
+     "type": "web"
+    },
+    {
+     "duration": 82000,
+     "error": 1,
+     "meta": {
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "c89e3023-885d-42c3-ad40-da5f8d9fa941",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 1,
+      "process_id": 7501
+     },
+     "name": "downloading_image",
+     "parent_id": 4844964444476742838,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 386746966271518006,
+     "start": 1798193036160673000,
+     "trace_id": 4844964444476742838,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "bad baggage",
+  "env": null,
+  "in": {
+   "baggage": "k=v,bad"
+  },
+  "out": {
+   "traceparent": "00-<>-<>-01",
+   "tracestate": "dd=s:1;p:<>;t.tid:<>;t.dm:-1",
+   "x-datadog-parent-id": "<>",
+   "x-datadog-sampling-priority": "1",
+   "x-datadog-tags": "_dd.p.dm=-1,_dd.p.tid=<>",
+   "x-datadog-trace-id": "<>"
+  },
+  "traces": [
+   [
+    {
+     "duration": 864000,
+     "error": 0,
+     "meta": {
+      "_dd.p.dm": "-1",
+      "_dd.p.tid": "6b2e3f8c00000000",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "aabe4cb5-4198-45f5-9064-6f659780cb4f",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.agent_psr": 1,
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": 1,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7514
+     },
+     "name": "request",
+     "parent_id": 0,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 7789862781565962361,
+     "start": 1798193036746313000,
+     "trace_id": 7789862781565962361,
+     "type": "web"
+    },
+    {
+     "duration": 775000,
+     "error": 1,
+     "meta": {
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "aabe4cb5-4198-45f5-9064-6f659780cb4f",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 1,
+      "process_id": 7514
+     },
+     "name": "downloading_image",
+     "parent_id": 7789862781565962361,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 997806031332046397,
+     "start": 1798193036746370000,
+     "trace_id": 7789862781565962361,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "b3",
+  "env": {
+   "DD_TRACE_PROPAGATION_STYLE": "b3 single header"
+  },
+  "in": {
+   "b3": "0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-d"
+  },
+  "out": {
+   "b3": "0af7651916cd43dd8448eb211c80319c-<>-1"
+  },
+  "traces": [
+   [
+    {
+     "duration": 233000,
+     "error": 0,
+     "meta": {
+      "_dd.p.tid": "0af7651916cd43dd",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "33c2e68a-a68a-46f3-b50e-5b4929ef2cba",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": 1,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7522
+     },
+     "name": "request",
+     "parent_id": 13235353014750950193,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 3198509293346195432,
+     "start": 1798193037165322000,
+     "trace_id": 9532127138774266268,
+     "type": "web"
+    },
+    {
+     "duration": 162000,
+     "error": 1,
+     "meta": {
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "33c2e68a-a68a-46f3-b50e-5b4929ef2cba",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 1,
+      "process_id": 7522
+     },
+     "name": "downloading_image",
+     "parent_id": 3198509293346195432,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 3961065897207455356,
+     "start": 1798193037165372000,
+     "trace_id": 9532127138774266268,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "b3 64 bit",
+  "env": {
+   "DD_TRACE_PROPAGATION_STYLE": "b3 single header"
+  },
+  "in": {
+   "b3": "8448eb211c80319c-b7ad6b7169203331"
+  },
+  "out": {
+   "b3": "8448eb211c80319c-<>-1"
+  },
+  "traces": [
+   [
+    {
+     "duration": 524000,
+     "error": 0,
+     "meta": {
+      "_dd.p.dm": "-1",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "a3e8f2c1-e1bb-40d8-bc69-9141fb6b9c30",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.agent_psr": 1,
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": 1,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7524
+     },
+     "name": "request",
+     "parent_id": 13235353014750950193,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 1617107704164480275,
+     "start": 1798193037623763000,
+     "trace_id": 9532127138774266268,
+     "type": "web"
+    },
+    {
+     "duration": 181000,
+     "error": 1,
+     "meta": {
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "a3e8f2c1-e1bb-40d8-bc69-9141fb6b9c30",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 1,
+      "process_id": 7524
+     },
+     "name": "downloading_image",
+     "parent_id": 1617107704164480275,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 6221165421583989213,
+     "start": 1798193037624082000,
+     "trace_id": 9532127138774266268,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "b3 bad",
+  "env": {
+   "DD_TRACE_PROPAGATION_STYLE": "b3 single header"
+  },
+  "in": {
+   "b3": "0"
+  },
+  "out": {
+   "b3": "<>-<>-1"
+  },
+  "traces": [
+   [
+    {
+     "duration": 124000,
+     "error": 0,
+     "meta": {
+      "_dd.p.dm": "-1",
+      "_dd.p.tid": "6b2e3f8d00000000",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "3e2a0c97-e054-4a17-bb50-342235e170c1",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.agent_psr": 1,
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": 1,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7546
+     },
+     "name": "request",
+     "parent_id": 0,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 5388396500326272772,
+     "start": 1798193037918825000,
+     "trace_id": 5388396500326272772,
+     "type": "web"
+    },
+    {
+     "duration": 75000,
+     "error": 1,
+     "meta": {
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "3e2a0c97-e054-4a17-bb50-342235e170c1",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 1,
+      "process_id": 7546
+     },
+     "name": "downloading_image",
+     "parent_id": 5388396500326272772,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 4309516553187068815,
+     "start": 1798193037918855000,
+     "trace_id": 5388396500326272772,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "b3multi",
+  "env": {
+   "DD_TRACE_PROPAGATION_STYLE": "b3multi"
+  },
+  "in": {
+   "x-b3-sampled": "0",
+   "x-b3-spanid": "b7ad6b7169203331",
+   "x-b3-traceid": "0af7651916cd43dd8448eb211c80319c"
+  },
+  "out": {
+   "x-b3-sampled": "0",
+   "x-b3-spanid": "<>",
+   "x-b3-traceid": "0af7651916cd43dd8448eb211c80319c"
+  },
+  "traces": [
+   [
+    {
+     "duration": 717000,
+     "error": 0,
+     "meta": {
+      "_dd.p.tid": "0af7651916cd43dd",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "38a2196a-65c7-45e8-862d-4e468f1c7b9d",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": 0,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7548
+     },
+     "name": "request",
+     "parent_id": 13235353014750950193,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 2084556308867574699,
+     "start": 1798193038265287000,
+     "trace_id": 9532127138774266268,
+     "type": "web"
+    },
+    {
+     "duration": 361000,
+     "error": 1,
+     "meta": {
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "38a2196a-65c7-45e8-862d-4e468f1c7b9d",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 0,
+      "process_id": 7548
+     },
+     "name": "downloading_image",
+     "parent_id": 2084556308867574699,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 2081541878261807527,
+     "start": 1798193038265339000,
+     "trace_id": 9532127138774266268,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "b3multi 64 bit",
+  "env": {
+   "DD_TRACE_PROPAGATION_STYLE": "b3"
+  },
+  "in": {
+   "x-b3-spanid": "b7ad6b7169203331",
+   "x-b3-traceid": "8448eb211c80319c"
+  },
+  "out": {
+   "x-b3-sampled": "1",
+   "x-b3-spanid": "<>",
+   "x-b3-traceid": "8448eb211c80319c"
+  },
+  "traces": [
+   [
+    {
+     "duration": 468000,
+     "error": 0,
+     "meta": {
+      "_dd.p.dm": "-1",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "33e8789c-0d57-4a12-8f92-e20a6365d6ce",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.agent_psr": 1,
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": 1,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7562
+     },
+     "name": "request",
+     "parent_id": 13235353014750950193,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 2020376913068643391,
+     "start": 1798193038441545000,
+     "trace_id": 9532127138774266268,
+     "type": "web"
+    },
+    {
+     "duration": 407000,
+     "error": 1,
+     "meta": {
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "33e8789c-0d57-4a12-8f92-e20a6365d6ce",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 1,
+      "process_id": 7562
+     },
+     "name": "downloading_image",
+     "parent_id": 2020376913068643391,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 4173169703667554391,
+     "start": 1798193038441575000,
+     "trace_id": 9532127138774266268,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "none",
+  "env": {
+   "DD_TRACE_PROPAGATION_STYLE": "none"
+  },
+  "in": {
+   "x-datadog-origin": "synthetics",
+   "x-datadog-parent-id": "13235353014750950193",
+   "x-datadog-sampling-priority": "2",
+   "x-datadog-tags": "_dd.p.dm=-4,_dd.p.tid=0af7651916cd43dd,_dd.p.usr.id=a=b",
+   "x-datadog-trace-id": "9532127138774266268"
+  },
+  "traces": [
+   [
+    {
+     "duration": 459000,
+     "error": 0,
+     "meta": {
+      "_dd.p.dm": "-1",
+      "_dd.p.tid": "6b2e3f8e00000000",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "965aeb2f-16b5-4302-b004-c9d4ca05b6d0",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.agent_psr": 1,
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": 1,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7569
+     },
+     "name": "request",
+     "parent_id": 0,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 4666714163460332334,
+     "start": 1798193038787809000,
+     "trace_id": 4666714163460332334,
+     "type": "web"
+    },
+    {
+     "duration": 136000,
+     "error": 1,
+     "meta": {
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "965aeb2f-16b5-4302-b004-c9d4ca05b6d0",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 1,
+      "process_id": 7569
+     },
+     "name": "downloading_image",
+     "parent_id": 4666714163460332334,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 7335837530637878365,
+     "start": 1798193038787987000,
+     "trace_id": 4666714163460332334,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "unknown style",
+  "env": {
+   "DD_TRACE_PROPAGATION_STYLE": "x,none"
+  },
+  "in": {
+   "x-datadog-origin": "synthetics",
+   "x-datadog-parent-id": "13235353014750950193",
+   "x-datadog-sampling-priority": "2",
+   "x-datadog-tags": "_dd.p.dm=-4,_dd.p.tid=0af7651916cd43dd,_dd.p.usr.id=a=b",
+   "x-datadog-trace-id": "9532127138774266268"
+  },
+  "out": {
+   "traceparent": "00-<>-<>-01",
+   "tracestate": "dd=s:2;o:synthetics;p:<>;t.usr.id:a~b;t.dm:-4;t.tid:0af7651916cd43dd",
+   "x-datadog-origin": "synthetics",
+   "x-datadog-parent-id": "<>",
+   "x-datadog-sampling-priority": "2",
+   "x-datadog-tags": "_dd.p.dm=-4,_dd.p.tid=0af7651916cd43dd,_dd.p.usr.id=a=b",
+   "x-datadog-trace-id": "9532127138774266268"
+  },
+  "traces": [
+   [
+    {
+     "duration": 259000,
+     "error": 0,
+     "meta": {
+      "_dd.origin": "synthetics",
+      "_dd.p.dm": "-4",
+      "_dd.p.tid": "0af7651916cd43dd",
+      "_dd.p.usr.id": "a=b",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "f488371d-7f92-4a17-b6a4-62eb8fd0d480",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": 2,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7577
+     },
+     "name": "request",
+     "parent_id": 13235353014750950193,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 8783573037118482037,
+     "start": 1798193039000759000,
+     "trace_id": 9532127138774266268,
+     "type": "web"
+    },
+    {
+     "duration": 175000,
+     "error": 1,
+     "meta": {
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "f488371d-7f92-4a17-b6a4-62eb8fd0d480",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 2,
+      "process_id": 7577
+     },
+     "name": "downloading_image",
+     "parent_id": 8783573037118482037,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 6513737713921745430,
+     "start": 1798193039000807000,
+     "trace_id": 9532127138774266268,
+     "type": ""
+    }
+   ]
+  ]
+ },
+ {
+  "name": "separate styles",
+  "env": {
+   "DD_TRACE_PROPAGATION_STYLE_EXTRACT": "datadog",
+   "DD_TRACE_PROPAGATION_STYLE_INJECT": "tracecontext,b3"
+  },
+  "in": {
+   "x-datadog-origin": "synthetics",
+   "x-datadog-parent-id": "13235353014750950193",
+   "x-datadog-sampling-priority": "2",
+   "x-datadog-tags": "_dd.p.dm=-4,_dd.p.tid=0af7651916cd43dd,_dd.p.usr.id=a=b",
+   "x-datadog-trace-id": "9532127138774266268"
+  },
+  "out": {
+   "traceparent": "00-<>-<>-01",
+   "tracestate": "dd=s:2;o:synthetics;p:<>;t.dm:-4;t.tid:0af7651916cd43dd;t.usr.id:a~b",
+   "x-b3-sampled": "1",
+   "x-b3-spanid": "<>",
+   "x-b3-traceid": "<>"
+  },
+  "traces": [
+   [
+    {
+     "duration": 123000,
+     "error": 0,
+     "meta": {
+      "_dd.origin": "synthetics",
+      "_dd.p.dm": "-4",
+      "_dd.p.tid": "0af7651916cd43dd",
+      "_dd.p.usr.id": "a=b",
+      "_dd.sdk.otlp_export": "false",
+      "_dd.tags.process": "entrypoint.basedir:exe,entrypoint.name:main,entrypoint.type:executable,entrypoint.workdir:imgproxy,svc.user:true",
+      "http.method": "GET",
+      "http.url": "/insecure/plain/a.jpg?q=1",
+      "imgproxy.options.enlarge": "true",
+      "imgproxy.options.format": "stringer",
+      "imgproxy.options.formats.0": "stringer",
+      "imgproxy.options.formats.1": "stringer",
+      "imgproxy.options.names.0": "a b",
+      "imgproxy.options.names.1": "c",
+      "imgproxy.options.strip": "false",
+      "imgproxy.request_id": "id",
+      "language": "go",
+      "runtime-id": "eaa58579-0d47-4fb0-80a5-81701c6c6661",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.profiling.enabled": 0,
+      "_dd.top_level": 1,
+      "_dd.trace_span_attribute_schema": 0,
+      "_sampling_priority_v1": 2,
+      "http.status_code": 404,
+      "imgproxy.options.dpr": 1.5,
+      "imgproxy.options.sigmas.0": 1,
+      "imgproxy.options.sigmas.1": 2.5,
+      "imgproxy.options.width": 10,
+      "process_id": 7581
+     },
+     "name": "request",
+     "parent_id": 13235353014750950193,
+     "resource": "request",
+     "service": "imgproxy",
+     "span_id": 3285261753327353192,
+     "start": 1798193039280759000,
+     "trace_id": 9532127138774266268,
+     "type": "web"
+    },
+    {
+     "duration": 77000,
+     "error": 1,
+     "meta": {
+      "error.handling_stack": "<>",
+      "error.message": "not found",
+      "error.stack": "<>",
+      "error.type": "download_error (*errctx.TextError)",
+      "imgproxy.source_image_url": "http://example.com/a.jpg",
+      "language": "go",
+      "runtime-id": "eaa58579-0d47-4fb0-80a5-81701c6c6661",
+      "version": "4.0.28"
+     },
+     "meta_struct": {},
+     "metrics": {
+      "_dd.measured": 1,
+      "_sampling_priority_v1": 2,
+      "process_id": 7581
+     },
+     "name": "downloading_image",
+     "parent_id": 3285261753327353192,
+     "resource": "downloading_image",
+     "service": "imgproxy",
+     "span_id": 6064056840185342870,
+     "start": 1798193039280784000,
+     "trace_id": 9532127138774266268,
+     "type": ""
+    }
+   ]
+  ]
+ }
+]

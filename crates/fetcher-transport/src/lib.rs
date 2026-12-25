@@ -1,9 +1,6 @@
 //! Port of the Go `fetcher/transport` package: dispatches requests to the
 //! transport registered for the scheme of the source URL.
 //! `fetcher/transport/generichttp` is the [`generichttp`] module.
-//!
-//! The storages of S3, GCS, Azure and Swift are not ported. To add one, load
-//! its config in [`Config`] and register it in `Transport::new` like `fs`.
 
 mod config;
 mod error;

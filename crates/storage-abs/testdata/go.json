@@ -1,0 +1,2159 @@
+{
+ "cases": [
+  {
+   "name": "full",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "requests": [
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:/3Ae8io/w4gg3nM6/+VhoY6OxtjiNLdmc9ywVDGt6KU=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:44:59 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "\"tag\"",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "no headers",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {},
+     "body": "0123456789"
+    }
+   ],
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "requests": [
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:/3Ae8io/w4gg3nM6/+VhoY6OxtjiNLdmc9ywVDGt6KU=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:44:59 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "content-length": "10",
+    "content-type": "text/plain; charset=utf-8"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "other headers",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Cache-Control": "max-age=5",
+      "Content-Encoding": "x",
+      "Content-Language": "en",
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "requests": [
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:/3Ae8io/w4gg3nM6/+VhoY6OxtjiNLdmc9ywVDGt6KU=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:44:59 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "cache-control": "max-age=5",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "\"tag\"",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "empty",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": ""
+    }
+   ],
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "requests": [
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:/3Ae8io/w4gg3nM6/+VhoY6OxtjiNLdmc9ywVDGt6KU=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:44:59 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "content-length": "0",
+    "content-type": "text/plain",
+    "etag": "\"tag\"",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "",
+   "error": ""
+  },
+  {
+   "name": "invalid last modified",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "x"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "requests": [
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:/3Ae8io/w4gg3nM6/+VhoY6OxtjiNLdmc9ywVDGt6KU=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:44:59 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "parsing time \"x\" as \"Mon, 02 Jan 2006 15:04:05 MST\": cannot parse \"x\" as \"Mon\""
+  },
+  {
+   "name": "missing",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 404,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "x-ms-error-code": "FromHeader"
+     },
+     "body": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>no</Message></Error>"
+    }
+   ],
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "requests": [
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:/3Ae8io/w4gg3nM6/+VhoY6OxtjiNLdmc9ywVDGt6KU=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:44:59 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 404,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "GET SERVER/container/object\n--------------------------------------------------------------------------------\nRESPONSE 404: 404 Not Found\nERROR CODE: FromHeader\n--------------------------------------------------------------------------------\n<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>no</Message></Error>\n--------------------------------------------------------------------------------\n",
+   "error": ""
+  },
+  {
+   "name": "missing without header",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 404,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>no</Message></Error>"
+    }
+   ],
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "requests": [
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:/3Ae8io/w4gg3nM6/+VhoY6OxtjiNLdmc9ywVDGt6KU=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:44:59 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 404,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "GET SERVER/container/object\n--------------------------------------------------------------------------------\nRESPONSE 404: 404 Not Found\nERROR CODE: BlobNotFound\n--------------------------------------------------------------------------------\n<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>no</Message></Error>\n--------------------------------------------------------------------------------\n",
+   "error": ""
+  },
+  {
+   "name": "missing without body",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 404,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": ""
+    }
+   ],
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "requests": [
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:/3Ae8io/w4gg3nM6/+VhoY6OxtjiNLdmc9ywVDGt6KU=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:44:59 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 404,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "GET SERVER/container/object\n--------------------------------------------------------------------------------\nRESPONSE 404: 404 Not Found\nERROR CODE UNAVAILABLE\n--------------------------------------------------------------------------------\nResponse contained no body\n--------------------------------------------------------------------------------\n",
+   "error": ""
+  },
+  {
+   "name": "error with text",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 400,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "text"
+    }
+   ],
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "requests": [
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:/3Ae8io/w4gg3nM6/+VhoY6OxtjiNLdmc9ywVDGt6KU=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:44:59 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 400,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "GET SERVER/container/object\n--------------------------------------------------------------------------------\nRESPONSE 400: 400 Bad Request\nERROR CODE UNAVAILABLE\n--------------------------------------------------------------------------------\ntext\n--------------------------------------------------------------------------------\n",
+   "error": ""
+  },
+  {
+   "name": "error with json",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 400,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "{\"error\":{\"code\":\"Bad\",\"message\":\"a \\\"b\\\" {c}: [d], \\u00e9 é\",\"n\":1.50E+3,\"z\":[],\"a\":{ },\"l\":[1,  {\"x\":null}, [true]]}}\n"
+    }
+   ],
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "requests": [
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:/3Ae8io/w4gg3nM6/+VhoY6OxtjiNLdmc9ywVDGt6KU=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:44:59 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 400,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "GET SERVER/container/object\n--------------------------------------------------------------------------------\nRESPONSE 400: 400 Bad Request\nERROR CODE: Bad\n--------------------------------------------------------------------------------\n{\n  \"error\": {\n    \"code\": \"Bad\",\n    \"message\": \"a \\\"b\\\" {c}: [d], \\u00e9 é\",\n    \"n\": 1.50E+3,\n    \"z\": [],\n    \"a\": {},\n    \"l\": [\n      1,\n      {\n        \"x\": null\n      },\n      [\n        true\n      ]\n    ]\n  }\n}\n\n--------------------------------------------------------------------------------\n",
+   "error": ""
+  },
+  {
+   "name": "error with spaced json",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 404,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": " \t{ \"b\" : 1 ,\r\n \"a\" : [ ] , \"b\" : 1e999, \"s\" : \"\\ud800\" } \n "
+    }
+   ],
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "requests": [
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:/3Ae8io/w4gg3nM6/+VhoY6OxtjiNLdmc9ywVDGt6KU=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:44:59 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 404,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "GET SERVER/container/object\n--------------------------------------------------------------------------------\nRESPONSE 404: 404 Not Found\nERROR CODE UNAVAILABLE\n--------------------------------------------------------------------------------\n{\n  \"b\": 1,\n  \"a\": [],\n  \"b\": 1e999,\n  \"s\": \"\\ud800\"\n} \n \n--------------------------------------------------------------------------------\n",
+   "error": ""
+  },
+  {
+   "name": "error with invalid json",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 400,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "{\"code\":\"Bad\",}"
+    }
+   ],
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "requests": [
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:/3Ae8io/w4gg3nM6/+VhoY6OxtjiNLdmc9ywVDGt6KU=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:44:59 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 400,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "GET SERVER/container/object\n--------------------------------------------------------------------------------\nRESPONSE 400: 400 Bad Request\nERROR CODE UNAVAILABLE\n--------------------------------------------------------------------------------\n{\"code\":\"Bad\",}\n--------------------------------------------------------------------------------\n",
+   "error": ""
+  },
+  {
+   "name": "error with a json number",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 400,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": " 12 "
+    }
+   ],
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "requests": [
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:/3Ae8io/w4gg3nM6/+VhoY6OxtjiNLdmc9ywVDGt6KU=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:44:59 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 400,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "GET SERVER/container/object\n--------------------------------------------------------------------------------\nRESPONSE 400: 400 Bad Request\nERROR CODE UNAVAILABLE\n--------------------------------------------------------------------------------\n12 \n--------------------------------------------------------------------------------\n",
+   "error": ""
+  },
+  {
+   "name": "error with json of the largest depth",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 400,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]"
+    }
+   ],
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "requests": [
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:/3Ae8io/w4gg3nM6/+VhoY6OxtjiNLdmc9ywVDGt6KU=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:44:59 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 400,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "GET SERVER/container/object\n--------------------------------------------------------------------------------\nRESPONSE 400: 400 Bad Request\nERROR CODE UNAVAILABLE\n--------------------------------------------------------------------------------\n[\n  [\n    [\n      [\n        [\n          [\n            [\n              [\n                [\n                  [\n                    [\n                      [\n                        [\n                          [\n                            [\n                              [\n                                [\n                                  [\n                                    [\n                                      [\n                                        [\n                                          [\n                                            [\n                                              [\n                                                [\n                                                  [\n                                                    [\n                                                      [\n                                                        [\n                                                          [\n                                                            [\n                                                              []\n                                                            ]\n                                                          ]\n                                                        ]\n                                                      ]\n                                                    ]\n                                                  ]\n                                                ]\n                                              ]\n                                            ]\n                                          ]\n                                        ]\n                                      ]\n                                    ]\n                                  ]\n                                ]\n                              ]\n                            ]\n                          ]\n                        ]\n                      ]\n                    ]\n                  ]\n                ]\n              ]\n            ]\n          ]\n        ]\n      ]\n    ]\n  ]\n]\n--------------------------------------------------------------------------------\n",
+   "error": ""
+  },
+  {
+   "name": "error with deep json",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 400,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "[ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ ]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]"
+    }
+   ],
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "requests": [
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:/3Ae8io/w4gg3nM6/+VhoY6OxtjiNLdmc9ywVDGt6KU=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:44:59 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 400,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "GET SERVER/container/object\n--------------------------------------------------------------------------------\nRESPONSE 400: 400 Bad Request\nERROR CODE UNAVAILABLE\n--------------------------------------------------------------------------------\n[ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ ]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]\n--------------------------------------------------------------------------------\n",
+   "error": ""
+  },
+  {
+   "name": "not modified",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 304,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": ""
+    }
+   ],
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "requests": [
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:/3Ae8io/w4gg3nM6/+VhoY6OxtjiNLdmc9ywVDGt6KU=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:44:59 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes"
+   },
+   "body": "",
+   "error": ""
+  },
+  {
+   "name": "moved",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 301,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": ""
+    }
+   ],
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "requests": [
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:/3Ae8io/w4gg3nM6/+VhoY6OxtjiNLdmc9ywVDGt6KU=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:44:59 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "GET SERVER/container/object\n--------------------------------------------------------------------------------\nRESPONSE 301: 301 Moved Permanently\nERROR CODE UNAVAILABLE\n--------------------------------------------------------------------------------\nResponse contained no body\n--------------------------------------------------------------------------------\n"
+  },
+  {
+   "name": "no content",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 204,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": ""
+    }
+   ],
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "requests": [
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:/3Ae8io/w4gg3nM6/+VhoY6OxtjiNLdmc9ywVDGt6KU=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:44:59 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 204,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "GET SERVER/container/object\n--------------------------------------------------------------------------------\nRESPONSE 204: 204 No Content\nERROR CODE UNAVAILABLE\n--------------------------------------------------------------------------------\nResponse contained no body\n--------------------------------------------------------------------------------\n",
+   "error": ""
+  },
+  {
+   "name": "accepted",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 202,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "x"
+    }
+   ],
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "requests": [
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:/3Ae8io/w4gg3nM6/+VhoY6OxtjiNLdmc9ywVDGt6KU=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:44:59 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 202,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "GET SERVER/container/object\n--------------------------------------------------------------------------------\nRESPONSE 202: 202 Accepted\nERROR CODE UNAVAILABLE\n--------------------------------------------------------------------------------\nx\n--------------------------------------------------------------------------------\n",
+   "error": ""
+  },
+  {
+   "name": "redirect",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 302,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "Location": "/other"
+     },
+     "body": ""
+    },
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "requests": [
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:/3Ae8io/w4gg3nM6/+VhoY6OxtjiNLdmc9ywVDGt6KU=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:44:59 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    },
+    {
+     "url": "/other",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:/3Ae8io/w4gg3nM6/+VhoY6OxtjiNLdmc9ywVDGt6KU=",
+      "referer": "http://127.0.0.1:53033/container/object",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:44:59 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "\"tag\"",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "retry",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 408,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "retry-after-ms": "1"
+     },
+     "body": ""
+    },
+    {
+     "status": 429,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "retry-after-ms": "1"
+     },
+     "body": ""
+    },
+    {
+     "status": 500,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "retry-after-ms": "1"
+     },
+     "body": ""
+    },
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "requests": [
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:/3Ae8io/w4gg3nM6/+VhoY6OxtjiNLdmc9ywVDGt6KU=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:44:59 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    },
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:/3Ae8io/w4gg3nM6/+VhoY6OxtjiNLdmc9ywVDGt6KU=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:44:59 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    },
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:/3Ae8io/w4gg3nM6/+VhoY6OxtjiNLdmc9ywVDGt6KU=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:44:59 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    },
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:/3Ae8io/w4gg3nM6/+VhoY6OxtjiNLdmc9ywVDGt6KU=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:44:59 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "\"tag\"",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "retry other statuses",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 502,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "retry-after-ms": "1"
+     },
+     "body": ""
+    },
+    {
+     "status": 503,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "retry-after-ms": "1"
+     },
+     "body": ""
+    },
+    {
+     "status": 504,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "retry-after-ms": "1"
+     },
+     "body": ""
+    },
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "requests": [
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:/3Ae8io/w4gg3nM6/+VhoY6OxtjiNLdmc9ywVDGt6KU=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:44:59 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    },
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:/3Ae8io/w4gg3nM6/+VhoY6OxtjiNLdmc9ywVDGt6KU=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:44:59 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    },
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:/3Ae8io/w4gg3nM6/+VhoY6OxtjiNLdmc9ywVDGt6KU=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:44:59 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    },
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:/3Ae8io/w4gg3nM6/+VhoY6OxtjiNLdmc9ywVDGt6KU=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:44:59 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "\"tag\"",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "retry too long",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 503,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "retry-after-ms": "1"
+     },
+     "body": ""
+    }
+   ],
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "requests": [
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:/3Ae8io/w4gg3nM6/+VhoY6OxtjiNLdmc9ywVDGt6KU=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:44:59 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    },
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:/3Ae8io/w4gg3nM6/+VhoY6OxtjiNLdmc9ywVDGt6KU=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:44:59 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    },
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:/3Ae8io/w4gg3nM6/+VhoY6OxtjiNLdmc9ywVDGt6KU=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:44:59 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    },
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:/3Ae8io/w4gg3nM6/+VhoY6OxtjiNLdmc9ywVDGt6KU=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:44:59 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 503,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "GET SERVER/container/object\n--------------------------------------------------------------------------------\nRESPONSE 503: 503 Service Unavailable\nERROR CODE UNAVAILABLE\n--------------------------------------------------------------------------------\nResponse contained no body\n--------------------------------------------------------------------------------\n",
+   "error": ""
+  },
+  {
+   "name": "retry after a date in the past",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 503,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "Retry-After": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": ""
+    },
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "requests": [
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:/3Ae8io/w4gg3nM6/+VhoY6OxtjiNLdmc9ywVDGt6KU=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:44:59 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    },
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:v0fRbGCVu1yRHK5yDFpa9BAw9NU+B4/fw/AIxrC4WnA=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:45:00 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "\"tag\"",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "retry after too many seconds",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 503,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "Retry-After": "61"
+     },
+     "body": ""
+    },
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "requests": [
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:v0fRbGCVu1yRHK5yDFpa9BAw9NU+B4/fw/AIxrC4WnA=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:45:00 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 503,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "GET SERVER/container/object\n--------------------------------------------------------------------------------\nRESPONSE 503: 503 Service Unavailable\nERROR CODE UNAVAILABLE\n--------------------------------------------------------------------------------\nResponse contained no body\n--------------------------------------------------------------------------------\n",
+   "error": ""
+  },
+  {
+   "name": "not repeated",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 501,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": ""
+    },
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "requests": [
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:v0fRbGCVu1yRHK5yDFpa9BAw9NU+B4/fw/AIxrC4WnA=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:45:00 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 501,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "GET SERVER/container/object\n--------------------------------------------------------------------------------\nRESPONSE 501: 501 Not Implemented\nERROR CODE UNAVAILABLE\n--------------------------------------------------------------------------------\nResponse contained no body\n--------------------------------------------------------------------------------\n",
+   "error": ""
+  },
+  {
+   "name": "encoding",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "container": "container",
+   "key": "a b/c+d/%2e/ü?#&=:@$,;~!*'()[]\"<>\\^`{|}.jpg",
+   "request": null,
+   "requests": [
+    {
+     "url": "/container/a%20b%2Fc+d%2F%252e%2F%C3%BC%3F%23&=:@$%2C%3B~%21%2A%27%28%29%5B%5D%22%3C%3E%5C%5E%60%7B%7C%7D.jpg",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:9iy690Y4GqJHuEf1g5NScO7IqVXtVi93emLPnn8or4E=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:45:00 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "\"tag\"",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "dot segment",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "container": "container",
+   "key": "a/./b",
+   "request": null,
+   "requests": [
+    {
+     "url": "/container/a%2F.%2Fb",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:ZRgBN29+3yD9JiG78UjVb+P6XMnz2xsR4uxznNrBPEI=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:45:00 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "\"tag\"",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "last dot segment",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "container": "container",
+   "key": "a/.",
+   "request": null,
+   "requests": [
+    {
+     "url": "/container/a%2F.",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:SUdGhUNgYMnndPHyx9A6RaAVxT9v7d3ob5NxHmzcSb0=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:45:00 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "\"tag\"",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "parent segment",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "container": "container",
+   "key": "a/../b",
+   "request": null,
+   "requests": [
+    {
+     "url": "/container/a%2F..%2Fb",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:i0H/6exDwC/544w1Nmoosyv//nQFwaO0ofvtwBVj3ow=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:45:00 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "\"tag\"",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "parent segments",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "container": "container",
+   "key": "../../denied/b",
+   "request": null,
+   "requests": [
+    {
+     "url": "/container/..%2F..%2Fdenied%2Fb",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:OAvZ+qK3rFEAUo4uqIaitdMxaIfb1jAFeJlYC4Cbv8A=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:45:00 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "\"tag\"",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "last parent segment",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "container": "container",
+   "key": "a/..",
+   "request": null,
+   "requests": [
+    {
+     "url": "/container/a%2F..",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:GslrSWbTX4cHyd8orTup3wPDhV28h4McX7HZvOJ7j9I=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:45:00 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "\"tag\"",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "dot",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "container": "container",
+   "key": ".",
+   "request": null,
+   "requests": [
+    {
+     "url": "/container/.",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:7AZ9X+CJzt38eSnD1Ob7E3N+EYMSr+Sy0VEskJHqtIE=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:45:00 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "\"tag\"",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "dots",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "container": "container",
+   "key": "..",
+   "request": null,
+   "requests": [
+    {
+     "url": "/container/..",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:XjYiJObc0WugPJ5SdkBmlvVVRRKBjhtfNT8ByBU47P8=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:45:00 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "\"tag\"",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "slashes",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "container": "container",
+   "key": "/a//b/",
+   "request": null,
+   "requests": [
+    {
+     "url": "/container/%2Fa%2F%2Fb%2F",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:t72ItE6Ky1RraVn3203wpO2qET2pLYImIDapIx6zT+s=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:45:00 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "\"tag\"",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "endpoint with a path",
+   "endpoint": "/base/",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "requests": [
+    {
+     "url": "/base/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:KE2VVfMPPeZ67O6CAQhd9nHyuo6BW0YLvYUZFBytoaE=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:45:00 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "\"tag\"",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "endpoint with a query",
+   "endpoint": "/base?b=2&a=x%20y&a=1",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "requests": [
+    {
+     "url": "/base/container/object?a=x%20y&a=1&b=2",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:RgNCIwzcPQqperW1ETczJD5NV/k70suX4xyQ6l/DBKI=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:45:00 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "\"tag\"",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "root container",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "container": "$root",
+   "key": "object",
+   "request": null,
+   "requests": [
+    {
+     "url": "/$root/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:7Gr8/sIFMsQpXUFcuEKAbOSYL607bCogC9ZkhItYb+M=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:45:00 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "\"tag\"",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "invalid container",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "container": "a?b",
+   "key": "object",
+   "request": null,
+   "requests": [],
+   "status": 404,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "invalid Azure Storage URL: invalid container name",
+   "error": ""
+  },
+  {
+   "name": "container with a space",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "container": " abc",
+   "key": "object",
+   "request": null,
+   "requests": [
+    {
+     "url": "/%20abc/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:nUQDtEwYqBuW+85D+pbuytOrkpzjl3Cvr0ERdhPg18c=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:45:00 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "\"tag\"",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "range",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 206,
+     "headers": {
+      "Content-Range": "bytes 2-4/10",
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "234"
+    }
+   ],
+   "container": "container",
+   "key": "object",
+   "request": {
+    "Range": "bytes=2-4"
+   },
+   "requests": [
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:RWlxTWPAeKs+6KmiffQPh9V9LtKLPNjMz24BDtbBWX0=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:45:00 GMT",
+      "x-ms-range": "bytes=2-4",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 206,
+   "headers": {
+    "accept-ranges": "bytes",
+    "content-length": "3",
+    "content-range": "bytes 2-4/10",
+    "content-type": "text/plain",
+    "etag": "\"tag\"",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "234",
+   "error": ""
+  },
+  {
+   "name": "range from",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 206,
+     "headers": {
+      "Content-Range": "bytes 2-4/10",
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "234"
+    }
+   ],
+   "container": "container",
+   "key": "object",
+   "request": {
+    "Range": "bytes=2-"
+   },
+   "requests": [
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:mZUAUSegvgHMjFfBeR36L8a3sWYqqfBqEuw9BUsn4y8=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:45:00 GMT",
+      "x-ms-range": "bytes=2-",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 206,
+   "headers": {
+    "accept-ranges": "bytes",
+    "content-length": "3",
+    "content-range": "bytes 2-4/10",
+    "content-type": "text/plain",
+    "etag": "\"tag\"",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "234",
+   "error": ""
+  },
+  {
+   "name": "range all",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "container": "container",
+   "key": "object",
+   "request": {
+    "Range": "bytes=0-"
+   },
+   "requests": [
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:v0fRbGCVu1yRHK5yDFpa9BAw9NU+B4/fw/AIxrC4WnA=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:45:00 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 206,
+   "headers": {
+    "accept-ranges": "bytes",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "\"tag\"",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "range first byte",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "container": "container",
+   "key": "object",
+   "request": {
+    "Range": "bytes=0-0"
+   },
+   "requests": [
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:v0fRbGCVu1yRHK5yDFpa9BAw9NU+B4/fw/AIxrC4WnA=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:45:00 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "\"tag\"",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "range suffix",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "container": "container",
+   "key": "object",
+   "request": {
+    "Range": "bytes=-3"
+   },
+   "requests": [],
+   "status": 416,
+   "headers": {},
+   "body": "",
+   "error": ""
+  },
+  {
+   "name": "range invalid",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "container": "container",
+   "key": "object",
+   "request": {
+    "Range": "bytes=x"
+   },
+   "requests": [],
+   "status": 416,
+   "headers": {},
+   "body": "",
+   "error": ""
+  },
+  {
+   "name": "range 416",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 416,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": ""
+    }
+   ],
+   "container": "container",
+   "key": "object",
+   "request": {
+    "Range": "bytes=20-24"
+   },
+   "requests": [
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:pVK0rEj19J3Ys33B2n9ap91TKPqgf477gN38k4Pr4Ps=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:45:00 GMT",
+      "x-ms-range": "bytes=20-24",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 416,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "GET SERVER/container/object\n--------------------------------------------------------------------------------\nRESPONSE 416: 416 Requested Range Not Satisfiable\nERROR CODE UNAVAILABLE\n--------------------------------------------------------------------------------\nResponse contained no body\n--------------------------------------------------------------------------------\n",
+   "error": ""
+  },
+  {
+   "name": "range with the same etag",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 206,
+     "headers": {
+      "Content-Range": "bytes 2-4/10",
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "234"
+    }
+   ],
+   "container": "container",
+   "key": "object",
+   "request": {
+    "If-None-Match": "\"tag\"",
+    "Range": "bytes=2-4"
+   },
+   "requests": [
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:RWlxTWPAeKs+6KmiffQPh9V9LtKLPNjMz24BDtbBWX0=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:45:00 GMT",
+      "x-ms-range": "bytes=2-4",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 206,
+   "headers": {
+    "accept-ranges": "bytes",
+    "content-length": "3",
+    "content-range": "bytes 2-4/10",
+    "content-type": "text/plain",
+    "etag": "\"tag\"",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "234",
+   "error": ""
+  },
+  {
+   "name": "same etag",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "container": "container",
+   "key": "object",
+   "request": {
+    "If-None-Match": "\"tag\""
+   },
+   "requests": [
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:v0fRbGCVu1yRHK5yDFpa9BAw9NU+B4/fw/AIxrC4WnA=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:45:00 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 304,
+   "headers": {
+    "etag": "\"tag\"",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "",
+   "error": ""
+  },
+  {
+   "name": "other etag",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "container": "container",
+   "key": "object",
+   "request": {
+    "If-None-Match": "x"
+   },
+   "requests": [
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:v0fRbGCVu1yRHK5yDFpa9BAw9NU+B4/fw/AIxrC4WnA=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:45:00 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "\"tag\"",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "same date",
+   "endpoint": "",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "container": "container",
+   "key": "object",
+   "request": {
+    "If-Modified-Since": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "requests": [
+    {
+     "url": "/container/object",
+     "headers": {
+      "accept": "application/octet-stream",
+      "authorization": "SharedKey testaccount:v0fRbGCVu1yRHK5yDFpa9BAw9NU+B4/fw/AIxrC4WnA=",
+      "user-agent": "azsdk-go-azblob/v1.8.4 (go1.27.4; darwin)",
+      "x-ms-date": "Fri, 25 Dec 2026 10:45:00 GMT",
+      "x-ms-version": "2026-12-06"
+     }
+    }
+   ],
+   "status": 304,
+   "headers": {
+    "etag": "\"tag\"",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "",
+   "error": ""
+  }
+ ],
+ "errors": {
+  "endpoint": "parse \"http://a b/\": invalid character \" \" in host name",
+  "key": "decode account key: illegal base64 data at input byte 0",
+  "plain http": "authorized requests are not permitted for non-TLS protected (https) endpoints",
+  "selection": "invalid AZURE_TOKEN_CREDENTIALS value \"x\". Valid values are \"dev\", \"prod\", or the name of any credential type in the default chain. See https://aka.ms/azsdk/go/identity/docs#DefaultAzureCredential for more information"
+ },
+ "host": "127.0.0.1:53033"
+}

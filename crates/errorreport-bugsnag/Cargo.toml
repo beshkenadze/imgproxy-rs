@@ -1,0 +1,20 @@
+[package]
+name = "imgproxy-errorreport-bugsnag"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+http = "1.6.0"
+imgproxy-base.workspace = true
+imgproxy-env.workspace = true
+imgproxy-errorreport-common.workspace = true
+imgproxy-meta.workspace = true
+jiff = "1.1.1"
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls"] }
+serde_json = "1.0.157"
+tracing = "0.1.45"
+
+[dev-dependencies]
+imgproxy-errorreport-common = { workspace = true, features = ["testing"] }

@@ -38,7 +38,17 @@ fn a(key: &'static str, value: impl Into<Value>) -> Attr {
 
 fn new_handler(level: Level, format: Format) -> (Handler, SharedBuf) {
     let buf = SharedBuf::default();
-    (Handler::new(buf.clone(), Config { level, format }), buf)
+    (
+        Handler::new(
+            buf.clone(),
+            Config {
+                level,
+                format,
+                ..Config::default()
+            },
+        ),
+        buf,
+    )
 }
 
 /// Go tests use UTC; here the time is always shown in the local zone.
@@ -567,6 +577,7 @@ fn output_matches_go() {
         let config = Config {
             level: Level::Debug,
             format,
+            ..Config::default()
         };
         log_golden_records(&Handler::new(StripTime(format, buf.clone()), config));
 
@@ -645,13 +656,33 @@ fn config_format() {
 }
 
 #[test]
-fn config_rejects_syslog() {
-    let load = |value| Config::load_from_env(&Env::from_pairs([("IMGPROXY_SYSLOG_ENABLE", value)]));
+fn config_loads_and_validates_syslog() {
+    let env = Env::from_pairs([
+        ("IMGPROXY_SYSLOG_ENABLE", "true"),
+        ("IMGPROXY_SYSLOG_NETWORK", "udp"),
+    ]);
+    let config = Config::load_from_env(&env).unwrap();
+    assert!(config.syslog.enabled);
+    assert!(config.validate().is_err());
+    assert!(Config::default().validate().is_ok());
+}
 
-    assert!(load("false").is_ok());
-    let err = load("true").unwrap_err().to_string();
-    assert!(err.contains("IMGPROXY_SYSLOG_ENABLE"), "{err}");
-    assert!(err.contains("syslog is not supported"), "{err}");
+#[test]
+fn syslog_config_level() {
+    use imgproxy_logger_syslog::Level as SyslogLevel;
+
+    for (log_level, syslog_level, expected) in [
+        ("", "", SyslogLevel::Info),
+        ("warn", "error", SyslogLevel::Error),
+        ("", "debug", SyslogLevel::Debug),
+        ("debug", "", SyslogLevel::Debug),
+    ] {
+        let env = Env::from_pairs([
+            ("IMGPROXY_LOG_LEVEL", log_level),
+            ("IMGPROXY_SYSLOG_LEVEL", syslog_level),
+        ]);
+        assert_eq!(Config::load_from_env(&env).unwrap().syslog.level, expected);
+    }
 }
 
 #[test]

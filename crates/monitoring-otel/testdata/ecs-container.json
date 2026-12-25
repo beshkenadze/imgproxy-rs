@@ -1,0 +1,11 @@
+{
+  "DockerId": "ea32192c8553fbff06c9340478a2ff089b2bb5646fb718b4ee206641c9086d66",
+  "Name": "imgproxy",
+  "ContainerARN": "arn:aws:ecs:us-west-2:111122223333:container/0206b271",
+  "LogDriver": "awslogs",
+  "LogOptions": {
+    "awslogs-group": "/ecs/metadata",
+    "awslogs-region": "us-west-2",
+    "awslogs-stream": "ecs/curl/8f03e41243824aea923aca126495f665"
+  }
+}

@@ -2,6 +2,7 @@ use std::sync::Arc;
 
 use http::header::{HeaderMap, HeaderValue, USER_AGENT};
 use imgproxy_base::errctx::{Error, Result};
+use imgproxy_env::Env;
 use imgproxy_fetcher_transport::{
     self as transport, Context, RoundTripper, Transport, Url, escape_url,
 };
@@ -26,11 +27,11 @@ pub struct Fetcher {
 }
 
 impl Fetcher {
-    pub fn new(config: Config) -> Result<Self> {
+    pub async fn new(config: Config, env: &Env) -> Result<Self> {
         config.validate()?;
 
         Ok(Self {
-            transport: Arc::new(Transport::new(&config.transport)?),
+            transport: Arc::new(Transport::new(&config.transport, env).await?),
             config: Arc::new(config),
         })
     }

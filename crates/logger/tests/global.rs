@@ -25,6 +25,7 @@ fn global_logger() {
     let config = |level| Config {
         level,
         format: Format::Structured,
+        ..Config::default()
     };
     let event = |msg: &str| tracing::warn!(target: "imgproxy_test", "{msg}");
 

@@ -1,0 +1,1241 @@
+{
+ "objects": {
+  "archived": {
+   "status": 403,
+   "headers": {
+    "Content-Type": "application/xml"
+   },
+   "body": "PD94bWwgdmVyc2lvbj0iMS4wIj8+PEVycm9yPjxDb2RlPkludmFsaWRPYmplY3RTdGF0ZTwvQ29kZT48TWVzc2FnZT5hcmNoaXZlZDwvTWVzc2FnZT48L0Vycm9yPg=="
+  },
+  "expired": {
+   "status": 400,
+   "headers": {
+    "Content-Type": "application/xml"
+   },
+   "body": "PD94bWwgdmVyc2lvbj0iMS4wIj8+PEVycm9yPjxDb2RlPkV4cGlyZWRUb2tlbjwvQ29kZT48TWVzc2FnZT5leHBpcmVkPC9NZXNzYWdlPjwvRXJyb3I+"
+  },
+  "forbidden": {
+   "status": 403,
+   "headers": {},
+   "body": null
+  },
+  "missing": {
+   "status": 404,
+   "headers": {
+    "Content-Type": "application/xml"
+   },
+   "body": "PD94bWwgdmVyc2lvbj0iMS4wIj8+PEVycm9yPjxDb2RlPk5vU3VjaEtleTwvQ29kZT48TWVzc2FnZT5ubyBrZXk8L01lc3NhZ2U+PC9FcnJvcj4="
+  },
+  "no-bucket": {
+   "status": 404,
+   "headers": {
+    "Content-Type": "application/xml"
+   },
+   "body": "PD94bWwgdmVyc2lvbj0iMS4wIj8+PEVycm9yPjxDb2RlPk5vU3VjaEJ1Y2tldDwvQ29kZT48TWVzc2FnZT5ubyBidWNrZXQ8L01lc3NhZ2U+PC9FcnJvcj4="
+  },
+  "no-code": {
+   "status": 400,
+   "headers": {
+    "Content-Type": "application/xml"
+   },
+   "body": "PD94bWwgdmVyc2lvbj0iMS4wIj8+PEVycm9yPjxDb2RlPjwvQ29kZT48TWVzc2FnZT50ZXh0IG9ubHk8L01lc3NhZ2U+PC9FcnJvcj4="
+  },
+  "not-modified": {
+   "status": 304,
+   "headers": {},
+   "body": null
+  },
+  "not-xml": {
+   "status": 400,
+   "headers": {},
+   "body": "dGV4dA=="
+  },
+  "plain": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/plain"
+   },
+   "body": "dGhlIGNvbnRlbnQgb2YgdGhlIG9iamVjdA=="
+  },
+  "redirect": {
+   "status": 301,
+   "headers": {
+    "Content-Type": "application/xml"
+   },
+   "body": "PD94bWwgdmVyc2lvbj0iMS4wIj8+PEVycm9yPjxDb2RlPlBlcm1hbmVudFJlZGlyZWN0PC9Db2RlPjxNZXNzYWdlPmVsc2V3aGVyZTwvTWVzc2FnZT48L0Vycm9yPg=="
+  },
+  "slow-down": {
+   "status": 503,
+   "headers": {
+    "Content-Type": "application/xml"
+   },
+   "body": "PD94bWwgdmVyc2lvbj0iMS4wIj8+PEVycm9yPjxDb2RlPlNsb3dEb3duPC9Db2RlPjxNZXNzYWdlPnNsb3dlcjwvTWVzc2FnZT48L0Vycm9yPg=="
+  },
+  "unavailable": {
+   "status": 503,
+   "headers": {},
+   "body": null
+  },
+  "v1": {
+   "status": 200,
+   "headers": {
+    "x-amz-meta-x-amz-iv": "AAAA",
+    "x-amz-meta-x-amz-key": "AAAA"
+   },
+   "body": "eA=="
+  },
+  "v2": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/plain",
+    "x-amz-meta-x-amz-cek-alg": "AES/GCM/NoPadding",
+    "x-amz-meta-x-amz-iv": "d+l/xMw2ZbxUWTjG",
+    "x-amz-meta-x-amz-key-v2": "eyJhIjoiYiIsImF3czp4LWFtei1jZWstYWxnIjoiQUVTL0dDTS9Ob1BhZGRpbmcifQ==",
+    "x-amz-meta-x-amz-matdesc": "{\"a\":\"b\",\"aws:x-amz-cek-alg\":\"AES/GCM/NoPadding\"}",
+    "x-amz-meta-x-amz-tag-len": "128",
+    "x-amz-meta-x-amz-unencrypted-content-length": "25",
+    "x-amz-meta-x-amz-wrap-alg": "kms+context"
+   },
+   "body": "MbjjERy1epzliTwfwcKqMG4lZqRS8hhr9L6NqdcV728qefjSWyGARTk="
+  },
+  "v2-cbc": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/plain",
+    "x-amz-meta-x-amz-cek-alg": "AES/CBC/PKCS5Padding",
+    "x-amz-meta-x-amz-iv": "d+l/xMw2ZbxUWTjG",
+    "x-amz-meta-x-amz-key-v2": "eyJhIjoiYiIsImF3czp4LWFtei1jZWstYWxnIjoiQUVTL0dDTS9Ob1BhZGRpbmcifQ==",
+    "x-amz-meta-x-amz-matdesc": "{\"a\":\"b\",\"aws:x-amz-cek-alg\":\"AES/GCM/NoPadding\"}",
+    "x-amz-meta-x-amz-tag-len": "128",
+    "x-amz-meta-x-amz-unencrypted-content-length": "25",
+    "x-amz-meta-x-amz-wrap-alg": "kms+context"
+   },
+   "body": "MbjjERy1epzliTwfwcKqMG4lZqRS8hhr9L6NqdcV728qefjSWyGARTk="
+  },
+  "v2-ctr": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/plain",
+    "x-amz-meta-x-amz-cek-alg": "AES/CTR/NoPadding",
+    "x-amz-meta-x-amz-iv": "d+l/xMw2ZbxUWTjG",
+    "x-amz-meta-x-amz-key-v2": "eyJhIjoiYiIsImF3czp4LWFtei1jZWstYWxnIjoiQUVTL0dDTS9Ob1BhZGRpbmcifQ==",
+    "x-amz-meta-x-amz-matdesc": "{\"a\":\"b\",\"aws:x-amz-cek-alg\":\"AES/GCM/NoPadding\"}",
+    "x-amz-meta-x-amz-tag-len": "128",
+    "x-amz-meta-x-amz-unencrypted-content-length": "25",
+    "x-amz-meta-x-amz-wrap-alg": "kms+context"
+   },
+   "body": "MbjjERy1epzliTwfwcKqMG4lZqRS8hhr9L6NqdcV728qefjSWyGARTk="
+  },
+  "v2-empty": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/plain",
+    "x-amz-meta-x-amz-cek-alg": "",
+    "x-amz-meta-x-amz-iv": "d+l/xMw2ZbxUWTjG",
+    "x-amz-meta-x-amz-key-v2": "eyJhIjoiYiIsImF3czp4LWFtei1jZWstYWxnIjoiQUVTL0dDTS9Ob1BhZGRpbmcifQ==",
+    "x-amz-meta-x-amz-matdesc": "{\"a\":\"b\",\"aws:x-amz-cek-alg\":\"AES/GCM/NoPadding\"}",
+    "x-amz-meta-x-amz-tag-len": "128",
+    "x-amz-meta-x-amz-unencrypted-content-length": "25",
+    "x-amz-meta-x-amz-wrap-alg": "kms+context"
+   },
+   "body": "MbjjERy1epzliTwfwcKqMG4lZqRS8hhr9L6NqdcV728qefjSWyGARTk="
+  },
+  "v2-instructions": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/plain"
+   },
+   "body": "MbjjERy1epzliTwfwcKqMG4lZqRS8hhr9L6NqdcV728qefjSWyGARTk="
+  },
+  "v2-instructions.instruction": {
+   "status": 200,
+   "headers": {},
+   "body": "eyJ4LWFtei1jZWstYWxnIjoiQUVTL0dDTS9Ob1BhZGRpbmciLCJ4LWFtei1pdiI6ImQrbC94TXcyWmJ4VVdUakciLCJ4LWFtei1rZXktdjIiOiJleUpoSWpvaVlpSXNJbUYzY3pwNExXRnRlaTFqWldzdFlXeG5Jam9pUVVWVEwwZERUUzlPYjFCaFpHUnBibWNpZlE9PSIsIngtYW16LW1hdGRlc2MiOiJ7XCJhXCI6XCJiXCIsXCJhd3M6eC1hbXotY2VrLWFsZ1wiOlwiQUVTL0dDTS9Ob1BhZGRpbmdcIn0iLCJ4LWFtei10YWctbGVuIjoiMTI4IiwieC1hbXotdW5lbmNyeXB0ZWQtY29udGVudC1sZW5ndGgiOiIyNSIsIngtYW16LXdyYXAtYWxnIjoia21zK2NvbnRleHQifQ=="
+  },
+  "v2-iv-number": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/plain"
+   },
+   "body": "MbjjERy1epzliTwfwcKqMG4lZqRS8hhr9L6NqdcV728qefjSWyGARTk="
+  },
+  "v2-iv-number.instruction": {
+   "status": 200,
+   "headers": {},
+   "body": "eyJ4LWFtei1jZWstYWxnIjoiQUVTL0dDTS9Ob1BhZGRpbmciLCJ4LWFtei1pdiI6ImQrbC94TXcyWmJ4VVdUakciLCJ4LWFtei1rZXktdjIiOiJleUpoSWpvaVlpSXNJbUYzY3pwNExXRnRlaTFqWldzdFlXeG5Jam9pUVVWVEwwZERUUzlPYjFCaFpHUnBibWNpZlE9PSIsIngtYW16LW1hdGRlc2MiOiJ7XCJhXCI6XCJiXCIsXCJhd3M6eC1hbXotY2VrLWFsZ1wiOlwiQUVTL0dDTS9Ob1BhZGRpbmdcIn0iLCJ4LWFtei10YWctbGVuIjoiMTI4IiwieC1hbXotdW5lbmNyeXB0ZWQtY29udGVudC1sZW5ndGgiOiIyNSIsIngtYW16LXdyYXAtYWxnIjoia21zK2NvbnRleHQiLCJ4LWFtei1pdiI6NX0="
+  },
+  "v2-iv-object": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/plain"
+   },
+   "body": "MbjjERy1epzliTwfwcKqMG4lZqRS8hhr9L6NqdcV728qefjSWyGARTk="
+  },
+  "v2-iv-object.instruction": {
+   "status": 200,
+   "headers": {},
+   "body": "eyJ4LWFtei1jZWstYWxnIjoiQUVTL0dDTS9Ob1BhZGRpbmciLCJ4LWFtei1pdiI6ImQrbC94TXcyWmJ4VVdUakciLCJ4LWFtei1rZXktdjIiOiJleUpoSWpvaVlpSXNJbUYzY3pwNExXRnRlaTFqWldzdFlXeG5Jam9pUVVWVEwwZERUUzlPYjFCaFpHUnBibWNpZlE9PSIsIngtYW16LW1hdGRlc2MiOiJ7XCJhXCI6XCJiXCIsXCJhd3M6eC1hbXotY2VrLWFsZ1wiOlwiQUVTL0dDTS9Ob1BhZGRpbmdcIn0iLCJ4LWFtei10YWctbGVuIjoiMTI4IiwieC1hbXotdW5lbmNyeXB0ZWQtY29udGVudC1sZW5ndGgiOiIyNSIsIngtYW16LXdyYXAtYWxnIjoia21zK2NvbnRleHQiLCJ4LWFtei1pdiI6e319"
+  },
+  "v2-kms": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/plain",
+    "x-amz-meta-x-amz-cek-alg": "AES/GCM/NoPadding",
+    "x-amz-meta-x-amz-iv": "d+l/xMw2ZbxUWTjG",
+    "x-amz-meta-x-amz-key-v2": "eyJhIjoiYiIsImF3czp4LWFtei1jZWstYWxnIjoiQUVTL0dDTS9Ob1BhZGRpbmcifQ==",
+    "x-amz-meta-x-amz-matdesc": "{\"a\":\"b\",\"aws:x-amz-cek-alg\":\"AES/GCM/NoPadding\"}",
+    "x-amz-meta-x-amz-tag-len": "128",
+    "x-amz-meta-x-amz-unencrypted-content-length": "25",
+    "x-amz-meta-x-amz-wrap-alg": "kms"
+   },
+   "body": "MbjjERy1epzliTwfwcKqMG4lZqRS8hhr9L6NqdcV728qefjSWyGARTk="
+  },
+  "v2-latin1": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/plain",
+    "x-amz-meta-x-amz-cek-alg": "AES/GCM/NoPadding",
+    "x-amz-meta-x-amz-iv": "d+l/xMw2ZbxUWTjG",
+    "x-amz-meta-x-amz-key-v2": "eyJhIjoiw6kiLCJhd3M6eC1hbXotY2VrLWFsZyI6IkFFUy9HQ00vTm9QYWRkaW5nIn0=",
+    "x-amz-meta-x-amz-matdesc": "{\"a\":\"Ã©\",\"aws:x-amz-cek-alg\":\"AES/GCM/NoPadding\"}",
+    "x-amz-meta-x-amz-tag-len": "128",
+    "x-amz-meta-x-amz-unencrypted-content-length": "25",
+    "x-amz-meta-x-amz-wrap-alg": "kms+context"
+   },
+   "body": "MbjjERy1epzliTwfwcKqMG4lZqRS8hhr9L6NqdcV728qefjSWyGARTk="
+  },
+  "v2-length-big": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/plain"
+   },
+   "body": "MbjjERy1epzliTwfwcKqMG4lZqRS8hhr9L6NqdcV728qefjSWyGARTk="
+  },
+  "v2-length-big.instruction": {
+   "status": 200,
+   "headers": {},
+   "body": "eyJ4LWFtei1jZWstYWxnIjoiQUVTL0dDTS9Ob1BhZGRpbmciLCJ4LWFtei1pdiI6ImQrbC94TXcyWmJ4VVdUakciLCJ4LWFtei1rZXktdjIiOiJleUpoSWpvaVlpSXNJbUYzY3pwNExXRnRlaTFqWldzdFlXeG5Jam9pUVVWVEwwZERUUzlPYjFCaFpHUnBibWNpZlE9PSIsIngtYW16LW1hdGRlc2MiOiJ7XCJhXCI6XCJiXCIsXCJhd3M6eC1hbXotY2VrLWFsZ1wiOlwiQUVTL0dDTS9Ob1BhZGRpbmdcIn0iLCJ4LWFtei10YWctbGVuIjoiMTI4IiwieC1hbXotdW5lbmNyeXB0ZWQtY29udGVudC1sZW5ndGgiOiIyNSIsIngtYW16LXdyYXAtYWxnIjoia21zK2NvbnRleHQiLCJ4LWFtei11bmVuY3J5cHRlZC1jb250ZW50LWxlbmd0aCI6OTIyMzM3MjAzNjg1NDc3NTgwOH0="
+  },
+  "v2-length-list": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/plain"
+   },
+   "body": "MbjjERy1epzliTwfwcKqMG4lZqRS8hhr9L6NqdcV728qefjSWyGARTk="
+  },
+  "v2-length-list.instruction": {
+   "status": 200,
+   "headers": {},
+   "body": "eyJ4LWFtei1jZWstYWxnIjoiQUVTL0dDTS9Ob1BhZGRpbmciLCJ4LWFtei1pdiI6ImQrbC94TXcyWmJ4VVdUakciLCJ4LWFtei1rZXktdjIiOiJleUpoSWpvaVlpSXNJbUYzY3pwNExXRnRlaTFqWldzdFlXeG5Jam9pUVVWVEwwZERUUzlPYjFCaFpHUnBibWNpZlE9PSIsIngtYW16LW1hdGRlc2MiOiJ7XCJhXCI6XCJiXCIsXCJhd3M6eC1hbXotY2VrLWFsZ1wiOlwiQUVTL0dDTS9Ob1BhZGRpbmdcIn0iLCJ4LWFtei10YWctbGVuIjoiMTI4IiwieC1hbXotdW5lbmNyeXB0ZWQtY29udGVudC1sZW5ndGgiOiIyNSIsIngtYW16LXdyYXAtYWxnIjoia21zK2NvbnRleHQiLCJ4LWFtei11bmVuY3J5cHRlZC1jb250ZW50LWxlbmd0aCI6W119"
+  },
+  "v2-no-wrapping": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/plain",
+    "x-amz-meta-x-amz-cek-alg": "AES/GCM/NoPadding",
+    "x-amz-meta-x-amz-iv": "d+l/xMw2ZbxUWTjG",
+    "x-amz-meta-x-amz-key-v2": "eyJhIjoiYiIsImF3czp4LWFtei1jZWstYWxnIjoiQUVTL0dDTS9Ob1BhZGRpbmcifQ==",
+    "x-amz-meta-x-amz-matdesc": "{\"a\":\"b\",\"aws:x-amz-cek-alg\":\"AES/GCM/NoPadding\"}",
+    "x-amz-meta-x-amz-tag-len": "128",
+    "x-amz-meta-x-amz-unencrypted-content-length": "25",
+    "x-amz-meta-x-amz-wrap-alg": ""
+   },
+   "body": "MbjjERy1epzliTwfwcKqMG4lZqRS8hhr9L6NqdcV728qefjSWyGARTk="
+  },
+  "v2-nonce": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/plain",
+    "x-amz-meta-x-amz-cek-alg": "AES/GCM/NoPadding",
+    "x-amz-meta-x-amz-iv": "AAAA",
+    "x-amz-meta-x-amz-key-v2": "eyJhIjoiYiIsImF3czp4LWFtei1jZWstYWxnIjoiQUVTL0dDTS9Ob1BhZGRpbmcifQ==",
+    "x-amz-meta-x-amz-matdesc": "{\"a\":\"b\",\"aws:x-amz-cek-alg\":\"AES/GCM/NoPadding\"}",
+    "x-amz-meta-x-amz-tag-len": "128",
+    "x-amz-meta-x-amz-unencrypted-content-length": "25",
+    "x-amz-meta-x-amz-wrap-alg": "kms+context"
+   },
+   "body": "MbjjERy1epzliTwfwcKqMG4lZqRS8hhr9L6NqdcV728qefjSWyGARTk="
+  },
+  "v2-partial": {
+   "status": 206,
+   "headers": {
+    "Content-Range": "bytes 0-40/41",
+    "Content-Type": "text/plain",
+    "x-amz-meta-x-amz-cek-alg": "AES/GCM/NoPadding",
+    "x-amz-meta-x-amz-iv": "d+l/xMw2ZbxUWTjG",
+    "x-amz-meta-x-amz-key-v2": "eyJhIjoiYiIsImF3czp4LWFtei1jZWstYWxnIjoiQUVTL0dDTS9Ob1BhZGRpbmcifQ==",
+    "x-amz-meta-x-amz-matdesc": "{\"a\":\"b\",\"aws:x-amz-cek-alg\":\"AES/GCM/NoPadding\"}",
+    "x-amz-meta-x-amz-tag-len": "128",
+    "x-amz-meta-x-amz-unencrypted-content-length": "25",
+    "x-amz-meta-x-amz-wrap-alg": "kms+context"
+   },
+   "body": "MbjjERy1epzliTwfwcKqMG4lZqRS8hhr9L6NqdcV728qefjSWyGARTk="
+  },
+  "v2-tag-exponent": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/plain"
+   },
+   "body": "MbjjERy1epzliTwfwcKqMG4lZqRS8hhr9L6NqdcV728qefjSWyGARTk="
+  },
+  "v2-tag-exponent.instruction": {
+   "status": 200,
+   "headers": {},
+   "body": "eyJ4LWFtei1jZWstYWxnIjoiQUVTL0dDTS9Ob1BhZGRpbmciLCJ4LWFtei1pdiI6ImQrbC94TXcyWmJ4VVdUakciLCJ4LWFtei1rZXktdjIiOiJleUpoSWpvaVlpSXNJbUYzY3pwNExXRnRlaTFqWldzdFlXeG5Jam9pUVVWVEwwZERUUzlPYjFCaFpHUnBibWNpZlE9PSIsIngtYW16LW1hdGRlc2MiOiJ7XCJhXCI6XCJiXCIsXCJhd3M6eC1hbXotY2VrLWFsZ1wiOlwiQUVTL0dDTS9Ob1BhZGRpbmdcIn0iLCJ4LWFtei10YWctbGVuIjoiMTI4IiwieC1hbXotdW5lbmNyeXB0ZWQtY29udGVudC1sZW5ndGgiOiIyNSIsIngtYW16LXdyYXAtYWxnIjoia21zK2NvbnRleHQiLCJ4LWFtei10YWctbGVuIjoxZTJ9"
+  },
+  "v2-tag-float": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/plain"
+   },
+   "body": "MbjjERy1epzliTwfwcKqMG4lZqRS8hhr9L6NqdcV728qefjSWyGARTk="
+  },
+  "v2-tag-float.instruction": {
+   "status": 200,
+   "headers": {},
+   "body": "eyJ4LWFtei1jZWstYWxnIjoiQUVTL0dDTS9Ob1BhZGRpbmciLCJ4LWFtei1pdiI6ImQrbC94TXcyWmJ4VVdUakciLCJ4LWFtei1rZXktdjIiOiJleUpoSWpvaVlpSXNJbUYzY3pwNExXRnRlaTFqWldzdFlXeG5Jam9pUVVWVEwwZERUUzlPYjFCaFpHUnBibWNpZlE9PSIsIngtYW16LW1hdGRlc2MiOiJ7XCJhXCI6XCJiXCIsXCJhd3M6eC1hbXotY2VrLWFsZ1wiOlwiQUVTL0dDTS9Ob1BhZGRpbmdcIn0iLCJ4LWFtei10YWctbGVuIjoiMTI4IiwieC1hbXotdW5lbmNyeXB0ZWQtY29udGVudC1sZW5ndGgiOiIyNSIsIngtYW16LXdyYXAtYWxnIjoia21zK2NvbnRleHQiLCJ4LWFtei10YWctbGVuIjoxLjV9"
+  },
+  "v2-tag-null": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/plain"
+   },
+   "body": "MbjjERy1epzliTwfwcKqMG4lZqRS8hhr9L6NqdcV728qefjSWyGARTk="
+  },
+  "v2-tag-null.instruction": {
+   "status": 200,
+   "headers": {},
+   "body": "eyJ4LWFtei1jZWstYWxnIjoiQUVTL0dDTS9Ob1BhZGRpbmciLCJ4LWFtei1pdiI6ImQrbC94TXcyWmJ4VVdUakciLCJ4LWFtei1rZXktdjIiOiJleUpoSWpvaVlpSXNJbUYzY3pwNExXRnRlaTFqWldzdFlXeG5Jam9pUVVWVEwwZERUUzlPYjFCaFpHUnBibWNpZlE9PSIsIngtYW16LW1hdGRlc2MiOiJ7XCJhXCI6XCJiXCIsXCJhd3M6eC1hbXotY2VrLWFsZ1wiOlwiQUVTL0dDTS9Ob1BhZGRpbmdcIn0iLCJ4LWFtei10YWctbGVuIjoiMTI4IiwieC1hbXotdW5lbmNyeXB0ZWQtY29udGVudC1sZW5ndGgiOiIyNSIsIngtYW16LXdyYXAtYWxnIjoia21zK2NvbnRleHQiLCJ4LWFtei10YWctbGVuIjpudWxsfQ=="
+  },
+  "v2-tag-number": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/plain"
+   },
+   "body": "MbjjERy1epzliTwfwcKqMG4lZqRS8hhr9L6NqdcV728qefjSWyGARTk="
+  },
+  "v2-tag-number.instruction": {
+   "status": 200,
+   "headers": {},
+   "body": "eyJ4LWFtei1jZWstYWxnIjoiQUVTL0dDTS9Ob1BhZGRpbmciLCJ4LWFtei1pdiI6ImQrbC94TXcyWmJ4VVdUakciLCJ4LWFtei1rZXktdjIiOiJleUpoSWpvaVlpSXNJbUYzY3pwNExXRnRlaTFqWldzdFlXeG5Jam9pUVVWVEwwZERUUzlPYjFCaFpHUnBibWNpZlE9PSIsIngtYW16LW1hdGRlc2MiOiJ7XCJhXCI6XCJiXCIsXCJhd3M6eC1hbXotY2VrLWFsZ1wiOlwiQUVTL0dDTS9Ob1BhZGRpbmdcIn0iLCJ4LWFtei10YWctbGVuIjoiMTI4IiwieC1hbXotdW5lbmNyeXB0ZWQtY29udGVudC1sZW5ndGgiOiIyNSIsIngtYW16LXdyYXAtYWxnIjoia21zK2NvbnRleHQiLCJ4LWFtei10YWctbGVuIjoxMjh9"
+  },
+  "v2-tag-text": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/plain"
+   },
+   "body": "MbjjERy1epzliTwfwcKqMG4lZqRS8hhr9L6NqdcV728qefjSWyGARTk="
+  },
+  "v2-tag-text.instruction": {
+   "status": 200,
+   "headers": {},
+   "body": "eyJ4LWFtei1jZWstYWxnIjoiQUVTL0dDTS9Ob1BhZGRpbmciLCJ4LWFtei1pdiI6ImQrbC94TXcyWmJ4VVdUakciLCJ4LWFtei1rZXktdjIiOiJleUpoSWpvaVlpSXNJbUYzY3pwNExXRnRlaTFqWldzdFlXeG5Jam9pUVVWVEwwZERUUzlPYjFCaFpHUnBibWNpZlE9PSIsIngtYW16LW1hdGRlc2MiOiJ7XCJhXCI6XCJiXCIsXCJhd3M6eC1hbXotY2VrLWFsZ1wiOlwiQUVTL0dDTS9Ob1BhZGRpbmdcIn0iLCJ4LWFtei10YWctbGVuIjoiMTI4IiwieC1hbXotdW5lbmNyeXB0ZWQtY29udGVudC1sZW5ndGgiOiIyNSIsIngtYW16LXdyYXAtYWxnIjoia21zK2NvbnRleHQiLCJYLUFtei1UYWctTGVuIjoiYW55In0="
+  },
+  "v2-tag-true": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/plain"
+   },
+   "body": "MbjjERy1epzliTwfwcKqMG4lZqRS8hhr9L6NqdcV728qefjSWyGARTk="
+  },
+  "v2-tag-true.instruction": {
+   "status": 200,
+   "headers": {},
+   "body": "eyJ4LWFtei1jZWstYWxnIjoiQUVTL0dDTS9Ob1BhZGRpbmciLCJ4LWFtei1pdiI6ImQrbC94TXcyWmJ4VVdUakciLCJ4LWFtei1rZXktdjIiOiJleUpoSWpvaVlpSXNJbUYzY3pwNExXRnRlaTFqWldzdFlXeG5Jam9pUVVWVEwwZERUUzlPYjFCaFpHUnBibWNpZlE9PSIsIngtYW16LW1hdGRlc2MiOiJ7XCJhXCI6XCJiXCIsXCJhd3M6eC1hbXotY2VrLWFsZ1wiOlwiQUVTL0dDTS9Ob1BhZGRpbmdcIn0iLCJ4LWFtei10YWctbGVuIjoiMTI4IiwieC1hbXotdW5lbmNyeXB0ZWQtY29udGVudC1sZW5ndGgiOiIyNSIsIngtYW16LXdyYXAtYWxnIjoia21zK2NvbnRleHQiLCJ4LWFtei10YWctbGVuIjp0cnVlfQ=="
+  },
+  "v2-tampered": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/plain",
+    "x-amz-meta-x-amz-cek-alg": "AES/GCM/NoPadding",
+    "x-amz-meta-x-amz-iv": "d+l/xMw2ZbxUWTjG",
+    "x-amz-meta-x-amz-key-v2": "eyJhIjoiYiIsImF3czp4LWFtei1jZWstYWxnIjoiQUVTL0dDTS9Ob1BhZGRpbmcifQ==",
+    "x-amz-meta-x-amz-matdesc": "{\"a\":\"b\",\"aws:x-amz-cek-alg\":\"AES/GCM/NoPadding\"}",
+    "x-amz-meta-x-amz-tag-len": "128",
+    "x-amz-meta-x-amz-unencrypted-content-length": "25",
+    "x-amz-meta-x-amz-wrap-alg": "kms+context"
+   },
+   "body": "MLjjERy1epzliTwfwcKqMG4lZqRS8hhr9L6NqdcV728qefjSWyGARTk="
+  },
+  "v2-unknown": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/plain",
+    "x-amz-meta-x-amz-cek-alg": "x",
+    "x-amz-meta-x-amz-iv": "d+l/xMw2ZbxUWTjG",
+    "x-amz-meta-x-amz-key-v2": "eyJhIjoiYiIsImF3czp4LWFtei1jZWstYWxnIjoiQUVTL0dDTS9Ob1BhZGRpbmcifQ==",
+    "x-amz-meta-x-amz-matdesc": "{\"a\":\"b\",\"aws:x-amz-cek-alg\":\"AES/GCM/NoPadding\"}",
+    "x-amz-meta-x-amz-tag-len": "128",
+    "x-amz-meta-x-amz-unencrypted-content-length": "25",
+    "x-amz-meta-x-amz-wrap-alg": "kms+context"
+   },
+   "body": "MbjjERy1epzliTwfwcKqMG4lZqRS8hhr9L6NqdcV728qefjSWyGARTk="
+  },
+  "v2-unknown-true": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/plain"
+   },
+   "body": "MbjjERy1epzliTwfwcKqMG4lZqRS8hhr9L6NqdcV728qefjSWyGARTk="
+  },
+  "v2-unknown-true.instruction": {
+   "status": 200,
+   "headers": {},
+   "body": "eyJ4LWFtei1jZWstYWxnIjoiQUVTL0dDTS9Ob1BhZGRpbmciLCJ4LWFtei1pdiI6ImQrbC94TXcyWmJ4VVdUakciLCJ4LWFtei1rZXktdjIiOiJleUpoSWpvaVlpSXNJbUYzY3pwNExXRnRlaTFqWldzdFlXeG5Jam9pUVVWVEwwZERUUzlPYjFCaFpHUnBibWNpZlE9PSIsIngtYW16LW1hdGRlc2MiOiJ7XCJhXCI6XCJiXCIsXCJhd3M6eC1hbXotY2VrLWFsZ1wiOlwiQUVTL0dDTS9Ob1BhZGRpbmdcIn0iLCJ4LWFtei10YWctbGVuIjoiMTI4IiwieC1hbXotdW5lbmNyeXB0ZWQtY29udGVudC1sZW5ndGgiOiIyNSIsIngtYW16LXdyYXAtYWxnIjoia21zK2NvbnRleHQiLCJvdGhlciI6dHJ1ZX0="
+  },
+  "v2-word": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/plain",
+    "x-amz-meta-x-amz-cek-alg": "AES/GCM/NoPadding",
+    "x-amz-meta-x-amz-iv": "d+l/xMw2ZbxUWTjG",
+    "x-amz-meta-x-amz-key-v2": "eyJhIjoiw6kiLCJhd3M6eC1hbXotY2VrLWFsZyI6IkFFUy9HQ00vTm9QYWRkaW5nIn0=",
+    "x-amz-meta-x-amz-matdesc": "=?UTF-8?Q?{\"a\":\"=C3=83=C2=A9\",\"aws:x-amz-cek-alg\":\"AES/GCM/NoPadding\"}?=",
+    "x-amz-meta-x-amz-tag-len": "128",
+    "x-amz-meta-x-amz-unencrypted-content-length": "25",
+    "x-amz-meta-x-amz-wrap-alg": "kms+context"
+   },
+   "body": "MbjjERy1epzliTwfwcKqMG4lZqRS8hhr9L6NqdcV728qefjSWyGARTk="
+  },
+  "v3": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/plain",
+    "x-amz-meta-x-amz-3": "eyJhIjoiYiIsImF3czp4LWFtei1jZWstYWxnIjoiMTE1In0=",
+    "x-amz-meta-x-amz-c": "115",
+    "x-amz-meta-x-amz-d": "iSQEc+BtG16CCyb830MN0b+v+QtARmO5SH4FhA==",
+    "x-amz-meta-x-amz-i": "reXiRZxSTGIDoekhnmTqPE1E1cwjACr62qdf+g==",
+    "x-amz-meta-x-amz-m": "",
+    "x-amz-meta-x-amz-t": "{\"a\":\"b\",\"aws:x-amz-cek-alg\":\"115\"}",
+    "x-amz-meta-x-amz-unencrypted-content-length": "",
+    "x-amz-meta-x-amz-w": "12"
+   },
+   "body": "IwOwCvzjbZIB4ltwlqjDVe3kxQDOUMQeSadrxjdhKgURrO1C7/MWoo8="
+  },
+  "v3-all-in-instructions": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/plain"
+   },
+   "body": "IwOwCvzjbZIB4ltwlqjDVe3kxQDOUMQeSadrxjdhKgURrO1C7/MWoo8="
+  },
+  "v3-all-in-instructions.instruction": {
+   "status": 200,
+   "headers": {},
+   "body": "eyJ4LWFtei0zIjoiZXlKaElqb2lZaUlzSW1GM2N6cDRMV0Z0ZWkxalpXc3RZV3huSWpvaU1URTFJbjA9IiwieC1hbXotYyI6IjExNSIsIngtYW16LWQiOiJpU1FFYytCdEcxNkNDeWI4MzBNTjBiK3YrUXRBUm1PNVNINEZoQT09IiwieC1hbXotaSI6InJlWGlSWnhTVEdJRG9la2hubVRxUEUxRTFjd2pBQ3I2MnFkZitnPT0iLCJ4LWFtei1tIjoiIiwieC1hbXotdCI6IntcImFcIjpcImJcIixcImF3czp4LWFtei1jZWstYWxnXCI6XCIxMTVcIn0iLCJ4LWFtei11bmVuY3J5cHRlZC1jb250ZW50LWxlbmd0aCI6IiIsIngtYW16LXciOiIxMiJ9"
+  },
+  "v3-and-v2": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/plain",
+    "x-amz-meta-x-amz-3": "eyJhIjoiYiIsImF3czp4LWFtei1jZWstYWxnIjoiMTE1In0=",
+    "x-amz-meta-x-amz-c": "115",
+    "x-amz-meta-x-amz-d": "iSQEc+BtG16CCyb830MN0b+v+QtARmO5SH4FhA==",
+    "x-amz-meta-x-amz-i": "reXiRZxSTGIDoekhnmTqPE1E1cwjACr62qdf+g==",
+    "x-amz-meta-x-amz-key-v2": "AAAA",
+    "x-amz-meta-x-amz-m": "",
+    "x-amz-meta-x-amz-t": "{\"a\":\"b\",\"aws:x-amz-cek-alg\":\"115\"}",
+    "x-amz-meta-x-amz-unencrypted-content-length": "",
+    "x-amz-meta-x-amz-w": "12"
+   },
+   "body": "IwOwCvzjbZIB4ltwlqjDVe3kxQDOUMQeSadrxjdhKgURrO1C7/MWoo8="
+  },
+  "v3-base64": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/plain",
+    "x-amz-meta-x-amz-3": "eyJhIjoiYiIsImF3czp4LWFtei1jZWstYWxnIjoiMTE1In0=",
+    "x-amz-meta-x-amz-c": "115",
+    "x-amz-meta-x-amz-d": "iSQEc+BtG16CCyb830MN0b+v+QtARmO5SH4FhA==",
+    "x-amz-meta-x-amz-i": "?",
+    "x-amz-meta-x-amz-m": "",
+    "x-amz-meta-x-amz-t": "{\"a\":\"b\",\"aws:x-amz-cek-alg\":\"115\"}",
+    "x-amz-meta-x-amz-unencrypted-content-length": "",
+    "x-amz-meta-x-amz-w": "12"
+   },
+   "body": "IwOwCvzjbZIB4ltwlqjDVe3kxQDOUMQeSadrxjdhKgURrO1C7/MWoo8="
+  },
+  "v3-commitment": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/plain",
+    "x-amz-meta-x-amz-3": "eyJhIjoiYiIsImF3czp4LWFtei1jZWstYWxnIjoiMTE1In0=",
+    "x-amz-meta-x-amz-c": "115",
+    "x-amz-meta-x-amz-d": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+    "x-amz-meta-x-amz-i": "reXiRZxSTGIDoekhnmTqPE1E1cwjACr62qdf+g==",
+    "x-amz-meta-x-amz-m": "",
+    "x-amz-meta-x-amz-t": "{\"a\":\"b\",\"aws:x-amz-cek-alg\":\"115\"}",
+    "x-amz-meta-x-amz-unencrypted-content-length": "",
+    "x-amz-meta-x-amz-w": "12"
+   },
+   "body": "IwOwCvzjbZIB4ltwlqjDVe3kxQDOUMQeSadrxjdhKgURrO1C7/MWoo8="
+  },
+  "v3-context": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/plain",
+    "x-amz-meta-x-amz-3": "eyJhIjoiYiIsImF3czp4LWFtei1jZWstYWxnIjoiMTE1In0=",
+    "x-amz-meta-x-amz-c": "115",
+    "x-amz-meta-x-amz-d": "iSQEc+BtG16CCyb830MN0b+v+QtARmO5SH4FhA==",
+    "x-amz-meta-x-amz-i": "reXiRZxSTGIDoekhnmTqPE1E1cwjACr62qdf+g==",
+    "x-amz-meta-x-amz-m": "",
+    "x-amz-meta-x-amz-t": "{\"a\":\"c\",\"aws:x-amz-cek-alg\":\"115\"}",
+    "x-amz-meta-x-amz-unencrypted-content-length": "",
+    "x-amz-meta-x-amz-w": "12"
+   },
+   "body": "IwOwCvzjbZIB4ltwlqjDVe3kxQDOUMQeSadrxjdhKgURrO1C7/MWoo8="
+  },
+  "v3-instructions": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/plain",
+    "x-amz-meta-x-amz-c": "115",
+    "x-amz-meta-x-amz-d": "iSQEc+BtG16CCyb830MN0b+v+QtARmO5SH4FhA==",
+    "x-amz-meta-x-amz-i": "reXiRZxSTGIDoekhnmTqPE1E1cwjACr62qdf+g=="
+   },
+   "body": "IwOwCvzjbZIB4ltwlqjDVe3kxQDOUMQeSadrxjdhKgURrO1C7/MWoo8="
+  },
+  "v3-instructions.instruction": {
+   "status": 200,
+   "headers": {},
+   "body": "eyJ4LWFtei0zIjoiZXlKaElqb2lZaUlzSW1GM2N6cDRMV0Z0ZWkxalpXc3RZV3huSWpvaU1URTFJbjA9IiwieC1hbXotbSI6IiIsIngtYW16LXQiOiJ7XCJhXCI6XCJiXCIsXCJhd3M6eC1hbXotY2VrLWFsZ1wiOlwiMTE1XCJ9IiwieC1hbXotdW5lbmNyeXB0ZWQtY29udGVudC1sZW5ndGgiOiIiLCJ4LWFtei13IjoiMTIifQ=="
+  },
+  "v3-message-id": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/plain",
+    "x-amz-meta-x-amz-3": "eyJhIjoiYiIsImF3czp4LWFtei1jZWstYWxnIjoiMTE1In0=",
+    "x-amz-meta-x-amz-c": "115",
+    "x-amz-meta-x-amz-d": "iSQEc+BtG16CCyb830MN0b+v+QtARmO5SH4FhA==",
+    "x-amz-meta-x-amz-i": "AAAA",
+    "x-amz-meta-x-amz-m": "",
+    "x-amz-meta-x-amz-t": "{\"a\":\"b\",\"aws:x-amz-cek-alg\":\"115\"}",
+    "x-amz-meta-x-amz-unencrypted-content-length": "",
+    "x-amz-meta-x-amz-w": "12"
+   },
+   "body": "IwOwCvzjbZIB4ltwlqjDVe3kxQDOUMQeSadrxjdhKgURrO1C7/MWoo8="
+  },
+  "v3-no-algorithm": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/plain",
+    "x-amz-meta-x-amz-3": "eyJhIjoiYiIsImF3czp4LWFtei1jZWstYWxnIjoiMTE1In0=",
+    "x-amz-meta-x-amz-c": "115",
+    "x-amz-meta-x-amz-d": "iSQEc+BtG16CCyb830MN0b+v+QtARmO5SH4FhA==",
+    "x-amz-meta-x-amz-i": "reXiRZxSTGIDoekhnmTqPE1E1cwjACr62qdf+g==",
+    "x-amz-meta-x-amz-m": "",
+    "x-amz-meta-x-amz-t": "{\"a\":\"b\"}",
+    "x-amz-meta-x-amz-unencrypted-content-length": "",
+    "x-amz-meta-x-amz-w": "12"
+   },
+   "body": "IwOwCvzjbZIB4ltwlqjDVe3kxQDOUMQeSadrxjdhKgURrO1C7/MWoo8="
+  },
+  "v3-other-algorithm": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/plain",
+    "x-amz-meta-x-amz-3": "eyJhIjoiYiIsImF3czp4LWFtei1jZWstYWxnIjoiMTE1In0=",
+    "x-amz-meta-x-amz-c": "115",
+    "x-amz-meta-x-amz-d": "iSQEc+BtG16CCyb830MN0b+v+QtARmO5SH4FhA==",
+    "x-amz-meta-x-amz-i": "reXiRZxSTGIDoekhnmTqPE1E1cwjACr62qdf+g==",
+    "x-amz-meta-x-amz-m": "",
+    "x-amz-meta-x-amz-t": "{\"aws:x-amz-cek-alg\":\"x\"}",
+    "x-amz-meta-x-amz-unencrypted-content-length": "",
+    "x-amz-meta-x-amz-w": "12"
+   },
+   "body": "IwOwCvzjbZIB4ltwlqjDVe3kxQDOUMQeSadrxjdhKgURrO1C7/MWoo8="
+  },
+  "v3-rsa": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/plain",
+    "x-amz-meta-x-amz-3": "eyJhIjoiYiIsImF3czp4LWFtei1jZWstYWxnIjoiMTE1In0=",
+    "x-amz-meta-x-amz-c": "115",
+    "x-amz-meta-x-amz-d": "iSQEc+BtG16CCyb830MN0b+v+QtARmO5SH4FhA==",
+    "x-amz-meta-x-amz-i": "reXiRZxSTGIDoekhnmTqPE1E1cwjACr62qdf+g==",
+    "x-amz-meta-x-amz-m": "",
+    "x-amz-meta-x-amz-t": "{\"a\":\"b\",\"aws:x-amz-cek-alg\":\"115\"}",
+    "x-amz-meta-x-amz-unencrypted-content-length": "",
+    "x-amz-meta-x-amz-w": "22"
+   },
+   "body": "IwOwCvzjbZIB4ltwlqjDVe3kxQDOUMQeSadrxjdhKgURrO1C7/MWoo8="
+  },
+  "v3-tampered": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/plain",
+    "x-amz-meta-x-amz-3": "eyJhIjoiYiIsImF3czp4LWFtei1jZWstYWxnIjoiMTE1In0=",
+    "x-amz-meta-x-amz-c": "115",
+    "x-amz-meta-x-amz-d": "iSQEc+BtG16CCyb830MN0b+v+QtARmO5SH4FhA==",
+    "x-amz-meta-x-amz-i": "reXiRZxSTGIDoekhnmTqPE1E1cwjACr62qdf+g==",
+    "x-amz-meta-x-amz-m": "",
+    "x-amz-meta-x-amz-t": "{\"a\":\"b\",\"aws:x-amz-cek-alg\":\"115\"}",
+    "x-amz-meta-x-amz-unencrypted-content-length": "",
+    "x-amz-meta-x-amz-w": "12"
+   },
+   "body": "IgOwCvzjbZIB4ltwlqjDVe3kxQDOUMQeSadrxjdhKgURrO1C7/MWoo8="
+  },
+  "v3-wrapping": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/plain",
+    "x-amz-meta-x-amz-3": "eyJhIjoiYiIsImF3czp4LWFtei1jZWstYWxnIjoiMTE1In0=",
+    "x-amz-meta-x-amz-c": "115",
+    "x-amz-meta-x-amz-d": "iSQEc+BtG16CCyb830MN0b+v+QtARmO5SH4FhA==",
+    "x-amz-meta-x-amz-i": "reXiRZxSTGIDoekhnmTqPE1E1cwjACr62qdf+g==",
+    "x-amz-meta-x-amz-m": "",
+    "x-amz-meta-x-amz-t": "{\"a\":\"b\",\"aws:x-amz-cek-alg\":\"115\"}",
+    "x-amz-meta-x-amz-unencrypted-content-length": "",
+    "x-amz-meta-x-amz-w": "99"
+   },
+   "body": "IwOwCvzjbZIB4ltwlqjDVe3kxQDOUMQeSadrxjdhKgURrO1C7/MWoo8="
+  }
+ },
+ "results": [
+  {
+   "key": "archived",
+   "decrypt": false,
+   "status": 403,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "operation error S3: GetObject, https response error StatusCode: 403, RequestID: REQ, HostID: HOST, InvalidObjectState: archived",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "key": "expired",
+   "decrypt": false,
+   "status": 400,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "operation error S3: GetObject, exceeded maximum number of attempts, 3, https response error StatusCode: 400, RequestID: REQ, HostID: HOST, api error ExpiredToken: expired",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "key": "forbidden",
+   "decrypt": false,
+   "status": 403,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "operation error S3: GetObject, https response error StatusCode: 403, RequestID: REQ, HostID: HOST, api error Forbidden: Forbidden",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "key": "missing",
+   "decrypt": false,
+   "status": 404,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "operation error S3: GetObject, https response error StatusCode: 404, RequestID: REQ, HostID: HOST, NoSuchKey: no key",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "key": "no-bucket",
+   "decrypt": false,
+   "status": 404,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "operation error S3: GetObject, https response error StatusCode: 404, RequestID: REQ, HostID: HOST, NoSuchBucket: no bucket",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "key": "no-code",
+   "decrypt": false,
+   "status": 400,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "operation error S3: GetObject, https response error StatusCode: 400, RequestID: REQ, HostID: HOST, api error UnknownError: text only",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "key": "not-modified",
+   "decrypt": false,
+   "status": 304,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "operation error S3: GetObject, https response error StatusCode: 304, RequestID: REQ, HostID: HOST, api error NotModified: Not Modified",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "key": "not-xml",
+   "decrypt": false,
+   "status": 400,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "operation error S3: GetObject, https response error StatusCode: 400, RequestID: REQ, HostID: HOST, api error BadRequest: Bad Request",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "key": "plain",
+   "decrypt": false,
+   "status": 200,
+   "headers": {
+    "content-length": "25",
+    "content-type": "text/plain"
+   },
+   "body": "the content of the object",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "key": "redirect",
+   "decrypt": false,
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "operation error S3: GetObject, https response error StatusCode: 301, RequestID: REQ, HostID: HOST, api error PermanentRedirect: elsewhere",
+   "read_error": ""
+  },
+  {
+   "key": "slow-down",
+   "decrypt": false,
+   "status": 503,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "operation error S3: GetObject, exceeded maximum number of attempts, 3, https response error StatusCode: 503, RequestID: REQ, HostID: HOST, api error SlowDown: slower",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "key": "unavailable",
+   "decrypt": false,
+   "status": 503,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "operation error S3: GetObject, exceeded maximum number of attempts, 3, https response error StatusCode: 503, RequestID: REQ, HostID: HOST, api error ServiceUnavailable: Service Unavailable",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "key": "archived",
+   "decrypt": true,
+   "status": 403,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "operation error S3: GetObject, https response error StatusCode: 403, RequestID: REQ, HostID: HOST, InvalidObjectState: archived",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "key": "expired",
+   "decrypt": true,
+   "status": 400,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "operation error S3: GetObject, exceeded maximum number of attempts, 3, https response error StatusCode: 400, RequestID: REQ, HostID: HOST, api error ExpiredToken: expired",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "key": "forbidden",
+   "decrypt": true,
+   "status": 403,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "operation error S3: GetObject, https response error StatusCode: 403, RequestID: REQ, HostID: HOST, api error Forbidden: Forbidden",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "key": "missing",
+   "decrypt": true,
+   "status": 404,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "operation error S3: GetObject, https response error StatusCode: 404, RequestID: REQ, HostID: HOST, NoSuchKey: no key",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "key": "no-bucket",
+   "decrypt": true,
+   "status": 404,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "operation error S3: GetObject, https response error StatusCode: 404, RequestID: REQ, HostID: HOST, NoSuchBucket: no bucket",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "key": "no-code",
+   "decrypt": true,
+   "status": 400,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "operation error S3: GetObject, https response error StatusCode: 400, RequestID: REQ, HostID: HOST, api error UnknownError: text only",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "key": "not-modified",
+   "decrypt": true,
+   "status": 304,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "operation error S3: GetObject, https response error StatusCode: 304, RequestID: REQ, HostID: HOST, api error NotModified: Not Modified",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "key": "not-xml",
+   "decrypt": true,
+   "status": 400,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "operation error S3: GetObject, https response error StatusCode: 400, RequestID: REQ, HostID: HOST, api error BadRequest: Bad Request",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "key": "plain",
+   "decrypt": true,
+   "status": 404,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "operation error S3: GetObject, failed to load objectMetadata: bucket=bucket; key=plain; err=operation error S3: GetObject, https response error StatusCode: 404, RequestID: REQ, HostID: HOST, NoSuchKey: no key",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "key": "redirect",
+   "decrypt": true,
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "operation error S3: GetObject, https response error StatusCode: 301, RequestID: REQ, HostID: HOST, api error PermanentRedirect: elsewhere",
+   "read_error": ""
+  },
+  {
+   "key": "slow-down",
+   "decrypt": true,
+   "status": 503,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "operation error S3: GetObject, exceeded maximum number of attempts, 3, https response error StatusCode: 503, RequestID: REQ, HostID: HOST, api error SlowDown: slower",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "key": "unavailable",
+   "decrypt": true,
+   "status": 503,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "operation error S3: GetObject, exceeded maximum number of attempts, 3, https response error StatusCode: 503, RequestID: REQ, HostID: HOST, api error ServiceUnavailable: Service Unavailable",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "key": "v1",
+   "decrypt": true,
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "operation error S3: GetObject, failed to load objectMetadata: bucket=bucket; key=v1; err=api error V1NotSupportedError: The AWS SDK for Go does not support version 1",
+   "read_error": ""
+  },
+  {
+   "key": "v2",
+   "decrypt": true,
+   "status": 200,
+   "headers": {
+    "content-length": "41",
+    "content-type": "text/plain"
+   },
+   "body": "the content of the object",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "key": "v2-cbc",
+   "decrypt": true,
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "operation error S3: GetObject, configure client with enable legacy unauthenticated modes set to true to decrypt with AES/CBC/PKCS5Padding",
+   "read_error": ""
+  },
+  {
+   "key": "v2-ctr",
+   "decrypt": true,
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "operation error S3: GetObject, invalid content encryption algorithm found in metadata: AES/CTR/NoPadding",
+   "read_error": ""
+  },
+  {
+   "key": "v2-empty",
+   "decrypt": true,
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "operation error S3: GetObject, no content encryption algorithm found in metadata",
+   "read_error": ""
+  },
+  {
+   "key": "v2-instructions",
+   "decrypt": true,
+   "status": 200,
+   "headers": {
+    "content-length": "41",
+    "content-type": "text/plain"
+   },
+   "body": "the content of the object",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "key": "v2-iv-number",
+   "decrypt": true,
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "operation error S3: GetObject, failed to load objectMetadata: bucket=bucket; key=v2-iv-number; err=json: cannot unmarshal number into Go struct field LaxEnvelope.x-amz-iv of type string",
+   "read_error": ""
+  },
+  {
+   "key": "v2-iv-object",
+   "decrypt": true,
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "operation error S3: GetObject, failed to load objectMetadata: bucket=bucket; key=v2-iv-object; err=json: cannot unmarshal object into Go struct field LaxEnvelope.x-amz-iv of type string",
+   "read_error": ""
+  },
+  {
+   "key": "v2-kms",
+   "decrypt": true,
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "operation error S3: GetObject, error while decrypting materials: x-amz-cek-alg value `kms` did not match an expected algorithm",
+   "read_error": ""
+  },
+  {
+   "key": "v2-latin1",
+   "decrypt": true,
+   "status": 200,
+   "headers": {
+    "content-length": "41",
+    "content-type": "text/plain"
+   },
+   "body": "the content of the object",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "key": "v2-length-big",
+   "decrypt": true,
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "operation error S3: GetObject, failed to load objectMetadata: bucket=bucket; key=v2-length-big; err=failed to parse unencrypted content length: failed to parse as JSON Number",
+   "read_error": ""
+  },
+  {
+   "key": "v2-length-list",
+   "decrypt": true,
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "operation error S3: GetObject, failed to load objectMetadata: bucket=bucket; key=v2-length-list; err=failed to parse unencrypted content length: failed to parse as JSON Number",
+   "read_error": ""
+  },
+  {
+   "key": "v2-no-wrapping",
+   "decrypt": true,
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "operation error S3: GetObject, unable to get wrapping algorithm for materials: no wrapping algorithm found in metadata",
+   "read_error": ""
+  },
+  {
+   "key": "v2-nonce",
+   "decrypt": true,
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "operation error S3: GetObject, invalid nonce length: expected 12 bytes, got 3 bytes for algorithm AES/GCM/NoPadding",
+   "read_error": ""
+  },
+  {
+   "key": "v2-partial",
+   "decrypt": true,
+   "status": 206,
+   "headers": {
+    "content-length": "41",
+    "content-range": "bytes 0-40/41",
+    "content-type": "text/plain"
+   },
+   "body": "the content of the object",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "key": "v2-tag-exponent",
+   "decrypt": true,
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "operation error S3: GetObject, failed to load objectMetadata: bucket=bucket; key=v2-tag-exponent; err=failed to parse tag length: failed to parse as JSON Number",
+   "read_error": ""
+  },
+  {
+   "key": "v2-tag-float",
+   "decrypt": true,
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "operation error S3: GetObject, failed to load objectMetadata: bucket=bucket; key=v2-tag-float; err=failed to parse tag length: failed to parse as JSON Number",
+   "read_error": ""
+  },
+  {
+   "key": "v2-tag-null",
+   "decrypt": true,
+   "status": 200,
+   "headers": {
+    "content-length": "41",
+    "content-type": "text/plain"
+   },
+   "body": "the content of the object",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "key": "v2-tag-number",
+   "decrypt": true,
+   "status": 200,
+   "headers": {
+    "content-length": "41",
+    "content-type": "text/plain"
+   },
+   "body": "the content of the object",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "key": "v2-tag-text",
+   "decrypt": true,
+   "status": 200,
+   "headers": {
+    "content-length": "41",
+    "content-type": "text/plain"
+   },
+   "body": "the content of the object",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "key": "v2-tag-true",
+   "decrypt": true,
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "operation error S3: GetObject, failed to load objectMetadata: bucket=bucket; key=v2-tag-true; err=failed to parse tag length: failed to parse as JSON Number",
+   "read_error": ""
+  },
+  {
+   "key": "v2-tampered",
+   "decrypt": true,
+   "status": 200,
+   "headers": {
+    "content-length": "41",
+    "content-type": "text/plain"
+   },
+   "body": "",
+   "error": "",
+   "read_error": "cipher: message authentication failed"
+  },
+  {
+   "key": "v2-unknown",
+   "decrypt": true,
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "operation error S3: GetObject, invalid content encryption algorithm found in metadata: x",
+   "read_error": ""
+  },
+  {
+   "key": "v2-unknown-true",
+   "decrypt": true,
+   "status": 200,
+   "headers": {
+    "content-length": "41",
+    "content-type": "text/plain"
+   },
+   "body": "the content of the object",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "key": "v2-word",
+   "decrypt": true,
+   "status": 200,
+   "headers": {
+    "content-length": "41",
+    "content-type": "text/plain"
+   },
+   "body": "the content of the object",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "key": "v3",
+   "decrypt": true,
+   "status": 200,
+   "headers": {
+    "content-length": "41",
+    "content-type": "text/plain"
+   },
+   "body": "the content of the object",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "key": "v3-all-in-instructions",
+   "decrypt": true,
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "operation error S3: GetObject, failed to load objectMetadata: bucket=bucket; key=v3-all-in-instructions; err=invalid metadata format: missing V3 header values in instruction file format",
+   "read_error": ""
+  },
+  {
+   "key": "v3-and-v2",
+   "decrypt": true,
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "operation error S3: GetObject, failed to load objectMetadata: bucket=bucket; key=v3-and-v2; err=invalid metadata format: metadata contains conflicting exclusive mapkeys",
+   "read_error": ""
+  },
+  {
+   "key": "v3-base64",
+   "decrypt": true,
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "operation error S3: GetObject, unable to get decoded IV for materials: illegal base64 data at input byte 0",
+   "read_error": ""
+  },
+  {
+   "key": "v3-commitment",
+   "decrypt": true,
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "operation error S3: GetObject, derived key commitment value does not match value stored on encrypted message",
+   "read_error": ""
+  },
+  {
+   "key": "v3-context",
+   "decrypt": true,
+   "status": 400,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "operation error S3: GetObject, error while decrypting materials: operation error KMS: Decrypt, https response error StatusCode: 400, RequestID: KMSREQ, InvalidCiphertextException: wrong context",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "key": "v3-instructions",
+   "decrypt": true,
+   "status": 200,
+   "headers": {
+    "content-length": "41",
+    "content-type": "text/plain"
+   },
+   "body": "the content of the object",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "key": "v3-message-id",
+   "decrypt": true,
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "operation error S3: GetObject, message ID length must be 28 bytes, got 3",
+   "read_error": ""
+  },
+  {
+   "key": "v3-no-algorithm",
+   "decrypt": true,
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "operation error S3: GetObject, error while decrypting materials: required key aws:x-amz-cek-alg is missing from encryption context",
+   "read_error": ""
+  },
+  {
+   "key": "v3-other-algorithm",
+   "decrypt": true,
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "operation error S3: GetObject, error while decrypting materials: the content encryption algorithm used at encryption time does not match the algorithm stored for decryption time. The object may be altered or corrupted",
+   "read_error": ""
+  },
+  {
+   "key": "v3-rsa",
+   "decrypt": true,
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "operation error S3: GetObject, error while decrypting materials: x-amz-cek-alg value `RSA-OAEP-SHA1` did not match an expected algorithm",
+   "read_error": ""
+  },
+  {
+   "key": "v3-tampered",
+   "decrypt": true,
+   "status": 200,
+   "headers": {
+    "content-length": "41",
+    "content-type": "text/plain"
+   },
+   "body": "",
+   "error": "",
+   "read_error": "cipher: message authentication failed"
+  },
+  {
+   "key": "v3-wrapping",
+   "decrypt": true,
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "operation error S3: GetObject, error while getting material description for committing algorithm: unsupported wrapping algorithm for getting Material Description: ",
+   "read_error": ""
+  }
+ ]
+}

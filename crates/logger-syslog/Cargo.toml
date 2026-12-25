@@ -1,0 +1,15 @@
+[package]
+name = "imgproxy-logger-syslog"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+imgproxy-env.workspace = true
+imgproxy-base.workspace = true
+jiff = "1.1.1"
+rustix = { version = "1.1.7", default-features = false, features = ["std", "system"] }
+
+[dev-dependencies]
+tempfile = "3.27.0"

@@ -84,14 +84,17 @@ fn response(status: u16, headers: &[(&str, &str)], len: usize, body: &[u8]) -> V
     [head.as_bytes(), b"\r\n", body].concat()
 }
 
-fn factory_with(allow_loopback: bool, monitoring: Option<Arc<Monitoring>>) -> Factory {
+async fn factory_with(allow_loopback: bool, monitoring: Option<Arc<Monitoring>>) -> Factory {
     let mut config = Config::default();
     config.transport.http.allow_loopback_source_addresses = allow_loopback;
-    Factory::new(Fetcher::new(config).unwrap(), monitoring)
+    Factory::new(
+        Fetcher::new(config, &Env::default()).await.unwrap(),
+        monitoring,
+    )
 }
 
-fn factory() -> Factory {
-    factory_with(true, None)
+async fn factory() -> Factory {
+    factory_with(true, None).await
 }
 
 async fn download_with(factory: &Factory, url: &str, limit: i64) -> Result<ImageData> {
@@ -112,11 +115,12 @@ async fn download_with(factory: &Factory, url: &str, limit: i64) -> Result<Image
 }
 
 async fn download(url: &str) -> Result<ImageData> {
-    download_with(&factory(), url, 0).await
+    download_with(&factory().await, url, 0).await
 }
 
 async fn download_async(cancel: &CancellationToken, url: &str) -> Result<ImageData> {
     factory()
+        .await
         .download_async(
             &context::Context::new(cancel.clone()),
             &Meta::background(),
@@ -246,7 +250,7 @@ async fn download_invalid_image() {
 async fn download_source_address_not_allowed() {
     let server = Server::new(200, &[], DATA).await;
 
-    let err = download_with(&factory_with(false, None), &server.url(), 0)
+    let err = download_with(&factory_with(false, None).await, &server.url(), 0)
         .await
         .unwrap_err();
     assert_eq!(err.status_code(), 404);
@@ -264,6 +268,7 @@ async fn download_image_file_too_large() {
 
     let (cancel, meta) = (context::Context::background(), Meta::background());
     let (result, headers) = factory()
+        .await
         .download_sync(&cancel, &meta, &server.url(), "Test image", opts)
         .await;
 
@@ -276,7 +281,7 @@ async fn download_image_file_too_large() {
 #[tokio::test]
 async fn download_at_the_size_limit() {
     let server = Server::new(200, &[], DATA).await;
-    let data = download_with(&factory(), &server.url(), DATA.len() as i64)
+    let data = download_with(&factory().await, &server.url(), DATA.len() as i64)
         .await
         .unwrap();
     assert_test_image(&data);
@@ -290,7 +295,7 @@ async fn download_gzip_too_large() {
     assert!(body.len() < limit as usize);
     let server = Server::new(200, &[("Content-Encoding", "gzip")], &body).await;
 
-    let err = download_with(&factory(), &server.url(), limit)
+    let err = download_with(&factory().await, &server.url(), limit)
         .await
         .unwrap_err();
     assert!(err.is::<FileSizeError>(), "{err:?}");
@@ -302,6 +307,7 @@ async fn download_gzip_too_large() {
     };
     let (cancel, meta) = (context::Context::background(), Meta::background());
     let data = factory()
+        .await
         .download_async(&cancel, &meta, &server.url(), "Test image", opts)
         .await
         .0
@@ -416,17 +422,16 @@ async fn cancelled_download_async() {
 
 #[tokio::test]
 async fn download_with_monitoring() {
-    let monitoring =
-        Monitoring::new(&imgproxy_monitoring::Config::default(), 1, &Env::default()).unwrap();
+    let monitoring = Monitoring::without_backends(1);
     let server = Server::new(200, &[], DATA).await;
-    let factory = factory_with(true, Some(Arc::new(monitoring)));
+    let factory = factory_with(true, Some(Arc::new(monitoring))).await;
 
     assert_test_image(&download_with(&factory, &server.url(), 0).await.unwrap());
 }
 
 #[tokio::test]
 async fn download_futures_are_send() {
-    let factory = factory();
+    let factory = factory().await;
     let url = Server::new(200, &[], DATA).await.url();
 
     let task = tokio::spawn(async move {
@@ -486,10 +491,10 @@ async fn from_reader_sync_false_length() {
 #[tokio::test]
 async fn from_file() {
     let path = concat!(env!("CARGO_MANIFEST_DIR"), "/testdata/test1.jpg");
-    assert_test_image(&factory().new_from_path(path).await.unwrap());
+    assert_test_image(&factory().await.new_from_path(path).await.unwrap());
 
     let message = async |path: &str| -> String {
-        let err: Error = factory().new_from_path(path).await.unwrap_err();
+        let err: Error = factory().await.new_from_path(path).await.unwrap_err();
         err.to_string()
     };
     assert_eq!(
@@ -502,7 +507,7 @@ async fn from_file() {
 #[tokio::test]
 async fn from_base64() {
     let encoded = STANDARD.encode(DATA);
-    assert_test_image(&factory().new_from_base64(&encoded).unwrap());
+    assert_test_image(&factory().await.new_from_base64(&encoded).unwrap());
 }
 
 fn counter() -> (Arc<AtomicUsize>, impl Fn() + Clone) {
@@ -633,7 +638,9 @@ async fn download_sync_cancels_its_request() {
             status,
             contexts: Mutex::default(),
         });
-        let fetcher = Fetcher::new(Config::default()).unwrap();
+        let fetcher = Fetcher::new(Config::default(), &Env::default())
+            .await
+            .unwrap();
         fetcher.register_protocol("spy", Arc::clone(&spy) as _);
         let factory = Factory::new(fetcher, None);
 

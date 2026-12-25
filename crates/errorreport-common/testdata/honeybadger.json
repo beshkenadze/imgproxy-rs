@@ -1,0 +1,89 @@
+{
+  "body": [
+    {
+      "api_key": "hb-key",
+      "error": {
+        "backtrace": [
+          {
+            "file": "[PROJECT_ROOT]-rs/crates/errorreport-common/testdata/gen/main.go",
+            "method": "main.main",
+            "number": "136"
+          },
+          {
+            "file": "[PROJECT_ROOT]-rs/.cache/go-mod/golang.org/toolchain@v0.0.1-go1.27.4.darwin-arm64/src/runtime/proc.go",
+            "method": "runtime.main",
+            "number": "302"
+          },
+          {
+            "file": "[PROJECT_ROOT]-rs/.cache/go-mod/golang.org/toolchain@v0.0.1-go1.27.4.darwin-arm64/src/runtime/asm_arm64.s",
+            "method": "runtime.goexit",
+            "number": "1039"
+          }
+        ],
+        "class": "*fmt.wrapError",
+        "fingerprint": "",
+        "message": "prefix: outer: inner",
+        "tags": null,
+        "token": "bedfe60b-4415-485b-90de-a42394d31fbe"
+      },
+      "notifier": {
+        "name": "honeybadger",
+        "url": "https://github.com/honeybadger-io/honeybadger-go",
+        "version": "0.9.0"
+      },
+      "request": {
+        "cgi_data": {
+          "HTTP_ACCEPT": "image/webp",
+          "HTTP_AUTHORIZATION": "Bearer abc",
+          "HTTP_COOKIE": "a=b",
+          "HTTP_REFERER": "https://example.com/page",
+          "HTTP_USER_AGENT": "test-agent",
+          "HTTP_X_FORWARDED_FOR": "10.0.0.1, 10.0.0.2",
+          "HTTP_X_REQUEST_ID": "req-1",
+          "OPTIONS": {
+            "crop": {
+              "gravity": "ce"
+            },
+            "password": "x",
+            "width": 10
+          },
+          "REQUEST_ID": "req-1"
+        },
+        "context": {},
+        "params": null,
+        "url": ""
+      },
+      "server": {
+        "environment_name": "production",
+        "hostname": "host",
+        "pid": 14053,
+        "project_root": "/root",
+        "stats": {
+          "load": {
+            "fifteen": 32.6796875,
+            "five": 34.7373046875,
+            "one": 15.34716796875
+          },
+          "mem": {
+            "buffers": 0,
+            "cached": 0,
+            "free": 330896,
+            "free_total": 330896,
+            "total": 33554432
+          }
+        },
+        "time": "2026-12-25T06:48:52.029779Z"
+      }
+    }
+  ],
+  "headers": {
+    "Accept": "application/json",
+    "Accept-Encoding": "gzip",
+    "Content-Length": "1404",
+    "Content-Type": "application/json",
+    "User-Agent": "Go-http-client/1.1",
+    "X-Api-Key": "hb-key"
+  },
+  "method": "POST",
+  "uri": "/v1/notices"
+}

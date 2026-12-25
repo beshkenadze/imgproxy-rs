@@ -4,7 +4,7 @@ use http::Response;
 use http_body_util::BodyExt;
 use imgproxy_env::Env;
 use imgproxy_errorreport::{self as errorreport, Reporter};
-use imgproxy_monitoring::{self as monitoring, Monitoring};
+use imgproxy_monitoring::Monitoring;
 use imgproxy_responsewriter::{WriteDeadline, new_response};
 use imgproxy_server::{
     Config, Context, HandlerFuture, Request, ResponseWriter, Router, route_handler,
@@ -22,7 +22,7 @@ where
     let env = Env::default();
     let mut router = Router::new(
         Config::default(),
-        Arc::new(Monitoring::new(&monitoring::Config::default(), 1, &env).unwrap()),
+        Arc::new(Monitoring::without_backends(1)),
         Arc::new(Reporter::new(&errorreport::Config::default(), &env).unwrap()),
         &env,
     )

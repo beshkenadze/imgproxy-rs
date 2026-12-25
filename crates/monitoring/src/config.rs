@@ -1,59 +1,57 @@
 use imgproxy_base::errctx::Result;
 use imgproxy_env::{self as env, Env};
+use imgproxy_monitoring_cloudwatch as cloudwatch;
+use imgproxy_monitoring_datadog as datadog;
+use imgproxy_monitoring_otel as otel;
+use imgproxy_monitoring_prometheus as prometheus;
 
-static IMGPROXY_PROMETHEUS_BIND: env::String = env::string("IMGPROXY_PROMETHEUS_BIND");
 static IMGPROXY_NEW_RELIC_KEY: env::String = env::string("IMGPROXY_NEW_RELIC_KEY");
-static IMGPROXY_DATADOG_ENABLE: env::Bool = env::bool("IMGPROXY_DATADOG_ENABLE");
-static IMGPROXY_OPEN_TELEMETRY_ENABLE: env::Bool = env::bool("IMGPROXY_OPEN_TELEMETRY_ENABLE");
-static IMGPROXY_CLOUD_WATCH_SERVICE_NAME: env::String =
-    env::string("IMGPROXY_CLOUD_WATCH_SERVICE_NAME");
 
-/// Empty because the backends are not ported.
 #[derive(Clone, Debug, Default)]
-#[non_exhaustive]
-pub struct Config {}
+pub struct Config {
+    pub prometheus: prometheus::Config,
+    pub datadog: datadog::Config,
+    pub otel: otel::Config,
+    pub cloudwatch: cloudwatch::Config,
+}
 
 impl Config {
-    /// Fails if a variable enables a backend: starting without the monitoring
-    /// that the user asked for would go unnoticed.
+    /// Fails if New Relic is on: starting without the monitoring that the user
+    /// asked for would go unnoticed.
     pub fn load_from_env(env: &Env) -> Result<Self> {
+        let mut c = Self::default();
+
         env::join([
-            reject_value(&IMGPROXY_PROMETHEUS_BIND, env),
-            reject_value(&IMGPROXY_NEW_RELIC_KEY, env),
-            reject_true(&IMGPROXY_DATADOG_ENABLE, env),
-            reject_true(&IMGPROXY_OPEN_TELEMETRY_ENABLE, env),
-            reject_value(&IMGPROXY_CLOUD_WATCH_SERVICE_NAME, env),
+            load(&mut c.prometheus, prometheus::Config::load_from_env(env)),
+            reject_new_relic(env),
+            load(&mut c.datadog, datadog::Config::load_from_env(env)),
+            load(&mut c.otel, otel::Config::load_from_env(env)),
+            load(&mut c.cloudwatch, cloudwatch::Config::load_from_env(env)),
         ])?;
 
-        Ok(Self::default())
+        Ok(c)
     }
 
-    pub fn validate(&self, _env: &Env) -> Result<()> {
+    /// As in Go, checks nothing. The backends check their own configs when they
+    /// start, except for Datadog, which does not.
+    pub fn validate(&self) -> Result<()> {
         Ok(())
     }
 }
 
-const NOT_SUPPORTED: &str = "this monitoring service is not ported to imgproxy-rs";
-
-fn reject_value(desc: &env::String, env: &Env) -> Result<()> {
-    let mut value = String::new();
-    desc.parse(env, &mut value)?;
-
-    if value.is_empty() {
-        Ok(())
-    } else {
-        Err(desc.errorf(NOT_SUPPORTED))
-    }
+fn load<T>(field: &mut T, loaded: Result<T>) -> Result<()> {
+    *field = loaded?;
+    Ok(())
 }
 
-fn reject_true(desc: &env::Bool, env: &Env) -> Result<()> {
-    let mut enabled = false;
-    desc.parse(env, &mut enabled)?;
+fn reject_new_relic(env: &Env) -> Result<()> {
+    let mut key = String::new();
+    IMGPROXY_NEW_RELIC_KEY.parse(env, &mut key)?;
 
-    if enabled {
-        Err(desc.errorf(NOT_SUPPORTED))
-    } else {
+    if key.is_empty() {
         Ok(())
+    } else {
+        Err(IMGPROXY_NEW_RELIC_KEY.errorf("this monitoring service is not ported to imgproxy-rs"))
     }
 }
 
@@ -62,28 +60,25 @@ mod tests {
     use super::*;
 
     #[test]
-    fn loads_when_no_backend_is_enabled() {
-        let env = Env::from_pairs([
-            ("IMGPROXY_PROMETHEUS_BIND", ""),
-            ("IMGPROXY_PROMETHEUS_NAMESPACE", "imgproxy"),
-            ("IMGPROXY_DATADOG_ENABLE", "false"),
-        ]);
-
-        Config::load_from_env(&env).unwrap();
-    }
-
-    #[test]
-    fn fails_when_a_backend_is_enabled() {
-        for (name, value) in [
+    fn loads_backends() {
+        let c = Config::load_from_env(&Env::from_pairs([
             ("IMGPROXY_PROMETHEUS_BIND", ":8081"),
-            ("IMGPROXY_NEW_RELIC_KEY", "key"),
+            ("IMGPROXY_NEW_RELIC_KEY", ""),
             ("IMGPROXY_DATADOG_ENABLE", "true"),
             ("IMGPROXY_OPEN_TELEMETRY_ENABLE", "1"),
             ("IMGPROXY_CLOUD_WATCH_SERVICE_NAME", "service"),
-        ] {
-            let err = Config::load_from_env(&Env::from_pairs([(name, value)])).unwrap_err();
-            assert!(err.to_string().contains(name), "{err}");
-            assert!(err.to_string().contains("not ported"), "{err}");
-        }
+        ]))
+        .unwrap();
+        assert!(c.prometheus.enabled() && c.datadog.enabled());
+        assert!(c.otel.enabled() && c.cloudwatch.enabled());
+        c.validate().unwrap();
+    }
+
+    #[test]
+    fn fails_when_new_relic_is_enabled() {
+        let env = Env::from_pairs([("IMGPROXY_NEW_RELIC_KEY", "key")]);
+        let err = Config::load_from_env(&env).unwrap_err().to_string();
+        assert!(err.contains("IMGPROXY_NEW_RELIC_KEY"), "{err}");
+        assert!(err.contains("not ported"), "{err}");
     }
 }

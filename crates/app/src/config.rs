@@ -68,9 +68,15 @@ impl Config {
         })
     }
 
-    /// Go checks here that Prometheus and the server have different addresses;
-    /// Prometheus is not ported.
-    pub fn validate(&self, _env: &Env) -> Result<()> {
+    pub fn validate(&self) -> Result<()> {
+        let prometheus = &self.monitoring.prometheus;
+        if prometheus.enabled() && prometheus.bind == self.server.bind {
+            return Err(monitoring::IMGPROXY_PROMETHEUS_BIND.errorf(format!(
+                "should be different than IMGPROXY_BIND: {}",
+                self.server.bind
+            )));
+        }
+
         Ok(())
     }
 }

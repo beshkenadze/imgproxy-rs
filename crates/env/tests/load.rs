@@ -55,22 +55,3 @@ fn invalid_files() {
         assert_eq!(load(&mut env).unwrap_err().to_string(), want);
     }
 }
-
-#[test]
-fn cloud_sources_are_rejected() {
-    for name in [
-        "IMGPROXY_ENV_AWS_SECRET_ID",
-        "IMGPROXY_ENV_AWS_SSM_PARAMETERS_PATH",
-        "IMGPROXY_ENV_GCP_SECRET_ID",
-    ] {
-        let mut env = Env::from_pairs([(name, "something")]);
-        let err = imgproxy_env::load(&mut env).unwrap_err();
-        assert_eq!(
-            err.to_string(),
-            format!("{name} is set, but cloud config sources are not ported")
-        );
-
-        let mut env = Env::from_pairs([(name, "")]);
-        imgproxy_env::load(&mut env).unwrap();
-    }
-}

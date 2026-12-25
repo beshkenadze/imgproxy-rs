@@ -1,6 +1,7 @@
 use std::sync::Arc;
 
 use http::{HeaderMap, Method};
+use imgproxy_errorreport::RemoteAddr;
 use percent_encoding::percent_decode_str;
 
 use crate::Context;
@@ -18,23 +19,28 @@ pub struct Request {
     /// final `*`, set by the router. Handlers cut it from `request_uri`.
     pub pattern: String,
     /// The address of the client, taken from the proxy headers if there are any.
-    pub remote_addr: String,
+    pub remote_addr: Arc<str>,
     ctx: Context,
 }
 
 impl Request {
     /// `None` if the path has an invalid percent-encoding.
-    pub fn new(head: http::Request<()>, remote_addr: String, ctx: Context) -> Option<Self> {
-        let path = head.uri().path();
-        if !valid_escapes(path) {
+    pub fn new(
+        head: http::Request<()>,
+        remote_addr: impl Into<Arc<str>>,
+        ctx: Context,
+    ) -> Option<Self> {
+        if !valid_escapes(head.uri().path()) {
             return None;
         }
 
         Some(Self {
             request_uri: head.uri().to_string(),
-            path: percent_decode_str(path).decode_utf8_lossy().into_owned(),
+            path: percent_decode_str(head.uri().path())
+                .decode_utf8_lossy()
+                .into_owned(),
             pattern: String::new(),
-            remote_addr,
+            remote_addr: remote_addr.into(),
             ctx,
             head: Arc::new(head),
         })
@@ -43,6 +49,12 @@ impl Request {
     /// The request as the other crates take it.
     pub fn head(&self) -> &Arc<http::Request<()>> {
         &self.head
+    }
+
+    /// Puts the address into the head, where the error reporters look for it.
+    pub(crate) fn share_remote_addr(&mut self) {
+        let addr = RemoteAddr(Arc::clone(&self.remote_addr));
+        Arc::make_mut(&mut self.head).extensions_mut().insert(addr);
     }
 
     pub fn method(&self) -> &Method {

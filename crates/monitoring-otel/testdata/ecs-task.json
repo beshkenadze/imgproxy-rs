@@ -1,0 +1,8 @@
+{
+  "Cluster": "default",
+  "TaskARN": "arn:aws:ecs:us-west-2:111122223333:task/default/158d1c8083dd49d6b527399fd6414f5c",
+  "Family": "imgproxy",
+  "Revision": "26",
+  "LaunchType": "EC2",
+  "AvailabilityZone": "us-west-2d"
+}

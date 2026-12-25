@@ -31,6 +31,7 @@ type Values = HashMap<String, Value>;
 pub struct Meta {
     values: Option<Arc<Mutex<Values>>>,
     request: Option<Arc<Request<()>>>,
+    span: Option<Arc<dyn Any + Send + Sync>>,
 }
 
 impl Meta {
@@ -51,7 +52,21 @@ impl Meta {
         Self {
             values: Some(Arc::new(Mutex::new(values))),
             request: req.or_else(|| self.request.clone()),
+            span: self.span.clone(),
         }
+    }
+
+    /// Returns a handle that shares the metadata, but has another current span.
+    pub fn with_span(&self, span: Arc<dyn Any + Send + Sync>) -> Self {
+        Self {
+            span: Some(span),
+            ..self.clone()
+        }
+    }
+
+    /// The current span of the monitoring, if it is a `T`.
+    pub fn span<T: Any>(&self) -> Option<&T> {
+        self.span.as_deref()?.downcast_ref()
     }
 
     fn lock(&self) -> Option<MutexGuard<'_, Values>> {
@@ -226,6 +241,22 @@ mod tests {
 
         let stored = extensions.get::<Meta>().unwrap();
         assert_eq!(stored.get::<String>("key").as_deref(), Some("value"));
+    }
+
+    #[test]
+    fn with_span_shares_values() {
+        let meta = new_meta();
+        assert!(meta.span::<i32>().is_none());
+
+        let child = meta.with_span(Arc::new(1));
+        child.set("key", "value".to_owned());
+
+        assert!(meta.span::<i32>().is_none());
+        assert_eq!(meta.get::<String>("key").as_deref(), Some("value"));
+        assert_eq!(child.span::<i32>(), Some(&1));
+        assert!(child.span::<String>().is_none());
+        assert_eq!(child.new_context(None).span::<i32>(), Some(&1));
+        assert_eq!(child.with_span(Arc::new(2)).span::<i32>(), Some(&2));
     }
 
     #[test]

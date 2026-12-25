@@ -1,0 +1,26 @@
+[package]
+name = "imgproxy-storage-swift"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+async-trait = "0.1.92"
+futures-util = "0.3.34"
+http = "1.6.0"
+hyper = { version = "1.13.1", default-features = false, features = ["client", "http1"] }
+imgproxy-base.workspace = true
+imgproxy-env.workspace = true
+imgproxy-storage.workspace = true
+percent-encoding = "2.3.2"
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls"] }
+serde_json = "1.0.157"
+time = { version = "0.3.55", features = ["parsing"] }
+tokio = { version = "1.55.0", features = ["sync", "time"] }
+tokio-util = { version = "0.7.20", features = ["io"] }
+
+[dev-dependencies]
+bytes = "1.12.2"
+imgproxy-storage-testsuite.workspace = true
+tokio = { version = "1.55.0", features = ["macros", "rt", "net", "io-util"] }

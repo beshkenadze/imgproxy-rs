@@ -10,9 +10,24 @@ imgproxy-base.workspace = true
 imgproxy-env.workspace = true
 imgproxy-options.workspace = true
 imgproxy-meta.workspace = true
+imgproxy-logger.workspace = true
+imgproxy-monitoring-cloudwatch.workspace = true
+imgproxy-monitoring-datadog.workspace = true
 imgproxy-monitoring-defs.workspace = true
 imgproxy-monitoring-format.workspace = true
+imgproxy-monitoring-otel.workspace = true
+imgproxy-monitoring-prometheus.workspace = true
 imgproxy-monitoring-stats.workspace = true
+imgproxy-responsewriter.workspace = true
 http = "1.6.0"
 tokio-util = "0.7.20"
-tracing = "0.1.45"
+
+[dev-dependencies]
+imgproxy-errorreport-common = { workspace = true, features = ["testing"] }
+http-body-util = "0.1.5"
+hyper = { version = "1.13.1", features = ["client", "http1"] }
+hyper-util = { version = "0.1.22", features = ["tokio"] }
+tokio = { version = "1.55.0", features = ["macros", "rt", "net", "sync", "time"] }
+aws-smithy-cbor = "0.61.10"
+prost = "0.14.6"
+opentelemetry-proto = { version = "0.33.1", default-features = false, features = ["gen-tonic-messages", "trace"] }

@@ -1,0 +1,35 @@
+[package]
+name = "imgproxy-storage-gcs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+async-trait = "0.1.92"
+aws-lc-rs = { version = "1.20.0", default-features = false, features = ["aws-lc-sys"] }
+base64 = "0.23.1"
+crc-fast = "1.10.0"
+fastrand = "2.5.0"
+futures-util = "0.3.34"
+google-cloud-auth = { version = "1.20.0", default-features = false }
+http = "1.6.0"
+httpdate = "1.0.4"
+imgproxy-base.workspace = true
+imgproxy-env.workspace = true
+imgproxy-httprange.workspace = true
+imgproxy-storage.workspace = true
+percent-encoding = "2.3.2"
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls"] }
+rustls-pki-types = { version = "1.16.0", features = ["std"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+tokio = { version = "1.55.0", features = ["rt", "sync", "time"] }
+tokio-util = { version = "0.7.20", features = ["io"] }
+tracing = "0.1.45"
+
+[dev-dependencies]
+bytes = "1.12.2"
+imgproxy-storage-testsuite.workspace = true
+tempfile = "3.27.0"
+tokio = { version = "1.55.0", features = ["macros", "rt", "test-util"] }

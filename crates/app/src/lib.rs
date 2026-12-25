@@ -7,4 +7,4 @@ mod init;
 
 pub use config::{Config, HandlerConfigs};
 pub use imgproxy::Imgproxy;
-pub use init::{init, shutdown};
+pub use init::{init, load_env, shutdown};

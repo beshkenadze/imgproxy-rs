@@ -6,6 +6,7 @@ mod config;
 mod errors;
 mod proxy;
 mod resolver;
+mod storage_client;
 
 use std::error::Error as StdError;
 use std::io::{self, ErrorKind};
@@ -25,10 +26,12 @@ use tokio_util::io::StreamReader;
 use tower::util::MapResponseLayer;
 
 use crate::{Request, RoundTripper, Url, error_chain};
-use body::HttpBody;
 use errors::{TransportError, new_source_address_error};
 use proxy::Proxies;
 use resolver::{RejectedAddress, VerifyingResolver};
+
+pub(crate) use body::HttpBody;
+pub(crate) use storage_client::storage_client;
 
 pub use config::Config;
 pub use errors::SourceAddressError;

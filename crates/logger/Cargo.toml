@@ -8,6 +8,7 @@ publish.workspace = true
 [dependencies]
 imgproxy-base.workspace = true
 imgproxy-env.workspace = true
+imgproxy-logger-syslog.workspace = true
 jiff = "1.1.1"
 tracing = "0.1.45"
 tracing-subscriber = { version = "0.3.24", default-features = false, features = ["registry"] }

@@ -11,7 +11,7 @@ use imgproxy_env::Env;
 use imgproxy_fetcher::{self as fetcher, Body, Fetcher, RoundTripper};
 use imgproxy_fetcher_transport as transport;
 use imgproxy_httpheaders as httpheaders;
-use imgproxy_monitoring::{self as monitoring, Monitoring};
+use imgproxy_monitoring::Monitoring;
 use imgproxy_options::{Options, keys};
 use imgproxy_responsewriter::{
     self as responsewriter, CONTENT_SECURITY_POLICY, Factory, PendingResponse, WriteDeadline,
@@ -89,22 +89,22 @@ struct TestCase {
 }
 
 impl TestCase {
-    fn new() -> Self {
+    async fn new() -> Self {
         let mut config = fetcher::Config::default();
         config.transport.http.allow_loopback_source_addresses = true;
-        let monitoring = Monitoring::new(&monitoring::Config::default(), 1, &Env::default());
+        let monitoring = Monitoring::without_backends(1);
 
         Self {
-            fetcher: Fetcher::new(config).unwrap(),
-            monitoring: Arc::new(monitoring.unwrap()),
+            fetcher: Fetcher::new(config, &Env::default()).await.unwrap(),
+            monitoring: Arc::new(monitoring),
             cookies: cookies::Config::default(),
             rw: responsewriter::Config::default(),
             request_timeout: WAIT,
         }
     }
 
-    fn with_origin(origin: &Arc<TestRoundTripper>) -> Self {
-        let case = Self::new();
+    async fn with_origin(origin: &Arc<TestRoundTripper>) -> Self {
+        let case = Self::new().await;
         case.fetcher
             .register_protocol("http", Arc::clone(origin) as _);
         case
@@ -250,6 +250,7 @@ fn partial_png_response() -> Vec<u8> {
 async fn handler_basic_request() {
     let origin = Arc::new(png_origin());
     let res = TestCase::with_origin(&origin)
+        .await
         .execute(TEST_URL, &[], Options::new())
         .await;
 
@@ -263,6 +264,7 @@ async fn handler_basic_request() {
 async fn source_request_is_cancelled_at_the_end() {
     let origin = Arc::new(png_origin());
     let res = TestCase::with_origin(&origin)
+        .await
         .execute(TEST_URL, &[], Options::new())
         .await;
     assert_eq!(res.status(), 200);
@@ -288,6 +290,7 @@ async fn handler_response_headers_passthrough() {
         PNG,
     ));
     let res = TestCase::with_origin(&origin)
+        .await
         .execute(TEST_URL, &[], Options::new())
         .await;
 
@@ -312,6 +315,7 @@ async fn handler_request_headers_passthrough() {
 
     let origin = Arc::new(origin(200, &[(httpheaders::ETAG, ETAG)], PNG));
     let res = TestCase::with_origin(&origin)
+        .await
         .execute(
             TEST_URL,
             &[
@@ -342,6 +346,7 @@ async fn handler_content_disposition() {
 
     let origin = Arc::new(png_origin());
     let res = TestCase::with_origin(&origin)
+        .await
         .execute(&format!("{TEST_URL}/test.png"), &[], o)
         .await;
 
@@ -355,6 +360,7 @@ async fn handler_content_disposition() {
 async fn handler_content_disposition_ignores_query() {
     let origin = Arc::new(png_origin());
     let res = TestCase::with_origin(&origin)
+        .await
         .execute(
             &format!("{TEST_URL}/test.png?X-Amz-Signature=a/b.jpg"),
             &[],
@@ -475,7 +481,7 @@ async fn handler_cache_control() {
                 .extend(header_map(&[(httpheaders::EXPIRES, &value)]));
         }
 
-        let mut test = TestCase::with_origin(&Arc::new(origin));
+        let mut test = TestCase::with_origin(&Arc::new(origin)).await;
         test.rw.cache_control_passthrough = case.passthrough;
         test.rw.default_ttl = DEFAULT_TTL;
 
@@ -503,6 +509,7 @@ async fn handler_cache_control() {
 #[tokio::test]
 async fn handler_security_headers() {
     let res = TestCase::with_origin(&Arc::new(png_origin()))
+        .await
         .execute(TEST_URL, &[], Options::new())
         .await;
 
@@ -517,6 +524,7 @@ async fn handler_security_headers() {
 async fn handler_error_response() {
     let origin = Arc::new(origin(404, &[], b"Not Found"));
     let res = TestCase::with_origin(&origin)
+        .await
         .execute(&format!("{TEST_URL}/test.png"), &[], Options::new())
         .await;
 
@@ -529,7 +537,7 @@ async fn handler_error_response() {
 async fn handler_cookie_passthrough() {
     for passthrough in [true, false] {
         let origin = Arc::new(png_origin());
-        let mut test = TestCase::with_origin(&origin);
+        let mut test = TestCase::with_origin(&origin).await;
         test.cookies.cookie_passthrough = passthrough;
         test.cookies.cookie_base_url = TEST_URL.to_owned();
 
@@ -550,7 +558,7 @@ async fn handler_cookie_passthrough() {
 #[tokio::test]
 async fn handler_canonical_header() {
     for set_canonical_header in [true, false] {
-        let mut test = TestCase::with_origin(&Arc::new(png_origin()));
+        let mut test = TestCase::with_origin(&Arc::new(png_origin())).await;
         test.rw.set_canonical_header = set_canonical_header;
 
         let res = test.execute(TEST_URL, &[], Options::new()).await;
@@ -569,6 +577,7 @@ async fn handler_canonical_header() {
 async fn handler_not_modified_response() {
     let origin = Arc::new(origin(304, &[(httpheaders::ETAG, "etag")], b"Not Modified"));
     let res = TestCase::with_origin(&origin)
+        .await
         .execute(TEST_URL, &[], Options::new())
         .await;
 
@@ -587,6 +596,7 @@ async fn partial_content_from_a_real_source() {
     )
     .await;
     let res = TestCase::new()
+        .await
         .execute(&url, &[(httpheaders::RANGE, "bytes=2-5")], Options::new())
         .await;
 
@@ -606,7 +616,10 @@ async fn known_length_across_multiple_stream_buffers() {
         format!("HTTP/1.1 200 OK\r\nContent-Length: {}\r\n\r\n", data.len()).into_bytes();
     response.extend_from_slice(&data);
     let (url, _source) = tcp_origin(response, true).await;
-    let res = TestCase::new().execute(&url, &[], Options::new()).await;
+    let res = TestCase::new()
+        .await
+        .execute(&url, &[], Options::new())
+        .await;
 
     assert_eq!(res.status(), 200);
     assert_eq!(
@@ -621,7 +634,10 @@ async fn unknown_length_has_no_content_length() {
     let mut response = b"HTTP/1.1 200 OK\r\nConnection: close\r\n\r\n".to_vec();
     response.extend([7; 5000]);
     let (url, _source) = tcp_origin(response, false).await;
-    let res = TestCase::new().execute(&url, &[], Options::new()).await;
+    let res = TestCase::new()
+        .await
+        .execute(&url, &[], Options::new())
+        .await;
 
     assert_eq!(res.status(), 200);
     assert_eq!(header(&res, httpheaders::CONTENT_LENGTH), "");
@@ -636,7 +652,7 @@ async fn unknown_length_has_no_content_length() {
 #[tokio::test]
 async fn source_error_in_the_body_aborts_the_response() {
     let (url, _source) = tcp_origin(partial_png_response(), false).await;
-    let test = TestCase::new();
+    let test = TestCase::new().await;
     let (task, response, _) = test.start(&url, &[], Options::new());
 
     let response = response.await.unwrap();
@@ -651,7 +667,7 @@ async fn source_error_in_the_body_aborts_the_response() {
 #[tokio::test]
 async fn client_disconnect_cancels_the_source_request() {
     let (url, source) = tcp_origin(partial_png_response(), true).await;
-    let test = TestCase::new();
+    let test = TestCase::new().await;
     let (task, response, _) = test.start(&url, &[], Options::new());
 
     let response = response.await.unwrap();
@@ -667,7 +683,7 @@ async fn client_disconnect_cancels_the_source_request() {
 #[tokio::test]
 async fn disconnect_before_the_response_is_a_timeout_error() {
     let (url, mut source) = tcp_origin(Vec::new(), true).await;
-    let test = TestCase::new();
+    let test = TestCase::new().await;
     let (task, _response, disconnected) = test.start(&url, &[], Options::new());
 
     source.request().await;
@@ -683,7 +699,7 @@ async fn disconnect_before_the_response_is_a_timeout_error() {
 #[tokio::test]
 async fn request_timeout_before_the_response() {
     let (url, source) = tcp_origin(Vec::new(), true).await;
-    let mut test = TestCase::new();
+    let mut test = TestCase::new().await;
     test.request_timeout = Duration::from_millis(100);
     let (task, _response, _) = test.start(&url, &[], Options::new());
 
@@ -700,7 +716,7 @@ async fn request_timeout_before_the_response() {
 #[tokio::test]
 async fn request_errors_have_the_streaming_category() {
     for url in ["unknown://example.com/a.png", "http://127.0.0.1:1/a.png"] {
-        let (task, _response, _) = TestCase::new().start(url, &[], Options::new());
+        let (task, _response, _) = TestCase::new().await.start(url, &[], Options::new());
 
         let err = task.await.unwrap().unwrap_err();
         assert_eq!(err.category, "streaming", "{url}");
@@ -709,9 +725,9 @@ async fn request_errors_have_the_streaming_category() {
 }
 
 /// How the processing handler calls this one: the future has to be `Send`.
-#[test]
-fn works_in_a_route_handler() {
-    let handler = Arc::new(TestCase::new().handler());
+#[tokio::test]
+async fn works_in_a_route_handler() {
+    let handler = Arc::new(TestCase::new().await.handler());
     let _: RouteHandler = route_handler(move |req_id, rw, req| {
         let handler = Arc::clone(&handler);
         Box::pin(async move {

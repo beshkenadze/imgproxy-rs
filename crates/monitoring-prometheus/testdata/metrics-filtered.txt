@@ -1,0 +1,7 @@
+# HELP img_proxy_errors_total A counter of the occurred errors separated by type.
+# TYPE img_proxy_errors_total counter
+img_proxy_errors_total{type="a \"b\"\\\n"} 1
+img_proxy_errors_total{type="timeout"} 1
+# HELP img_proxy_workers A gauge of the number of running workers.
+# TYPE img_proxy_workers gauge
+img_proxy_workers 4

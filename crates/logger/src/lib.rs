@@ -11,6 +11,7 @@ mod formatter;
 mod handler;
 mod layer;
 mod record;
+mod syslog;
 #[cfg(test)]
 mod test_util;
 #[cfg(test)]
@@ -50,6 +51,7 @@ pub fn init(config: Config) -> Result<()> {
     static SUBSCRIBER: OnceLock<Result<(), SetGlobalDefaultError>> = OnceLock::new();
 
     config.validate()?;
+    let syslog_config = config.syslog.clone();
 
     *HANDLER.write().unwrap_or_else(PoisonError::into_inner) =
         Arc::new(Handler::new(std::io::stdout(), config));
@@ -63,6 +65,10 @@ pub fn init(config: Config) -> Result<()> {
         })
         .as_ref()
         .map_err(|err| Error::text(format!("unable to install the logger: {err}")))?;
+
+    if let Some(hook) = syslog::new_hook(&syslog_config)? {
+        add_hook(Arc::new(hook));
+    }
     Ok(())
 }
 

@@ -1,0 +1,56 @@
+{
+  "context": {
+    "architecture": "arm64",
+    "component": "",
+    "environment": "production",
+    "hostname": "host",
+    "httpMethod": "GET",
+    "language": "go1.27.4",
+    "notifier": {
+      "name": "gobrake",
+      "url": "https://github.com/airbrake/gobrake",
+      "version": "5.6.2"
+    },
+    "options": {
+      "crop": {
+        "gravity": "ce"
+      },
+      "password": "x",
+      "width": 10
+    },
+    "os": "darwin",
+    "request-id": "req-1",
+    "revision": "5fea4fbeaaeb4674fd25f9539d4ee059e1d43ce2",
+    "rootDirectory": "/root",
+    "url": "/unsafe/rs:fit/plain/a%20b.jpg?token=secret\u0026b=2\u0026a=1",
+    "userAddr": "10.0.0.1",
+    "userAgent": "test-agent"
+  },
+  "environment": {
+    "Accept": [
+      "image/webp",
+      "image/avif"
+    ],
+    "Authorization": "Bearer abc",
+    "Cookie": "a=b",
+    "Referer": "https://example.com/page",
+    "User-Agent": "test-agent",
+    "X-Forwarded-For": "10.0.0.1, 10.0.0.2",
+    "X-Request-Id": "req-1"
+  },
+  "errors": [
+    {
+      "backtrace": [
+        {
+          "file": "/Volumes/DATA/imgproxy-rs/.cache/go-mod/golang.org/toolchain@v0.0.1-go1.27.4.darwin-arm64/src/runtime/proc.go",
+          "function": "main",
+          "line": 302
+        }
+      ],
+      "message": "prefix: outer: inner",
+      "type": "*fmt.wrapError"
+    }
+  ],
+  "params": {},
+  "session": {}
+}

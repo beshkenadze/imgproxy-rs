@@ -1,0 +1,35 @@
+[package]
+name = "imgproxy-storage-s3"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+async-trait = "0.1.92"
+aws-config = { version = "1.8.18", default-features = false }
+aws-credential-types = "1.2.14"
+aws-lc-rs = { version = "1.20.0", default-features = false, features = ["aws-lc-sys"] }
+aws-sdk-kms = { version = "1.111.0", default-features = false, features = ["rt-tokio"] }
+aws-sdk-s3 = { version = "1.137.0", default-features = false, features = ["rt-tokio", "sigv4a"] }
+aws-smithy-types = "1.5.0"
+aws-types = "1.3.16"
+base64 = "0.23.1"
+http = "1.6.0"
+httpdate = "1.0.4"
+imgproxy-aws.workspace = true
+imgproxy-base.workspace = true
+imgproxy-env.workspace = true
+imgproxy-httpheaders.workspace = true
+imgproxy-storage.workspace = true
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "stream"] }
+serde_json = "1.0.157"
+tokio = { version = "1.55.0", features = ["io-util"] }
+
+[dev-dependencies]
+base64 = "0.23.1"
+bytes = "1.12.2"
+imgproxy-storage-testsuite.workspace = true
+serde_json = "1.0.157"
+tempfile = "3.27.0"
+tokio = { version = "1.55.0", features = ["macros", "rt"] }

@@ -15,7 +15,11 @@ imgproxy-env.workspace = true
 imgproxy-httpheaders.workspace = true
 imgproxy-privatenet.workspace = true
 imgproxy-storage.workspace = true
+imgproxy-storage-abs.workspace = true
 imgproxy-storage-fs.workspace = true
+imgproxy-storage-gcs.workspace = true
+imgproxy-storage-s3.workspace = true
+imgproxy-storage-swift.workspace = true
 ipnet = "2.12.3"
 reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "socks", "stream"] }
 time = "0.3.55"
@@ -26,5 +30,7 @@ tracing = "0.1.45"
 url = "2.5.9"
 
 [dev-dependencies]
+bytes = "1.12.2"
+imgproxy-storage-testsuite.workspace = true
 tokio = { version = "1.55.0", features = ["macros", "rt-multi-thread", "sync"] }
 tokio-rustls = "0.26.6"

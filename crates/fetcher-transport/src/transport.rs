@@ -4,12 +4,18 @@ use std::sync::{Arc, PoisonError, RwLock};
 use async_trait::async_trait;
 use http::Response;
 use imgproxy_base::errctx::{Error, Result};
-use imgproxy_storage::Body;
+use imgproxy_env::Env;
+use imgproxy_storage::{Body, Reader};
+use imgproxy_storage_abs as abs;
 use imgproxy_storage_fs as fs;
+use imgproxy_storage_gcs as gcs;
+use imgproxy_storage_s3 as s3;
+use imgproxy_storage_swift as swift;
 
+use crate::round_tripper::BoundToContext;
 use crate::{
-    Config, Request, RoundTripper, SCHEME_HTTP, SCHEME_HTTPS, SCHEME_LOCAL, StorageRoundTripper,
-    generichttp,
+    Config, Request, RoundTripper, SCHEME_AZURE, SCHEME_GCS, SCHEME_HTTP, SCHEME_HTTPS,
+    SCHEME_LOCAL, SCHEME_S3, SCHEME_SWIFT, StorageRoundTripper, generichttp,
 };
 
 /// Sends every request through the transport registered for its scheme.
@@ -18,7 +24,8 @@ pub struct Transport {
 }
 
 impl Transport {
-    pub fn new(config: &Config) -> Result<Self> {
+    /// Fails if an enabled storage cannot start: Swift logs in here.
+    pub async fn new(config: &Config, env: &Env) -> Result<Self> {
         config.validate()?;
 
         let http: Arc<dyn RoundTripper> =
@@ -30,7 +37,7 @@ impl Transport {
                 (SCHEME_HTTPS.to_owned(), http),
             ])),
         };
-        transport.register_all_protocols(config)?;
+        transport.register_all_protocols(config, env).await?;
 
         Ok(transport)
     }
@@ -60,7 +67,7 @@ impl Transport {
             .cloned()
     }
 
-    fn register_all_protocols(&self, config: &Config) -> Result<()> {
+    async fn register_all_protocols(&self, config: &Config, env: &Env) -> Result<()> {
         let sep = &config.source_url_query_separator;
 
         if !config.local.root.is_empty() {
@@ -71,7 +78,31 @@ impl Transport {
             );
         }
 
+        let client = || generichttp::storage_client(&config.http);
+
+        if config.s3_enabled {
+            let storage = s3::Storage::new(&config.s3, client()?, env).await?;
+            self.register_cloud_storage(SCHEME_S3, storage, sep);
+        }
+        if config.gcs_enabled {
+            let storage = gcs::Storage::new(&config.gcs, client()?, env)?;
+            self.register_cloud_storage(SCHEME_GCS, storage, sep);
+        }
+        if config.abs_enabled {
+            let storage = abs::Storage::new(&config.abs, client()?, env)?;
+            self.register_cloud_storage(SCHEME_AZURE, storage, sep);
+        }
+        if config.swift_enabled {
+            let storage = swift::Storage::new(&config.swift, client()?).await?;
+            self.register_cloud_storage(SCHEME_SWIFT, storage, sep);
+        }
+
         Ok(())
+    }
+
+    fn register_cloud_storage(&self, scheme: &str, storage: impl Reader + 'static, sep: &str) {
+        let storage = Arc::new(BoundToContext(storage));
+        self.register_protocol(scheme, Arc::new(StorageRoundTripper::new(storage, sep)));
     }
 }
 

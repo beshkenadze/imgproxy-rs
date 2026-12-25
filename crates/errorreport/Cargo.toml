@@ -8,6 +8,14 @@ publish.workspace = true
 [dependencies]
 imgproxy-base.workspace = true
 imgproxy-env.workspace = true
+imgproxy-errorreport-airbrake.workspace = true
+imgproxy-errorreport-bugsnag.workspace = true
+imgproxy-errorreport-common.workspace = true
+imgproxy-errorreport-honeybadger.workspace = true
+imgproxy-errorreport-sentry.workspace = true
 imgproxy-options.workspace = true
 imgproxy-meta.workspace = true
 http = "1.6.0"
+
+[dev-dependencies]
+imgproxy-errorreport-common = { workspace = true, features = ["testing"] }

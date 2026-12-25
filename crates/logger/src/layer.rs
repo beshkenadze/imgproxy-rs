@@ -145,7 +145,14 @@ mod tests {
 
     fn handler(level: Level, format: Format) -> (Arc<Handler>, SharedBuf) {
         let buf = SharedBuf::default();
-        let handler = Handler::new(buf.clone(), Config { level, format });
+        let handler = Handler::new(
+            buf.clone(),
+            Config {
+                level,
+                format,
+                ..Config::default()
+            },
+        );
         (Arc::new(handler), buf)
     }
 

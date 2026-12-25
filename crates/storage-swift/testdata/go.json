@@ -1,0 +1,3585 @@
+{
+ "cases": [
+  {
+   "name": "full",
+   "auth": [
+    {
+     "status": 200,
+     "headers": {
+      "X-Auth-Token": "TOKEN",
+      "X-Storage-Url": "SERVER/v1/A"
+     },
+     "body": ""
+    }
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "auth_path": "/auth/v1.0",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 200,
+   "headers": {
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "tag",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "no headers",
+   "auth": [
+    {
+     "status": 200,
+     "headers": {
+      "X-Auth-Token": "TOKEN",
+      "X-Storage-Url": "SERVER/v1/A"
+     },
+     "body": ""
+    }
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "auth_path": "/auth/v1.0",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 200,
+   "headers": {
+    "content-length": "10",
+    "content-type": "text/plain"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "all headers are copied",
+   "auth": [
+    {
+     "status": 200,
+     "headers": {
+      "X-Auth-Token": "TOKEN",
+      "X-Storage-Url": "SERVER/v1/A"
+     },
+     "body": ""
+    }
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Encoding": "x",
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Object-Manifest": "a/b",
+      "X-Object-Meta-A": "b"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "auth_path": "/auth/v1.0",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 200,
+   "headers": {
+    "content-encoding": "x",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "tag",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+    "x-object-manifest": "a/b",
+    "x-object-meta-a": "b"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "empty",
+   "auth": [
+    {
+     "status": 200,
+     "headers": {
+      "X-Auth-Token": "TOKEN",
+      "X-Storage-Url": "SERVER/v1/A"
+     },
+     "body": ""
+    }
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": ""
+    }
+   ],
+   "auth_path": "/auth/v1.0",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 200,
+   "headers": {
+    "content-length": "0",
+    "content-type": "text/plain",
+    "etag": "tag",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "",
+   "error": ""
+  },
+  {
+   "name": "encoding",
+   "auth": [
+    {
+     "status": 200,
+     "headers": {
+      "X-Auth-Token": "TOKEN",
+      "X-Storage-Url": "SERVER/v1/A"
+     },
+     "body": ""
+    }
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "auth_path": "/auth/v1.0",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "b c",
+   "key": "a b/c+d/%2e/ü?#&=:@$,;~!*'()[]\"<>\\^`{|}.jpg",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/b%20c/a%20b/c+d/%252e/%C3%BC%3F%23&=:@$,;~%21%2A%27%28%29%5B%5D%22%3C%3E%5C%5E%60%7B%7C%7D.jpg",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 200,
+   "headers": {
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "tag",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "slashes",
+   "auth": [
+    {
+     "status": 200,
+     "headers": {
+      "X-Auth-Token": "TOKEN",
+      "X-Storage-Url": "SERVER/v1/A"
+     },
+     "body": ""
+    }
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "auth_path": "/auth/v1.0",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "/a//b/",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/container//a//b/",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 200,
+   "headers": {
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "tag",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "container with a slash",
+   "auth": [
+    {
+     "status": 200,
+     "headers": {
+      "X-Auth-Token": "TOKEN",
+      "X-Storage-Url": "SERVER/v1/A"
+     },
+     "body": ""
+    }
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "auth_path": "/auth/v1.0",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "a/b",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/a/b/object",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 200,
+   "headers": {
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "tag",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "storage url with a slash",
+   "auth": [
+    {
+     "status": 200,
+     "headers": {
+      "X-Auth-Token": "TOKEN",
+      "X-Storage-Url": "SERVER/v1/A/"
+     },
+     "body": ""
+    }
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "auth_path": "/auth/v1.0",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A//container/object",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 200,
+   "headers": {
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "tag",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "storage url without a path",
+   "auth": [
+    {
+     "status": 200,
+     "headers": {
+      "X-Auth-Token": "TOKEN",
+      "X-Storage-Url": "SERVER"
+     },
+     "body": ""
+    }
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "auth_path": "/auth/v1.0",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/container/object",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 200,
+   "headers": {
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "tag",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "storage url with a query",
+   "auth": [
+    {
+     "status": 200,
+     "headers": {
+      "X-Auth-Token": "TOKEN",
+      "X-Storage-Url": "SERVER/v1/A?b=1&a=2"
+     },
+     "body": ""
+    }
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "auth_path": "/auth/v1.0",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object?b=1&a=2",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 200,
+   "headers": {
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "tag",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "range",
+   "auth": [
+    {
+     "status": 200,
+     "headers": {
+      "X-Auth-Token": "TOKEN",
+      "X-Storage-Url": "SERVER/v1/A"
+     },
+     "body": ""
+    }
+   ],
+   "responses": [
+    {
+     "status": 206,
+     "headers": {
+      "Content-Range": "bytes 2-4/10",
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "234"
+    }
+   ],
+   "auth_path": "/auth/v1.0",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": {
+    "Range": "bytes=2-4"
+   },
+   "auth_requests": [
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "range": "bytes=2-4",
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 200,
+   "headers": {
+    "content-length": "3",
+    "content-range": "bytes 2-4/10",
+    "content-type": "text/plain",
+    "etag": "tag",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "234",
+   "error": ""
+  },
+  {
+   "name": "invalid range",
+   "auth": [
+    {
+     "status": 200,
+     "headers": {
+      "X-Auth-Token": "TOKEN",
+      "X-Storage-Url": "SERVER/v1/A"
+     },
+     "body": ""
+    }
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "auth_path": "/auth/v1.0",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": {
+    "Range": "x"
+   },
+   "auth_requests": [
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "range": "x",
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 200,
+   "headers": {
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "tag",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "range with the same etag",
+   "auth": [
+    {
+     "status": 200,
+     "headers": {
+      "X-Auth-Token": "TOKEN",
+      "X-Storage-Url": "SERVER/v1/A"
+     },
+     "body": ""
+    }
+   ],
+   "responses": [
+    {
+     "status": 206,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "234"
+    }
+   ],
+   "auth_path": "/auth/v1.0",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": {
+    "If-None-Match": "tag",
+    "Range": "bytes=2-4"
+   },
+   "auth_requests": [
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "if-none-match": "tag",
+      "range": "bytes=2-4",
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 200,
+   "headers": {
+    "content-length": "3",
+    "content-type": "text/plain",
+    "etag": "tag",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "234",
+   "error": ""
+  },
+  {
+   "name": "same etag",
+   "auth": [
+    {
+     "status": 200,
+     "headers": {
+      "X-Auth-Token": "TOKEN",
+      "X-Storage-Url": "SERVER/v1/A"
+     },
+     "body": ""
+    }
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "auth_path": "/auth/v1.0",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": {
+    "If-None-Match": "tag"
+   },
+   "auth_requests": [
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "if-none-match": "tag",
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 304,
+   "headers": {
+    "etag": "tag",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "",
+   "error": ""
+  },
+  {
+   "name": "same quoted etag",
+   "auth": [
+    {
+     "status": 200,
+     "headers": {
+      "X-Auth-Token": "TOKEN",
+      "X-Storage-Url": "SERVER/v1/A"
+     },
+     "body": ""
+    }
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "auth_path": "/auth/v1.0",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": {
+    "If-None-Match": "\"tag\""
+   },
+   "auth_requests": [
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "if-none-match": "\"tag\"",
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 304,
+   "headers": {
+    "etag": "tag",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "",
+   "error": ""
+  },
+  {
+   "name": "same date",
+   "auth": [
+    {
+     "status": 200,
+     "headers": {
+      "X-Auth-Token": "TOKEN",
+      "X-Storage-Url": "SERVER/v1/A"
+     },
+     "body": ""
+    }
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "auth_path": "/auth/v1.0",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": {
+    "If-Modified-Since": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "auth_requests": [
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "if-modified-since": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 304,
+   "headers": {
+    "etag": "tag",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "",
+   "error": ""
+  },
+  {
+   "name": "not modified",
+   "auth": [
+    {
+     "status": 200,
+     "headers": {
+      "X-Auth-Token": "TOKEN",
+      "X-Storage-Url": "SERVER/v1/A"
+     },
+     "body": ""
+    }
+   ],
+   "responses": [
+    {
+     "status": 304,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": ""
+    }
+   ],
+   "auth_path": "/auth/v1.0",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": {
+    "If-None-Match": "tag"
+   },
+   "auth_requests": [
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "if-none-match": "tag",
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 304,
+   "headers": {
+    "etag": "tag",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "",
+   "error": ""
+  },
+  {
+   "name": "redirect",
+   "auth": [
+    {
+     "status": 200,
+     "headers": {
+      "X-Auth-Token": "TOKEN",
+      "X-Storage-Url": "SERVER/v1/A"
+     },
+     "body": ""
+    }
+   ],
+   "responses": [
+    {
+     "status": 302,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "Location": "/other"
+     },
+     "body": ""
+    },
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "auth_path": "/auth/v1.0",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    },
+    {
+     "method": "GET",
+     "url": "/other",
+     "headers": {
+      "referer": "http://127.0.0.1:57157/v1/A/container/object",
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 200,
+   "headers": {
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "tag",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "missing",
+   "auth": [
+    {
+     "status": 200,
+     "headers": {
+      "X-Auth-Token": "TOKEN",
+      "X-Storage-Url": "SERVER/v1/A"
+     },
+     "body": ""
+    }
+   ],
+   "responses": [
+    {
+     "status": 404,
+     "headers": {
+      "Content-Type": "text/plain"
+     },
+     "body": ""
+    }
+   ],
+   "auth_path": "/auth/v1.0",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 404,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "Object Not Found",
+   "error": ""
+  },
+  {
+   "name": "missing with a body",
+   "auth": [
+    {
+     "status": 200,
+     "headers": {
+      "X-Auth-Token": "TOKEN",
+      "X-Storage-Url": "SERVER/v1/A"
+     },
+     "body": ""
+    }
+   ],
+   "responses": [
+    {
+     "status": 404,
+     "headers": {
+      "Content-Type": "text/plain"
+     },
+     "body": " no such object\n"
+    }
+   ],
+   "auth_path": "/auth/v1.0",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 404,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "Object Not Found",
+   "error": ""
+  },
+  {
+   "name": "missing with a long body",
+   "auth": [
+    {
+     "status": 200,
+     "headers": {
+      "X-Auth-Token": "TOKEN",
+      "X-Storage-Url": "SERVER/v1/A"
+     },
+     "body": ""
+    }
+   ],
+   "responses": [
+    {
+     "status": 404,
+     "headers": {
+      "Content-Type": "text/plain"
+     },
+     "body": "01234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789"
+    }
+   ],
+   "auth_path": "/auth/v1.0",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 404,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "Object Not Found: 0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123",
+   "error": ""
+  },
+  {
+   "name": "missing with another type",
+   "auth": [
+    {
+     "status": 200,
+     "headers": {
+      "X-Auth-Token": "TOKEN",
+      "X-Storage-Url": "SERVER/v1/A"
+     },
+     "body": ""
+    }
+   ],
+   "responses": [
+    {
+     "status": 404,
+     "headers": {
+      "Content-Type": "image/png"
+     },
+     "body": "x"
+    }
+   ],
+   "auth_path": "/auth/v1.0",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 404,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "Object Not Found",
+   "error": ""
+  },
+  {
+   "name": "bad request",
+   "auth": [
+    {
+     "status": 200,
+     "headers": {
+      "X-Auth-Token": "TOKEN",
+      "X-Storage-Url": "SERVER/v1/A"
+     },
+     "body": ""
+    }
+   ],
+   "responses": [
+    {
+     "status": 400,
+     "headers": {
+      "Content-Type": "text/plain"
+     },
+     "body": "x"
+    }
+   ],
+   "auth_path": "/auth/v1.0",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "error opening swift object: Bad Request"
+  },
+  {
+   "name": "forbidden",
+   "auth": [
+    {
+     "status": 200,
+     "headers": {
+      "X-Auth-Token": "TOKEN",
+      "X-Storage-Url": "SERVER/v1/A"
+     },
+     "body": ""
+    }
+   ],
+   "responses": [
+    {
+     "status": 403,
+     "headers": {
+      "Content-Type": "text/plain"
+     },
+     "body": "x"
+    }
+   ],
+   "auth_path": "/auth/v1.0",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "error opening swift object: Operation forbidden"
+  },
+  {
+   "name": "too large",
+   "auth": [
+    {
+     "status": 200,
+     "headers": {
+      "X-Auth-Token": "TOKEN",
+      "X-Storage-Url": "SERVER/v1/A"
+     },
+     "body": ""
+    }
+   ],
+   "responses": [
+    {
+     "status": 413,
+     "headers": {
+      "Content-Type": "text/plain"
+     },
+     "body": ""
+    }
+   ],
+   "auth_path": "/auth/v1.0",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "error opening swift object: Too Large Object"
+  },
+  {
+   "name": "corrupted",
+   "auth": [
+    {
+     "status": 200,
+     "headers": {
+      "X-Auth-Token": "TOKEN",
+      "X-Storage-Url": "SERVER/v1/A"
+     },
+     "body": ""
+    }
+   ],
+   "responses": [
+    {
+     "status": 422,
+     "headers": {
+      "Content-Type": "text/plain"
+     },
+     "body": ""
+    }
+   ],
+   "auth_path": "/auth/v1.0",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "error opening swift object: Object Corrupted"
+  },
+  {
+   "name": "too many",
+   "auth": [
+    {
+     "status": 200,
+     "headers": {
+      "X-Auth-Token": "TOKEN",
+      "X-Storage-Url": "SERVER/v1/A"
+     },
+     "body": ""
+    }
+   ],
+   "responses": [
+    {
+     "status": 429,
+     "headers": {
+      "Content-Type": "text/plain"
+     },
+     "body": ""
+    }
+   ],
+   "auth_path": "/auth/v1.0",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "error opening swift object: TooManyRequests"
+  },
+  {
+   "name": "rate limit",
+   "auth": [
+    {
+     "status": 200,
+     "headers": {
+      "X-Auth-Token": "TOKEN",
+      "X-Storage-Url": "SERVER/v1/A"
+     },
+     "body": ""
+    }
+   ],
+   "responses": [
+    {
+     "status": 498,
+     "headers": {
+      "Content-Type": "text/plain"
+     },
+     "body": ""
+    }
+   ],
+   "auth_path": "/auth/v1.0",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "error opening swift object: Rate Limit"
+  },
+  {
+   "name": "server error",
+   "auth": [
+    {
+     "status": 200,
+     "headers": {
+      "X-Auth-Token": "TOKEN",
+      "X-Storage-Url": "SERVER/v1/A"
+     },
+     "body": ""
+    }
+   ],
+   "responses": [
+    {
+     "status": 500,
+     "headers": {
+      "Content-Type": "text/plain"
+     },
+     "body": "x"
+    }
+   ],
+   "auth_path": "/auth/v1.0",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "error opening swift object: HTTP Error: 500: 500 Internal Server Error"
+  },
+  {
+   "name": "unavailable",
+   "auth": [
+    {
+     "status": 200,
+     "headers": {
+      "X-Auth-Token": "TOKEN",
+      "X-Storage-Url": "SERVER/v1/A"
+     },
+     "body": ""
+    }
+   ],
+   "responses": [
+    {
+     "status": 503,
+     "headers": {
+      "Content-Type": "text/plain"
+     },
+     "body": ""
+    }
+   ],
+   "auth_path": "/auth/v1.0",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "error opening swift object: HTTP Error: 503: 503 Service Unavailable"
+  },
+  {
+   "name": "token expired",
+   "auth": [
+    {
+     "status": 200,
+     "headers": {
+      "X-Auth-Token": "TOKEN",
+      "X-Storage-Url": "SERVER/v1/A"
+     },
+     "body": ""
+    }
+   ],
+   "responses": [
+    {
+     "status": 401,
+     "headers": {
+      "Content-Type": "text/plain"
+     },
+     "body": ""
+    },
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "auth_path": "/auth/v1.0",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    },
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    },
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 200,
+   "headers": {
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "tag",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "always unauthorized",
+   "auth": [
+    {
+     "status": 200,
+     "headers": {
+      "X-Auth-Token": "TOKEN",
+      "X-Storage-Url": "SERVER/v1/A"
+     },
+     "body": ""
+    }
+   ],
+   "responses": [
+    {
+     "status": 401,
+     "headers": {
+      "Content-Type": "text/plain"
+     },
+     "body": ""
+    }
+   ],
+   "auth_path": "/auth/v1.0",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    },
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    },
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    },
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    },
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    },
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    },
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "error opening swift object: HTTP Error: 401: 401 Unauthorized"
+  },
+  {
+   "name": "second login fails",
+   "auth": [
+    {
+     "status": 200,
+     "headers": {
+      "X-Auth-Token": "TOKEN",
+      "X-Storage-Url": "SERVER/v1/A"
+     },
+     "body": ""
+    },
+    {
+     "status": 403,
+     "headers": {
+      "Content-Type": "text/plain"
+     },
+     "body": ""
+    }
+   ],
+   "responses": [
+    {
+     "status": 401,
+     "headers": {
+      "Content-Type": "text/plain"
+     },
+     "body": ""
+    }
+   ],
+   "auth_path": "/auth/v1.0",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    },
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "error opening swift object: Operation forbidden"
+  },
+  {
+   "name": "v1",
+   "auth": [
+    {
+     "status": 200,
+     "headers": {
+      "X-Auth-Token": "TOKEN",
+      "X-Storage-Url": "SERVER/v1/A"
+     },
+     "body": ""
+    }
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "auth_path": "/auth",
+   "version": 1,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "GET",
+     "url": "/auth",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 200,
+   "headers": {
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "tag",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "v1 without a token",
+   "auth": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain"
+     },
+     "body": ""
+    }
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "auth_path": "/auth/v1.0",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    }
+   ],
+   "requests": [],
+   "new_error": "swift authentication failed: Response didn't have storage url and auth token",
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": ""
+  },
+  {
+   "name": "v1 unauthorized once",
+   "auth": [
+    {
+     "status": 401,
+     "headers": {
+      "Content-Type": "text/plain"
+     },
+     "body": ""
+    },
+    {
+     "status": 200,
+     "headers": {
+      "X-Auth-Token": "TOKEN",
+      "X-Storage-Url": "SERVER/v1/A"
+     },
+     "body": ""
+    }
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "auth_path": "/auth/v1.0",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    },
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 200,
+   "headers": {
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "tag",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "v1 unauthorized",
+   "auth": [
+    {
+     "status": 401,
+     "headers": {
+      "Content-Type": "text/plain"
+     },
+     "body": "no"
+    }
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "auth_path": "/auth/v1.0",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    },
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    }
+   ],
+   "requests": [],
+   "new_error": "swift authentication failed: Authorization Failed",
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": ""
+  },
+  {
+   "name": "v1 forbidden",
+   "auth": [
+    {
+     "status": 403,
+     "headers": {
+      "Content-Type": "text/plain"
+     },
+     "body": ""
+    }
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "auth_path": "/auth/v1.0",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    }
+   ],
+   "requests": [],
+   "new_error": "swift authentication failed: Operation forbidden",
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": ""
+  },
+  {
+   "name": "v1 unavailable",
+   "auth": [
+    {
+     "status": 503,
+     "headers": {
+      "Content-Type": "text/plain"
+     },
+     "body": ""
+    }
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "auth_path": "/auth/v1.0",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "GET",
+     "url": "/auth/v1.0",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-key": "key",
+      "x-auth-user": "user"
+     },
+     "body": ""
+    }
+   ],
+   "requests": [],
+   "new_error": "swift authentication failed: HTTP Error: 503: 503 Service Unavailable",
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": ""
+  },
+  {
+   "name": "no version",
+   "auth": [
+    {
+     "status": 200,
+     "headers": {
+      "X-Auth-Token": "TOKEN",
+      "X-Storage-Url": "SERVER/v1/A"
+     },
+     "body": ""
+    }
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "auth_path": "/auth",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [],
+   "requests": [],
+   "new_error": "swift authentication failed: Can't find AuthVersion in AuthUrl - set explicitly",
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": ""
+  },
+  {
+   "name": "unknown version",
+   "auth": [
+    {
+     "status": 200,
+     "headers": {
+      "X-Auth-Token": "TOKEN",
+      "X-Storage-Url": "SERVER/v1/A"
+     },
+     "body": ""
+    }
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "auth_path": "/auth/v1.0",
+   "version": 4,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [],
+   "requests": [],
+   "new_error": "swift authentication failed: Auth Version 4 not supported",
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": ""
+  },
+  {
+   "name": "v2",
+   "auth": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "application/json"
+     },
+     "body": "{\"access\":{\n\t\t\"token\":{\"id\":\"TOKEN\",\"expires\":\"2999-01-01T00:00:00Z\"},\n\t\t\"serviceCatalog\":[\n\t\t\t{\"type\":\"compute\",\"endpoints\":[{\"publicURL\":\"http://127.0.0.1:1\"}]},\n\t\t\t{\"type\":\"object-store\",\"endpoints\":[{\"publicURL\":\"SERVER/v1/A\",\"internalURL\":\"http://127.0.0.1:1\"}]}\n\t\t]}}"
+    }
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "auth_path": "/auth/v2.0",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "t",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "POST",
+     "url": "/auth/v2.0/tokens",
+     "headers": {
+      "content-type": "application/json",
+      "user-agent": "goswift/1.0"
+     },
+     "body": "{\"auth\":{\"passwordCredentials\":{\"username\":\"user\",\"password\":\"key\"},\"tenantName\":\"t\"}}"
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 200,
+   "headers": {
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "tag",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "v2 with a slash",
+   "auth": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "application/json"
+     },
+     "body": "{\"access\":{\n\t\t\"token\":{\"id\":\"TOKEN\",\"expires\":\"2999-01-01T00:00:00Z\"},\n\t\t\"serviceCatalog\":[\n\t\t\t{\"type\":\"compute\",\"endpoints\":[{\"publicURL\":\"http://127.0.0.1:1\"}]},\n\t\t\t{\"type\":\"object-store\",\"endpoints\":[{\"publicURL\":\"SERVER/v1/A\",\"internalURL\":\"http://127.0.0.1:1\"}]}\n\t\t]}}"
+    }
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "auth_path": "/auth/v2.0/",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "POST",
+     "url": "/auth/v2.0/tokens",
+     "headers": {
+      "content-type": "application/json",
+      "user-agent": "goswift/1.0"
+     },
+     "body": "{\"auth\":{\"passwordCredentials\":{\"username\":\"user\",\"password\":\"key\"}}}"
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 200,
+   "headers": {
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "tag",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "v2 long key",
+   "auth": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "application/json"
+     },
+     "body": "{\"access\":{\n\t\t\"token\":{\"id\":\"TOKEN\",\"expires\":\"2999-01-01T00:00:00Z\"},\n\t\t\"serviceCatalog\":[\n\t\t\t{\"type\":\"compute\",\"endpoints\":[{\"publicURL\":\"http://127.0.0.1:1\"}]},\n\t\t\t{\"type\":\"object-store\",\"endpoints\":[{\"publicURL\":\"SERVER/v1/A\",\"internalURL\":\"http://127.0.0.1:1\"}]}\n\t\t]}}"
+    }
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "auth_path": "/auth/v2.0",
+   "version": 0,
+   "username": "",
+   "api_key": "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "POST",
+     "url": "/auth/v2.0/tokens",
+     "headers": {
+      "content-type": "application/json",
+      "user-agent": "goswift/1.0"
+     },
+     "body": "{\"auth\":{\"RAX-KSKEY:apiKeyCredentials\":{\"username\":\"user\",\"apiKey\":\"kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk\"}}}"
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 200,
+   "headers": {
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "tag",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "v2 other form",
+   "auth": [
+    {
+     "status": 400,
+     "headers": {
+      "Content-Type": "text/plain"
+     },
+     "body": ""
+    },
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "application/json"
+     },
+     "body": "{\"access\":{\n\t\t\"token\":{\"id\":\"TOKEN\",\"expires\":\"2999-01-01T00:00:00Z\"},\n\t\t\"serviceCatalog\":[\n\t\t\t{\"type\":\"compute\",\"endpoints\":[{\"publicURL\":\"http://127.0.0.1:1\"}]},\n\t\t\t{\"type\":\"object-store\",\"endpoints\":[{\"publicURL\":\"SERVER/v1/A\",\"internalURL\":\"http://127.0.0.1:1\"}]}\n\t\t]}}"
+    }
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "auth_path": "/auth/v2.0",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "POST",
+     "url": "/auth/v2.0/tokens",
+     "headers": {
+      "content-type": "application/json",
+      "user-agent": "goswift/1.0"
+     },
+     "body": "{\"auth\":{\"passwordCredentials\":{\"username\":\"user\",\"password\":\"key\"}}}"
+    },
+    {
+     "method": "POST",
+     "url": "/auth/v2.0/tokens",
+     "headers": {
+      "content-type": "application/json",
+      "user-agent": "goswift/1.0"
+     },
+     "body": "{\"auth\":{\"RAX-KSKEY:apiKeyCredentials\":{\"username\":\"user\",\"apiKey\":\"key\"}}}"
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 200,
+   "headers": {
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "tag",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "v2 login again",
+   "auth": [
+    {
+     "status": 400,
+     "headers": {
+      "Content-Type": "text/plain"
+     },
+     "body": ""
+    },
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "application/json"
+     },
+     "body": "{\"access\":{\n\t\t\"token\":{\"id\":\"TOKEN\",\"expires\":\"2999-01-01T00:00:00Z\"},\n\t\t\"serviceCatalog\":[\n\t\t\t{\"type\":\"compute\",\"endpoints\":[{\"publicURL\":\"http://127.0.0.1:1\"}]},\n\t\t\t{\"type\":\"object-store\",\"endpoints\":[{\"publicURL\":\"SERVER/v1/A\",\"internalURL\":\"http://127.0.0.1:1\"}]}\n\t\t]}}"
+    }
+   ],
+   "responses": [
+    {
+     "status": 401,
+     "headers": {
+      "Content-Type": "text/plain"
+     },
+     "body": ""
+    },
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "auth_path": "/auth/v2.0",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "POST",
+     "url": "/auth/v2.0/tokens",
+     "headers": {
+      "content-type": "application/json",
+      "user-agent": "goswift/1.0"
+     },
+     "body": "{\"auth\":{\"passwordCredentials\":{\"username\":\"user\",\"password\":\"key\"}}}"
+    },
+    {
+     "method": "POST",
+     "url": "/auth/v2.0/tokens",
+     "headers": {
+      "content-type": "application/json",
+      "user-agent": "goswift/1.0"
+     },
+     "body": "{\"auth\":{\"RAX-KSKEY:apiKeyCredentials\":{\"username\":\"user\",\"apiKey\":\"key\"}}}"
+    },
+    {
+     "method": "POST",
+     "url": "/auth/v2.0/tokens",
+     "headers": {
+      "content-type": "application/json",
+      "user-agent": "goswift/1.0"
+     },
+     "body": "{\"auth\":{\"RAX-KSKEY:apiKeyCredentials\":{\"username\":\"user\",\"apiKey\":\"key\"}}}"
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    },
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 200,
+   "headers": {
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "tag",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "v2 not json",
+   "auth": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain"
+     },
+     "body": "x"
+    }
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "auth_path": "/auth/v2.0",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "POST",
+     "url": "/auth/v2.0/tokens",
+     "headers": {
+      "content-type": "application/json",
+      "user-agent": "goswift/1.0"
+     },
+     "body": "{\"auth\":{\"passwordCredentials\":{\"username\":\"user\",\"password\":\"key\"}}}"
+    }
+   ],
+   "requests": [],
+   "new_error": "swift authentication failed: invalid character 'x' looking for beginning of value",
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": ""
+  },
+  {
+   "name": "v2 no storage",
+   "auth": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain"
+     },
+     "body": "{}"
+    }
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "auth_path": "/auth/v2.0",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "POST",
+     "url": "/auth/v2.0/tokens",
+     "headers": {
+      "content-type": "application/json",
+      "user-agent": "goswift/1.0"
+     },
+     "body": "{\"auth\":{\"passwordCredentials\":{\"username\":\"user\",\"password\":\"key\"}}}"
+    }
+   ],
+   "requests": [],
+   "new_error": "swift authentication failed: Response didn't have storage url and auth token",
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": ""
+  },
+  {
+   "name": "v3",
+   "auth": [
+    {
+     "status": 201,
+     "headers": {
+      "X-Subject-Token": "TOKEN"
+     },
+     "body": "{\"token\":{\n\t\t\t\"expires_at\":\"2999-01-01T00:00:00.000000Z\",\n\t\t\t\"catalog\":[{\"type\":\"object-store\",\"endpoints\":[\n\t\t\t\t{\"interface\":\"internal\",\"url\":\"http://127.0.0.1:1\"},\n\t\t\t\t{\"interface\":\"public\",\"url\":\"SERVER/v1/A\"}\n\t\t\t]}]}}"
+    }
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "auth_path": "/auth/v3",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "POST",
+     "url": "/auth/v3/auth/tokens",
+     "headers": {
+      "content-type": "application/json",
+      "user-agent": "goswift/1.0"
+     },
+     "body": "{\"auth\":{\"identity\":{\"methods\":[\"password\"],\"password\":{\"user\":{\"name\":\"user\",\"password\":\"key\"}}}}}"
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 200,
+   "headers": {
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "tag",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "v3 domain",
+   "auth": [
+    {
+     "status": 201,
+     "headers": {
+      "X-Subject-Token": "TOKEN"
+     },
+     "body": "{\"token\":{\n\t\t\t\"expires_at\":\"2999-01-01T00:00:00.000000Z\",\n\t\t\t\"catalog\":[{\"type\":\"object-store\",\"endpoints\":[\n\t\t\t\t{\"interface\":\"internal\",\"url\":\"http://127.0.0.1:1\"},\n\t\t\t\t{\"interface\":\"public\",\"url\":\"SERVER/v1/A\"}\n\t\t\t]}]}}"
+    }
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "auth_path": "/auth/v3",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "d",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "POST",
+     "url": "/auth/v3/auth/tokens",
+     "headers": {
+      "content-type": "application/json",
+      "user-agent": "goswift/1.0"
+     },
+     "body": "{\"auth\":{\"identity\":{\"methods\":[\"password\"],\"password\":{\"user\":{\"domain\":{\"name\":\"d\"},\"name\":\"user\",\"password\":\"key\"}}}}}"
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 200,
+   "headers": {
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "tag",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "v3 tenant",
+   "auth": [
+    {
+     "status": 201,
+     "headers": {
+      "X-Subject-Token": "TOKEN"
+     },
+     "body": "{\"token\":{\n\t\t\t\"expires_at\":\"2999-01-01T00:00:00.000000Z\",\n\t\t\t\"catalog\":[{\"type\":\"object-store\",\"endpoints\":[\n\t\t\t\t{\"interface\":\"internal\",\"url\":\"http://127.0.0.1:1\"},\n\t\t\t\t{\"interface\":\"public\",\"url\":\"SERVER/v1/A\"}\n\t\t\t]}]}}"
+    }
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "auth_path": "/auth/v3",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "t",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "POST",
+     "url": "/auth/v3/auth/tokens",
+     "headers": {
+      "content-type": "application/json",
+      "user-agent": "goswift/1.0"
+     },
+     "body": "{\"auth\":{\"identity\":{\"methods\":[\"password\"],\"password\":{\"user\":{\"name\":\"user\",\"password\":\"key\"}}},\"scope\":{\"project\":{\"name\":\"t\",\"domain\":{\"name\":\"Default\"}}}}}"
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 200,
+   "headers": {
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "tag",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "v3 tenant and domain",
+   "auth": [
+    {
+     "status": 201,
+     "headers": {
+      "X-Subject-Token": "TOKEN"
+     },
+     "body": "{\"token\":{\n\t\t\t\"expires_at\":\"2999-01-01T00:00:00.000000Z\",\n\t\t\t\"catalog\":[{\"type\":\"object-store\",\"endpoints\":[\n\t\t\t\t{\"interface\":\"internal\",\"url\":\"http://127.0.0.1:1\"},\n\t\t\t\t{\"interface\":\"public\",\"url\":\"SERVER/v1/A\"}\n\t\t\t]}]}}"
+    }
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "auth_path": "/auth/v3",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "d",
+   "tenant": "t",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "POST",
+     "url": "/auth/v3/auth/tokens",
+     "headers": {
+      "content-type": "application/json",
+      "user-agent": "goswift/1.0"
+     },
+     "body": "{\"auth\":{\"identity\":{\"methods\":[\"password\"],\"password\":{\"user\":{\"domain\":{\"name\":\"d\"},\"name\":\"user\",\"password\":\"key\"}}},\"scope\":{\"project\":{\"name\":\"t\",\"domain\":{\"name\":\"d\"}}}}}"
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 200,
+   "headers": {
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "tag",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "v3 no user",
+   "auth": [
+    {
+     "status": 201,
+     "headers": {
+      "X-Subject-Token": "TOKEN"
+     },
+     "body": "{\"token\":{\n\t\t\t\"expires_at\":\"2999-01-01T00:00:00.000000Z\",\n\t\t\t\"catalog\":[{\"type\":\"object-store\",\"endpoints\":[\n\t\t\t\t{\"interface\":\"internal\",\"url\":\"http://127.0.0.1:1\"},\n\t\t\t\t{\"interface\":\"public\",\"url\":\"SERVER/v1/A\"}\n\t\t\t]}]}}"
+    }
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "auth_path": "/auth/v3",
+   "version": 0,
+   "username": "-",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "POST",
+     "url": "/auth/v3/auth/tokens",
+     "headers": {
+      "content-type": "application/json",
+      "user-agent": "goswift/1.0"
+     },
+     "body": "{\"auth\":{\"identity\":{\"methods\":[\"token\"],\"token\":{\"id\":\"key\"}}}}"
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 200,
+   "headers": {
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "tag",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  },
+  {
+   "name": "v3 expired",
+   "auth": [
+    {
+     "status": 201,
+     "headers": {
+      "X-Subject-Token": "TOKEN"
+     },
+     "body": "{\"token\":{\n\t\t\t\"expires_at\":\"2001-01-01T00:00:00Z\",\n\t\t\t\"catalog\":[{\"type\":\"object-store\",\"endpoints\":[\n\t\t\t\t{\"interface\":\"internal\",\"url\":\"http://127.0.0.1:1\"},\n\t\t\t\t{\"interface\":\"public\",\"url\":\"SERVER/v1/A\"}\n\t\t\t]}]}}"
+    },
+    {
+     "status": 201,
+     "headers": {
+      "X-Subject-Token": "TOKEN"
+     },
+     "body": "{\"token\":{\n\t\t\t\"expires_at\":\"2999-01-01T00:00:00.000000Z\",\n\t\t\t\"catalog\":[{\"type\":\"object-store\",\"endpoints\":[\n\t\t\t\t{\"interface\":\"internal\",\"url\":\"http://127.0.0.1:1\"},\n\t\t\t\t{\"interface\":\"public\",\"url\":\"SERVER/v1/A\"}\n\t\t\t]}]}}"
+    }
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "auth_path": "/auth/v3",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "POST",
+     "url": "/auth/v3/auth/tokens",
+     "headers": {
+      "content-type": "application/json",
+      "user-agent": "goswift/1.0"
+     },
+     "body": "{\"auth\":{\"identity\":{\"methods\":[\"password\"],\"password\":{\"user\":{\"name\":\"user\",\"password\":\"key\"}}}}}"
+    }
+   ],
+   "requests": [],
+   "new_error": "swift authentication failed: Response didn't have storage url and auth token",
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": ""
+  },
+  {
+   "name": "v3 invalid time",
+   "auth": [
+    {
+     "status": 201,
+     "headers": {
+      "X-Subject-Token": "TOKEN"
+     },
+     "body": "{\"token\":{\n\t\t\t\"expires_at\":\"x\",\n\t\t\t\"catalog\":[{\"type\":\"object-store\",\"endpoints\":[\n\t\t\t\t{\"interface\":\"internal\",\"url\":\"http://127.0.0.1:1\"},\n\t\t\t\t{\"interface\":\"public\",\"url\":\"SERVER/v1/A\"}\n\t\t\t]}]}}"
+    }
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Etag": "\"tag\"",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+     },
+     "body": "0123456789"
+    }
+   ],
+   "auth_path": "/auth/v3",
+   "version": 0,
+   "username": "",
+   "api_key": "key",
+   "domain": "",
+   "tenant": "",
+   "container": "container",
+   "key": "object",
+   "request": null,
+   "auth_requests": [
+    {
+     "method": "POST",
+     "url": "/auth/v3/auth/tokens",
+     "headers": {
+      "content-type": "application/json",
+      "user-agent": "goswift/1.0"
+     },
+     "body": "{\"auth\":{\"identity\":{\"methods\":[\"password\"],\"password\":{\"user\":{\"name\":\"user\",\"password\":\"key\"}}}}}"
+    }
+   ],
+   "requests": [
+    {
+     "method": "GET",
+     "url": "/v1/A/container/object",
+     "headers": {
+      "user-agent": "goswift/1.0",
+      "x-auth-token": "TOKEN"
+     },
+     "body": ""
+    }
+   ],
+   "new_error": "",
+   "status": 200,
+   "headers": {
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "tag",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": ""
+  }
+ ]
+}

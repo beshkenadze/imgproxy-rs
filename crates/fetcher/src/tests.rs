@@ -127,12 +127,16 @@ fn request_with(fetcher: &Fetcher, url: &str, headers: &[(&'static str, &str)]) 
         .unwrap()
 }
 
-fn request(config: Config, url: &str) -> Request {
-    request_with(&Fetcher::new(config).unwrap(), url, &[])
+async fn request(config: Config, url: &str) -> Request {
+    request_with(
+        &Fetcher::new(config, &Env::default()).await.unwrap(),
+        url,
+        &[],
+    )
 }
 
 async fn fetch_error(config: Config, url: &str) -> Error {
-    request(config, url).fetch().await.err().unwrap()
+    request(config, url).await.fetch().await.err().unwrap()
 }
 
 async fn read(res: Response<Body>) -> io::Result<Vec<u8>> {
@@ -160,14 +164,22 @@ async fn fetch_gzip_response_metadata() {
     let source = b"gzip response body";
     let server = Server::fixed(gzip_response(&gzip(source))).await;
 
-    let res = request(config(), &server.url("")).fetch().await.unwrap();
+    let res = request(config(), &server.url(""))
+        .await
+        .fetch()
+        .await
+        .unwrap();
     assert_eq!(content_length(&res), -1);
     assert!(!res.headers().contains_key(CONTENT_ENCODING));
     assert!(!res.headers().contains_key(CONTENT_LENGTH));
     assert_eq!(read(res).await.unwrap(), source);
 
     // `send` gives the response as it is, and nobody asked for compression.
-    let res = request(config(), &server.url("")).send().await.unwrap();
+    let res = request(config(), &server.url(""))
+        .await
+        .send()
+        .await
+        .unwrap();
     assert_eq!(res.headers()[CONTENT_ENCODING], "gzip");
     assert_eq!(read(res).await.unwrap(), gzip(source));
     assert_eq!(server.header("Accept-Encoding"), [None, None]);
@@ -179,7 +191,11 @@ async fn gzip_errors() {
     data.extend(gzip(b"second"));
 
     let server = Server::fixed(gzip_response(&data)).await;
-    let res = request(config(), &server.url("")).fetch().await.unwrap();
+    let res = request(config(), &server.url(""))
+        .await
+        .fetch()
+        .await
+        .unwrap();
     let body = read(res).await.unwrap();
     assert!(body.starts_with(b"first") && body.ends_with(b"second"));
 
@@ -189,7 +205,11 @@ async fn gzip_errors() {
             .collect::<Vec<_>>(),
     );
     let server = Server::fixed(gzip_response(&truncated[..truncated.len() / 2])).await;
-    let res = request(config(), &server.url("")).fetch().await.unwrap();
+    let res = request(config(), &server.url(""))
+        .await
+        .fetch()
+        .await
+        .unwrap();
     let err = wrap_error(read(res).await.unwrap_err());
     assert!(err.is::<PartialResponseError>(), "{err:?}");
     assert_eq!(err.status_code(), 422);
@@ -210,7 +230,7 @@ async fn request_headers() {
     }
 
     let server = Server::fixed(response(200, "", "ok")).await;
-    let fetcher = Fetcher::new(config()).unwrap();
+    let fetcher = Fetcher::new(config(), &Env::default()).await.unwrap();
     let mut headers = HeaderMap::new();
     let url = server.url("").replace("http://", "http://user:p%40ss@");
     let token = CancellationToken::new();
@@ -237,7 +257,7 @@ async fn request_headers() {
 
 #[tokio::test]
 async fn invalid_requests() {
-    let fetcher = Fetcher::new(config()).unwrap();
+    let fetcher = Fetcher::new(config(), &Env::default()).await.unwrap();
     let build = |url| {
         let token = CancellationToken::new();
         let req = fetcher.build_request(&Context::new(token.clone()), url, &HeaderMap::new(), None);
@@ -314,7 +334,11 @@ async fn response_statuses() {
     assert_eq!(headers[ETAG], "\"tag\"");
 
     let server = Server::fixed(response(206, "Content-Range: bytes 0-1/2\r\n", "ok")).await;
-    let res = request(config(), &server.url("")).fetch().await.unwrap();
+    let res = request(config(), &server.url(""))
+        .await
+        .fetch()
+        .await
+        .unwrap();
     assert_eq!(read(res).await.unwrap(), b"ok");
 }
 
@@ -328,7 +352,7 @@ async fn redirects_are_followed() {
     })
     .await;
 
-    let fetcher = Fetcher::new(config()).unwrap();
+    let fetcher = Fetcher::new(config(), &Env::default()).await.unwrap();
     let headers = [
         ("authorization", "secret"),
         ("content-type", "text/plain"),
@@ -386,7 +410,7 @@ async fn credentials_do_not_go_to_other_hosts() {
     let location = format!("http://[::ffff:127.0.0.1]:{}/", other.addr.port());
     let server = Server::fixed(redirect(302, &location)).await;
 
-    let fetcher = Fetcher::new(config()).unwrap();
+    let fetcher = Fetcher::new(config(), &Env::default()).await.unwrap();
     let headers = [
         ("authorization", "secret"),
         ("cookie", "a=1"),
@@ -417,7 +441,7 @@ async fn cookies_of_the_source_are_sent_back() {
     })
     .await;
 
-    let fetcher = Fetcher::new(config()).unwrap();
+    let fetcher = Fetcher::new(config(), &Env::default()).await.unwrap();
     let headers = [("cookie", "old=1; mine=2")];
     let req = request_with(&fetcher, &server.url("/"), &headers);
     req.fetch().await.unwrap();
@@ -447,7 +471,7 @@ async fn cookies_after_redirect(from: &str, set_cookie: &'static str, to: &'stat
 
     let mut config = config();
     config.transport.http.proxy.http_proxy = server.addr.to_string();
-    request(config, from).fetch().await.unwrap();
+    request(config, from).await.fetch().await.unwrap();
 
     let mut cookies = server.header("Cookie");
     assert_eq!(cookies.len(), 2, "{from} {to}");
@@ -509,7 +533,7 @@ async fn system_resolver_is_verified() {
     assert!(err.is::<SourceAddressError>(), "{err:?}");
     assert!(server.requests.lock().unwrap().is_empty());
 
-    request(config(), &url).fetch().await.unwrap();
+    request(config(), &url).await.fetch().await.unwrap();
 }
 
 #[tokio::test]
@@ -521,11 +545,14 @@ async fn redirect_to_another_scheme() {
     config.transport.local.root = dir.path().to_str().unwrap().to_owned();
     config.transport.source_url_query_separator = String::new();
 
-    let res = request(config.clone(), "local:///50%#?.txt").fetch().await;
+    let res = request(config.clone(), "local:///50%#?.txt")
+        .await
+        .fetch()
+        .await;
     assert_eq!(read(res.unwrap()).await.unwrap(), b"local file");
 
     let server = Server::fixed(redirect(302, "local:///50%25%23%3F.txt")).await;
-    let res = request(config.clone(), &server.url("")).fetch().await;
+    let res = request(config.clone(), &server.url("")).await.fetch().await;
     assert_eq!(read(res.unwrap()).await.unwrap(), b"local file");
 
     let err = fetch_error(config.clone(), "local:///missing").await;
@@ -599,7 +626,10 @@ async fn timeout() {
     );
 
     let server = Server::fixed(STALLED_BODY).await;
-    let res = request(short_timeout(), &server.url("")).fetch().await;
+    let res = request(short_timeout(), &server.url(""))
+        .await
+        .fetch()
+        .await;
     let err = wrap_error(read(res.unwrap()).await.unwrap_err());
     assert_timeout(&err);
     assert_eq!(
@@ -611,7 +641,7 @@ async fn timeout() {
 #[tokio::test]
 async fn cancellation() {
     let server = Server::fixed("").await;
-    let req = request(config(), &server.url(""));
+    let req = request(config(), &server.url("")).await;
     let (res, ()) = tokio::join!(req.fetch(), async {
         tokio::time::sleep(Duration::from_millis(50)).await;
         req.cancel();
@@ -621,7 +651,8 @@ async fn cancellation() {
     // The token of the caller, while the body is read.
     let server = Server::fixed(STALLED_BODY).await;
     let token = CancellationToken::new();
-    let res = Fetcher::new(config())
+    let res = Fetcher::new(config(), &Env::default())
+        .await
         .unwrap()
         .build_request(
             &Context::new(token.clone()),
@@ -643,7 +674,11 @@ async fn cancellation() {
 #[tokio::test]
 async fn incomplete_response() {
     let server = Server::fixed("HTTP/1.1 200 OK\r\nContent-Length: 10\r\n\r\nabc").await;
-    let res = request(config(), &server.url("")).fetch().await.unwrap();
+    let res = request(config(), &server.url(""))
+        .await
+        .fetch()
+        .await
+        .unwrap();
     assert_eq!(content_length(&res), 10);
 
     let err = wrap_error(read(res).await.unwrap_err());
@@ -706,13 +741,15 @@ async fn lost_connection_is_retried() {
         }
     }
 
-    let fetcher = Fetcher::new(config()).unwrap();
+    let fetcher = Fetcher::new(config(), &Env::default()).await.unwrap();
     fetcher.register_protocol("test", Arc::new(Flaky(Mutex::new(3))));
     let res = request_with(&fetcher, "test://host/", &[]).fetch().await;
     assert_eq!(read(res.unwrap()).await.unwrap(), b"ok");
 
     // The retries stop when the time is over. The error is not wrapped, as in Go.
-    let fetcher = Fetcher::new(short_timeout()).unwrap();
+    let fetcher = Fetcher::new(short_timeout(), &Env::default())
+        .await
+        .unwrap();
     fetcher.register_protocol("test", Arc::new(Flaky(Mutex::new(usize::MAX))));
     let err = request_with(&fetcher, "test://host/", &[]).fetch().await;
     assert!(err.err().unwrap().is::<UrlError>());
@@ -768,7 +805,7 @@ fn config_from_env() {
 /// Go cancels the download timeout when it cannot build the request.
 #[tokio::test]
 async fn failed_build_request_leaves_no_timer() {
-    let fetcher = Fetcher::new(config()).unwrap();
+    let fetcher = Fetcher::new(config(), &Env::default()).await.unwrap();
     let tasks = || {
         tokio::runtime::Handle::current()
             .metrics()

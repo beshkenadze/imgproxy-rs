@@ -161,6 +161,10 @@ impl Router {
 
         let req_id = request_id(&req);
 
+        // Before the proxy headers replace the address: Go reports the peer.
+        if self.error_reporter.is_enabled() {
+            req.share_remote_addr();
+        }
         let meta = ctx.meta().new_context(Some(Arc::clone(req.head())));
         meta.set(KEY_REQ_ID, req_id.clone());
         let ctx = ctx.with_meta(meta);
@@ -277,7 +281,7 @@ fn replace_remote_addr_from_headers(req: &mut Request) {
 
     if let Some(ip) = ip {
         let port = split_host_port(&req.remote_addr).map_or("80", |(_, port)| port);
-        req.remote_addr = join_host_port(ip.trim(), port);
+        req.remote_addr = join_host_port(ip.trim(), port).into();
     }
 }
 

@@ -1,0 +1,33 @@
+{
+  "context": {
+    "architecture": "arm64",
+    "component": "",
+    "environment": "production",
+    "hostname": "host",
+    "language": "go1.27.4",
+    "notifier": {
+      "name": "gobrake",
+      "url": "https://github.com/airbrake/gobrake",
+      "version": "5.6.2"
+    },
+    "os": "darwin",
+    "revision": "5fea4fbeaaeb4674fd25f9539d4ee059e1d43ce2",
+    "rootDirectory": "/root"
+  },
+  "environment": {},
+  "errors": [
+    {
+      "backtrace": [
+        {
+          "file": "/Volumes/DATA/imgproxy-rs/.cache/go-mod/golang.org/toolchain@v0.0.1-go1.27.4.darwin-arm64/src/runtime/proc.go",
+          "function": "main",
+          "line": 302
+        }
+      ],
+      "message": "boom",
+      "type": "*errctx.TextError"
+    }
+  ],
+  "params": {},
+  "session": {}
+}

@@ -23,6 +23,7 @@ use imgproxy_server::reuseport::Addr;
 use imgproxy_server::{Router, Server, route_handler};
 use imgproxy_workers::Workers;
 use tokio::sync::oneshot;
+use tokio::task::spawn_blocking;
 use tokio::time::{Instant, interval_at};
 
 use crate::Config;
@@ -42,18 +43,23 @@ pub struct Imgproxy {
 }
 
 impl Imgproxy {
-    /// `ctx` limits the downloads of the watermark and of the fallback image.
+    /// `ctx` limits the downloads of the watermark and of the fallback image, and
+    /// the metrics for CloudWatch.
     pub async fn new(ctx: &Context, config: Config, env: &Env) -> Result<Self> {
-        config.validate(env)?;
+        config.validate()?;
 
-        let monitoring = Arc::new(Monitoring::new(
-            &config.monitoring,
-            config.workers.workers_number,
-            env,
-        )?);
+        let monitoring = Arc::new(
+            Monitoring::new(
+                ctx.token(),
+                &config.monitoring,
+                config.workers.workers_number,
+                env,
+            )
+            .await?,
+        );
         let error_reporter = Arc::new(Reporter::new(&config.error_report, env)?);
         let security = Arc::new(Checker::new(config.security.clone(), env)?);
-        let fetcher = Fetcher::new(config.fetcher.clone())?;
+        let fetcher = Fetcher::new(config.fetcher.clone(), env).await?;
         let image_data_factory =
             imagedata::Factory::new(fetcher.clone(), Some(Arc::clone(&monitoring)));
         let conditional_headers = Arc::new(conditionalheaders::Factory::new(
@@ -195,7 +201,10 @@ impl Imgproxy {
     /// watermark and the fallback image.
     pub async fn close(self) {
         self.monitoring.stop().await;
-        self.error_reporter.close();
+
+        // Blocks until the reports are sent. A panic there stays there.
+        let reporter = self.error_reporter;
+        let _ = spawn_blocking(move || reporter.close()).await;
     }
 
     /// Periodically frees memory and logs its use, if configured. Never ends.

@@ -55,9 +55,12 @@ jobs:
             toolchain-${{ runner.arch }}-
       - name: Format
         run: docker/toolchain-run.sh cargo fmt --all -- --check
+      # Debug info of the dependencies is left out in both cargo steps: with it
+      # the build does not fit on the runner's disk. The crates of the workspace
+      # keep it, their tests read stack traces.
       - name: Lint
-        run: docker/toolchain-run.sh cargo clippy --workspace --all-targets --locked -- -D warnings
+        run: docker/toolchain-run.sh cargo clippy --config 'profile.dev.package."*".debug=false' --workspace --all-targets --locked -- -D warnings
       - name: Generate the Go reference images
         run: docker/toolchain-run.sh crates/processing/testdata/gen-go-reference.sh
       - name: Test
-        run: docker/toolchain-run.sh cargo test --workspace --locked
+        run: docker/toolchain-run.sh cargo test --config 'profile.dev.package."*".debug=false' --workspace --locked

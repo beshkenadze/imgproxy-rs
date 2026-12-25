@@ -1,0 +1,7 @@
+imgproxy.images_in_progress:1|g|#service:my-service,version:4.0.28,dd.internal.entity_id:pod,env:prod,service:my-service,version:7|card:low
+imgproxy.requests_in_progress:1|g|#service:my-service,version:4.0.28,dd.internal.entity_id:pod,env:prod,service:my-service,version:7|card:low
+imgproxy.vips.allocs:0|g|#service:my-service,version:4.0.28,dd.internal.entity_id:pod,env:prod,service:my-service,version:7|card:low
+imgproxy.vips.max_memory:0|g|#service:my-service,version:4.0.28,dd.internal.entity_id:pod,env:prod,service:my-service,version:7|card:low
+imgproxy.vips.memory:0|g|#service:my-service,version:4.0.28,dd.internal.entity_id:pod,env:prod,service:my-service,version:7|card:low
+imgproxy.workers:4|g|#service:my-service,version:4.0.28,dd.internal.entity_id:pod,env:prod,service:my-service,version:7|card:low
+imgproxy.workers_utilization:25|g|#service:my-service,version:4.0.28,dd.internal.entity_id:pod,env:prod,service:my-service,version:7|card:low

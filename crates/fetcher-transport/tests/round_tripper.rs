@@ -4,6 +4,7 @@ use async_trait::async_trait;
 use http::header::{CONTENT_TYPE, ETAG, HeaderValue};
 use http::{HeaderMap, Response};
 use imgproxy_base::errctx::Result;
+use imgproxy_env::Env;
 use imgproxy_fetcher_transport::{
     Body, Config, Context, Request, RoundTripper, StorageRoundTripper, Transport, Url, escape_url,
 };
@@ -75,7 +76,9 @@ async fn round_tripper_not_found() {
 
 #[tokio::test]
 async fn transport_dispatches_by_scheme() {
-    let transport = Transport::new(&Config::default()).unwrap();
+    let transport = Transport::new(&Config::default(), &Env::default())
+        .await
+        .unwrap();
     assert!(transport.is_protocol_registered("http"));
     assert!(transport.is_protocol_registered("https"));
     assert!(!transport.is_protocol_registered("local"));

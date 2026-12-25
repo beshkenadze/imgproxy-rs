@@ -14,8 +14,13 @@ use imgproxy_app::{Config, Imgproxy};
 use imgproxy_base::context::Context;
 use imgproxy_base::errctx::Result;
 use imgproxy_env::Env;
+use imgproxy_errorreport_common::testing::{FakeServer, Response};
 use imgproxy_imagetype::Type;
 use imgproxy_server::reuseport::Addr;
+use opentelemetry_proto::tonic::collector::trace::v1::ExportTraceServiceRequest;
+use opentelemetry_proto::tonic::common::v1::any_value::Value as AttrValue;
+use opentelemetry_proto::tonic::trace::v1::Span as OtelSpan;
+use prost::Message;
 use tempfile::TempDir;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::{TcpListener, TcpStream};
@@ -520,42 +525,141 @@ async fn broken_static_image_stops_the_start() {
     assert!(Imgproxy::new(&ctx, config, &env).await.is_err());
 }
 
+/// The runtime has one thread, and the server of the reports answers only after
+/// another task ran on it.
+#[tokio::test]
+async fn close_does_not_block_the_runtime() {
+    let (arrived, mut arrivals) = mpsc::unbounded_channel();
+    let (gate, wait) = std::sync::mpsc::channel::<()>();
+    let server = FakeServer::start(move |_| {
+        let opened = wait.recv_timeout(Duration::from_secs(5)).is_ok();
+        let _ = arrived.send(opened);
+        Response::new(201, "{}")
+    });
+    let app = App::start(&[
+        ("IMGPROXY_HONEYBADGER_KEY", "key"),
+        ("HONEYBADGER_ENDPOINT", &server.url),
+        ("HONEYBADGER_TIMEOUT", "20s"),
+    ])
+    .await;
+
+    app.get("/unsafe/plain/local:///missing.png").await;
+    app.stop.cancel();
+    tokio::spawn(async move {
+        tokio::time::sleep(Duration::from_secs(1)).await;
+        let _ = gate.send(());
+    });
+    timeout(LIMIT, app.running).await.unwrap().unwrap().unwrap();
+
+    assert_eq!(arrivals.recv().await, Some(true));
+}
+
+#[test]
+fn env_sources_are_merged_in_order() {
+    let server = FakeServer::start(|request| {
+        let is_secret = request.headers["x-amz-target"].starts_with("secretsmanager.");
+        let body = if is_secret {
+            r#"{"SecretString":"A=secret\nB=secret\nC=secret"}"#
+        } else {
+            r#"{"Parameters":[{"Name":"/app/B","Value":"ssm","DataType":"text"},
+                              {"Name":"/app/C","Value":"ssm","DataType":"text"}]}"#
+        };
+        Response::new(200, body).header("Content-Type", "application/x-amz-json-1.1")
+    });
+    let file = tempfile::NamedTempFile::new().unwrap();
+    std::fs::write(file.path(), "C=file").unwrap();
+
+    let mut env = Env::from_pairs([
+        ("A", "process"),
+        ("D", "process"),
+        ("IMGPROXY_ENV_AWS_SECRET_ID", "id"),
+        ("IMGPROXY_ENV_AWS_SSM_PARAMETERS_PATH", "/app"),
+        (
+            "IMGPROXY_ENV_LOCAL_FILE_PATH",
+            file.path().to_str().unwrap(),
+        ),
+        ("AWS_ENDPOINT_URL", &server.url),
+        ("AWS_ACCESS_KEY_ID", "fake-id"),
+        ("AWS_SECRET_ACCESS_KEY", "fake-secret"),
+        // No way to the files of the machine.
+        ("AWS_CONFIG_FILE", "/nonexistent/config"),
+        ("AWS_SHARED_CREDENTIALS_FILE", "/nonexistent/credentials"),
+    ]);
+    imgproxy_app::load_env(&mut env).unwrap();
+
+    let values = ["A", "B", "C", "D"].map(|name| env.get(name).unwrap());
+    assert_eq!(values, ["secret", "ssm", "file", "process"]);
+}
+
 #[test]
 fn unported_features_stop_the_start() {
     /// The configuration part of `init` and `main`.
     fn load(name: &str, value: &str) -> Result<()> {
         let mut env = Env::from_pairs([(name, value)]);
-        imgproxy_env::load(&mut env)?;
+        imgproxy_app::load_env(&mut env)?;
         imgproxy_logger::Config::load_from_env(&env)?;
         imgproxy_vips::Config::load_from_env(&env)?;
         Config::load_from_env(&env).map(drop)
     }
 
     for (name, value) in [
-        ("IMGPROXY_ENV_AWS_SECRET_ID", "x"),
-        ("IMGPROXY_ENV_AWS_SSM_PARAMETERS_PATH", "x"),
-        ("IMGPROXY_ENV_GCP_SECRET_ID", "x"),
-        ("IMGPROXY_SYSLOG_ENABLE", "true"),
         ("IMGPROXY_PPROF_BIND", ":8088"),
-        ("IMGPROXY_USE_S3", "true"),
-        ("IMGPROXY_USE_GCS", "true"),
-        ("IMGPROXY_USE_ABS", "true"),
-        ("IMGPROXY_USE_SWIFT", "true"),
-        ("IMGPROXY_PROMETHEUS_BIND", ":8081"),
         ("IMGPROXY_NEW_RELIC_KEY", "x"),
-        ("IMGPROXY_DATADOG_ENABLE", "true"),
-        ("IMGPROXY_OPEN_TELEMETRY_ENABLE", "true"),
-        ("IMGPROXY_CLOUD_WATCH_SERVICE_NAME", "x"),
-        ("IMGPROXY_AIRBRAKE_PROJECT_KEY", "x"),
-        ("IMGPROXY_BUGSNAG_KEY", "x"),
-        ("IMGPROXY_HONEYBADGER_KEY", "x"),
-        ("IMGPROXY_SENTRY_DSN", "x"),
     ] {
         let err = load(name, value).expect_err(name);
         assert!(err.to_string().contains(name), "{err}");
     }
+}
 
-    load("IMGPROXY_USE_S3", "false").unwrap();
+#[tokio::test(flavor = "multi_thread")]
+async fn prometheus_needs_its_own_address() {
+    // The monitoring would fail with another error.
+    let env = Env::from_pairs([
+        ("IMGPROXY_BIND", "127.0.0.1:0"),
+        ("IMGPROXY_PROMETHEUS_BIND", "127.0.0.1:0"),
+        ("IMGPROXY_OPEN_TELEMETRY_ENABLE", "true"),
+        ("IMGPROXY_OPEN_TELEMETRY_SERVER_CERT", "bad"),
+    ]);
+    let ctx = Context::new(CancellationToken::new());
+    let config = Config::load_from_env(&env).unwrap();
+    let err = Imgproxy::new(&ctx, config, &env).await.err().unwrap();
+    let err = err.to_string();
+    assert!(err.contains("IMGPROXY_PROMETHEUS_BIND"), "{err}");
+    assert!(
+        err.contains(": should be different than IMGPROXY_BIND: 127.0.0.1:0"),
+        "{err}"
+    );
+}
+
+/// Does what `main` does when the start fails after the one of the monitoring.
+#[test]
+fn fatal_error_reaches_opentelemetry() {
+    imgproxy_vips::init_for_tests();
+
+    let collector = FakeServer::start(|_| Response::new(200, ""));
+    let env = Env::from_pairs([
+        ("IMGPROXY_FALLBACK_IMAGE_DATA", "!!!!"),
+        ("IMGPROXY_OPEN_TELEMETRY_ENABLE", "true"),
+        ("IMGPROXY_OPEN_TELEMETRY_ENABLE_LOGS", "true"),
+        ("OTEL_EXPORTER_OTLP_PROTOCOL", "http/protobuf"),
+        ("OTEL_EXPORTER_OTLP_ENDPOINT", &collector.url),
+        ("AWS_EC2_METADATA_DISABLED", "true"),
+    ]);
+    let runtime = tokio::runtime::Runtime::new().unwrap();
+    let err = runtime.block_on(async {
+        let ctx = Context::new(CancellationToken::new());
+        let config = Config::load_from_env(&env).unwrap();
+        Imgproxy::new(&ctx, config, &env).await.err().unwrap()
+    });
+    runtime.shutdown_timeout(Duration::from_secs(1));
+    let err = err.to_string();
+
+    // `logger::fatal` without the exit.
+    imgproxy_logger::log(imgproxy_logger::Level::Critical, err.clone(), Vec::new());
+    let request = collector.try_next(Duration::ZERO).expect("no record");
+    assert_eq!(request.uri, "/v1/logs");
+    let body = String::from_utf8_lossy(&request.body).into_owned();
+    assert!(body.contains(&err), "{err}\n{body}");
 }
 
 #[tokio::test(flavor = "multi_thread")]
@@ -625,4 +729,122 @@ async fn broken_download() {
         .await;
     assert_ne!(reply.status, 200);
     assert_ne!(reply.status, 500);
+}
+
+/// The spans of an OTLP request by their names.
+fn otel_spans(body: &[u8]) -> std::collections::HashMap<String, OtelSpan> {
+    let request = ExportTraceServiceRequest::decode(body).unwrap();
+    let scopes = request
+        .resource_spans
+        .into_iter()
+        .flat_map(|r| r.scope_spans);
+    scopes
+        .flat_map(|scope| scope.spans)
+        .map(|span| (span.name.clone(), span))
+        .collect()
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn all_monitoring_backends() {
+    let source = Source::png().await;
+    let otel = FakeServer::start(|_| Response::new(200, ""));
+    let datadog = FakeServer::start(|_| Response::new(200, "{}"));
+    let cloudwatch = FakeServer::start(|_| Response::new(200, ""));
+    let probe = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let prometheus = probe.local_addr().unwrap();
+    drop(probe);
+
+    let mut app = App::start(&[
+        ("IMGPROXY_PROMETHEUS_BIND", &prometheus.to_string()),
+        ("IMGPROXY_DATADOG_ENABLE", "true"),
+        ("DD_AGENT_HOST", "127.0.0.1"),
+        (
+            "DD_TRACE_AGENT_PORT",
+            datadog.url.rsplit(':').next().unwrap(),
+        ),
+        ("DD_TRACE_STARTUP_LOGS", "false"),
+        ("IMGPROXY_OPEN_TELEMETRY_ENABLE", "true"),
+        ("IMGPROXY_OPEN_TELEMETRY_PROPAGATE_EXTERNAL", "true"),
+        ("OTEL_EXPORTER_OTLP_PROTOCOL", "http/protobuf"),
+        ("OTEL_EXPORTER_OTLP_ENDPOINT", &otel.url),
+        ("OTEL_PROPAGATORS", "tracecontext"),
+        // One batch, which `stop` sends.
+        ("OTEL_BSP_SCHEDULE_DELAY", "60000"),
+        ("IMGPROXY_CLOUD_WATCH_SERVICE_NAME", "service"),
+        ("AWS_ENDPOINT_URL_CLOUDWATCH", &cloudwatch.url),
+        ("AWS_ACCESS_KEY_ID", "key"),
+        ("AWS_SECRET_ACCESS_KEY", "fake"),
+        ("AWS_CONFIG_FILE", "/nonexistent"),
+        ("AWS_SHARED_CREDENTIALS_FILE", "/nonexistent"),
+        ("AWS_EC2_METADATA_DISABLED", "true"),
+    ])
+    .await;
+
+    let path = format!("/unsafe/width:7/plain/{}", source.url);
+    assert_eq!(app.get(&path).await.status, 200);
+    let mut source = source;
+    let source_request = source.requests.recv().await.unwrap();
+
+    let metrics = request(prometheus, Method::GET, "/metrics", &[]).await;
+    let metrics = String::from_utf8(metrics.body.to_vec()).unwrap();
+    for line in [
+        "requests_total 1",
+        "status_codes_total{status=\"200\"} 1",
+        "request_duration_seconds_count 1",
+        "request_span_duration_seconds_count{span=\"queue\"} 1",
+    ] {
+        assert!(metrics.lines().any(|l| l == line), "{line}\n{metrics}");
+    }
+
+    app.stop.cancel();
+    timeout(LIMIT, &mut app.running)
+        .await
+        .unwrap()
+        .unwrap()
+        .unwrap();
+
+    let otel = otel.next();
+    assert_eq!(otel.uri, "/v1/traces");
+    let spans = otel_spans(&otel.body);
+    let root = &spans["/request"];
+    let attr = |key: &str| {
+        let attr = root.attributes.iter().find(|kv| kv.key == key);
+        let value = attr.unwrap_or_else(|| panic!("no {key}")).value.clone();
+        value.and_then(|v| v.value).unwrap()
+    };
+    assert_eq!(attr("http.status_code"), AttrValue::IntValue(200));
+    assert_eq!(attr("http.url"), AttrValue::StringValue(path.clone()));
+    assert_eq!(attr("imgproxy.options.width"), AttrValue::IntValue(7));
+    assert_eq!(
+        attr("imgproxy.source_image_url"),
+        AttrValue::StringValue(source.url.clone())
+    );
+    for name in ["queue", "downloading_source_image", "processing_image"] {
+        assert_eq!(spans[name].parent_span_id, root.span_id, "{name}");
+        assert_eq!(spans[name].trace_id, root.trace_id, "{name}");
+    }
+    let download: String = spans["downloading_source_image"]
+        .span_id
+        .iter()
+        .map(|byte| format!("{byte:02x}"))
+        .collect();
+    let parent = source_request
+        .lines()
+        .find(|line| line.starts_with("traceparent:"))
+        .unwrap();
+    assert!(parent.contains(&format!("-{download}-")), "{parent}");
+
+    // Every span starts with its name; the request is the first one.
+    let body = String::from_utf8_lossy(&datadog.next().body).into_owned();
+    let spans: Vec<&str> = body.split("\u{fffd}name\u{fffd}").skip(1).collect();
+    assert!(spans[0].starts_with("request"), "{body}");
+    for text in [
+        "http.status_code",
+        "imgproxy.options.width",
+        "imgproxy.source_image_url",
+        &source.url,
+    ] {
+        assert!(spans[0].contains(text), "{text}");
+    }
+    assert!(spans[1..].iter().any(|span| span.starts_with("queue")));
 }

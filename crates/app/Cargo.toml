@@ -21,6 +21,7 @@ imgproxy-clientfeatures.workspace = true
 imgproxy-conditionalheaders.workspace = true
 imgproxy-cookies.workspace = true
 imgproxy-env.workspace = true
+imgproxy-env-cloud.workspace = true
 imgproxy-errorreport.workspace = true
 imgproxy-fetcher.workspace = true
 imgproxy-handlers.workspace = true
@@ -42,5 +43,8 @@ tokio = { version = "1.55.0", features = ["rt-multi-thread", "macros", "signal",
 tokio-util = "0.7.20"
 
 [dev-dependencies]
+imgproxy-errorreport-common = { workspace = true, features = ["testing"] }
 imgproxy-imagetype.workspace = true
+opentelemetry-proto = { version = "0.33.1", default-features = false, features = ["gen-tonic-messages", "trace"] }
+prost = "0.14.6"
 tempfile = "3.27.0"

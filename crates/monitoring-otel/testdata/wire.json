@@ -1,0 +1,66 @@
+{
+  "grpc": {
+    "/opentelemetry.proto.collector.logs.v1.LogsService/Export": {
+      "path": "/opentelemetry.proto.collector.logs.v1.LogsService/Export",
+      "headers": {
+        ":authority": "127.0.0.1:54525",
+        "content-type": "application/grpc",
+        "grpc-accept-encoding": "gzip",
+        "user-agent": "OTel Go OTLP over gRPC logs exporter/0.24.0 grpc-go/1.86.0",
+        "x-key": "a b"
+      }
+    },
+    "/opentelemetry.proto.collector.metrics.v1.MetricsService/Export": {
+      "path": "/opentelemetry.proto.collector.metrics.v1.MetricsService/Export",
+      "headers": {
+        ":authority": "127.0.0.1:54525",
+        "content-type": "application/grpc",
+        "grpc-accept-encoding": "gzip",
+        "user-agent": "OTel Go OTLP over gRPC metrics exporter/1.48.0 grpc-go/1.86.0",
+        "x-key": "a b"
+      }
+    },
+    "/opentelemetry.proto.collector.trace.v1.TraceService/Export": {
+      "path": "/opentelemetry.proto.collector.trace.v1.TraceService/Export",
+      "headers": {
+        ":authority": "127.0.0.1:54525",
+        "content-type": "application/grpc",
+        "grpc-accept-encoding": "gzip",
+        "user-agent": "OTel OTLP Exporter Go/1.48.0 grpc-go/1.86.0",
+        "x-key": "a b"
+      }
+    }
+  },
+  "http/protobuf": {
+    "/v1/logs": {
+      "path": "/v1/logs",
+      "headers": {
+        "accept-encoding": "gzip",
+        "content-encoding": "gzip",
+        "content-type": "application/x-protobuf",
+        "user-agent": "OTel Go OTLP over HTTP/protobuf logs exporter/0.14.0",
+        "x-key": "a b"
+      }
+    },
+    "/v1/metrics": {
+      "path": "/v1/metrics",
+      "headers": {
+        "accept-encoding": "gzip",
+        "content-encoding": "gzip",
+        "content-type": "application/x-protobuf",
+        "user-agent": "OTel Go OTLP over HTTP/protobuf metrics exporter/1.43.0",
+        "x-key": "a b"
+      }
+    },
+    "/v1/traces": {
+      "path": "/v1/traces",
+      "headers": {
+        "accept-encoding": "gzip",
+        "content-encoding": "gzip",
+        "content-type": "application/x-protobuf",
+        "user-agent": "OTel OTLP Exporter Go/1.48.0",
+        "x-key": "a b"
+      }
+    }
+  }
+}

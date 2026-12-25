@@ -1,0 +1,2944 @@
+{
+ "cases": [
+  {
+   "name": "full",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77",
+      "X-Goog-Hash": "crc32c=KAwGng=="
+     },
+     "body": "0123456789",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": null,
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "cache-control": "",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "9e060c2800cc43095b8a1618",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "name": "no headers",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {},
+     "body": "0123456789",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": null,
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "cache-control": "",
+    "content-length": "10",
+    "content-type": "text/plain; charset=utf-8",
+    "etag": "0000000000001a3deb03b2a1",
+    "last-modified": "Mon, 01 Jan 0001 00:00:00 GMT"
+   },
+   "body": "0123456789",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "name": "cache control",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Cache-Control": "max-age=5",
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77"
+     },
+     "body": "0123456789",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": null,
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "cache-control": "max-age=5",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "0000000000cc43095b8a1618",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "name": "content encoding",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Encoding": "gzip",
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77",
+      "X-Goog-Hash": "crc32c=KAwGng==",
+      "X-Goog-Stored-Content-Encoding": "gzip"
+     },
+     "body": "0123456789",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": null,
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "cache-control": "",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "9e060c2800cc43095b8a1618",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "name": "bad crc",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77",
+      "X-Goog-Hash": "crc32c=KAwGng=="
+     },
+     "body": "9999999999",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": null,
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "cache-control": "",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "9e060c2800cc43095b8a1618",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "9999999999",
+   "error": "",
+   "read_error": "storage: checksum mismatch: bad CRC on read: got 390084875, want 671876766"
+  },
+  {
+   "name": "crc after md5",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77",
+      "X-Goog-Hash": "md5=x,crc32c=KAwGng=="
+     },
+     "body": "9999999999",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": null,
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "cache-control": "",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "9e060c2800cc43095b8a1618",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "9999999999",
+   "error": "",
+   "read_error": "storage: checksum mismatch: bad CRC on read: got 390084875, want 671876766"
+  },
+  {
+   "name": "invalid crc",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77",
+      "X-Goog-Hash": "crc32c=KAw="
+     },
+     "body": "0123456789",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": null,
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "cache-control": "",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "0000000000cc43095b8a1618",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "name": "uncompressed by server",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77",
+      "X-Goog-Hash": "crc32c=KAwGng==",
+      "X-Goog-Stored-Content-Encoding": "gzip"
+     },
+     "body": "9999999999",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": null,
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "cache-control": "",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "9e060c2800cc43095b8a1618",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "9999999999",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "name": "invalid last modified",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "x",
+      "X-Goog-Generation": "77"
+     },
+     "body": "0123456789",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": null,
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "parsing time \"x\" as \"Mon Jan _2 15:04:05 2006\": cannot parse \"x\" as \"Mon\"",
+   "read_error": ""
+  },
+  {
+   "name": "invalid generation",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "x"
+     },
+     "body": "0123456789",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": null,
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "strconv.ParseInt: parsing \"x\": invalid syntax",
+   "read_error": ""
+  },
+  {
+   "name": "invalid metageneration",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77",
+      "X-Goog-Metageneration": "x"
+     },
+     "body": "0123456789",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": null,
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "strconv.ParseInt: parsing \"x\": invalid syntax",
+   "read_error": ""
+  },
+  {
+   "name": "empty",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77"
+     },
+     "body": "",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": null,
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "cache-control": "",
+    "content-length": "0",
+    "content-type": "text/plain",
+    "etag": "0000000000cc43095b8a1618",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "name": "missing",
+   "responses": [
+    {
+     "status": 404,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77"
+     },
+     "body": "no",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": null,
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 404,
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "storage: object doesn't exist",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "name": "forbidden",
+   "responses": [
+    {
+     "status": 403,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77"
+     },
+     "body": "<Error>no</Error>",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": null,
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "googleapi: got HTTP response code 403 with body: <Error>no</Error>",
+   "read_error": ""
+  },
+  {
+   "name": "json error",
+   "responses": [
+    {
+     "status": 400,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77"
+     },
+     "body": "{\"error\":{\"code\":400,\"message\":\"m\"}}",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": null,
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "googleapi: got HTTP response code 400 with body: {\"error\":{\"code\":400,\"message\":\"m\"}}",
+   "read_error": ""
+  },
+  {
+   "name": "not modified",
+   "responses": [
+    {
+     "status": 304,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77"
+     },
+     "body": "",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": null,
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "googleapi: got HTTP response code 304 with body: ",
+   "read_error": ""
+  },
+  {
+   "name": "redirect",
+   "responses": [
+    {
+     "status": 302,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "Location": "/other",
+      "X-Goog-Generation": "77"
+     },
+     "body": "",
+     "cut": 0
+    },
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77",
+      "X-Goog-Hash": "crc32c=KAwGng=="
+     },
+     "body": "0123456789",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": null,
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    },
+    {
+     "url": "/other",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "cache-control": "",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "9e060c2800cc43095b8a1618",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "name": "retry 503",
+   "responses": [
+    {
+     "status": 503,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77"
+     },
+     "body": "x",
+     "cut": 0
+    },
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77",
+      "X-Goog-Hash": "crc32c=KAwGng=="
+     },
+     "body": "0123456789",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": null,
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    },
+    {
+     "url": "/bucket/object",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "cache-control": "",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "9e060c2800cc43095b8a1618",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "name": "retry 429",
+   "responses": [
+    {
+     "status": 429,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77"
+     },
+     "body": "x",
+     "cut": 0
+    },
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77",
+      "X-Goog-Hash": "crc32c=KAwGng=="
+     },
+     "body": "0123456789",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": null,
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    },
+    {
+     "url": "/bucket/object",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "cache-control": "",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "9e060c2800cc43095b8a1618",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "name": "retry 408",
+   "responses": [
+    {
+     "status": 408,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77"
+     },
+     "body": "x",
+     "cut": 0
+    },
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77",
+      "X-Goog-Hash": "crc32c=KAwGng=="
+     },
+     "body": "0123456789",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": null,
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    },
+    {
+     "url": "/bucket/object",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "cache-control": "",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "9e060c2800cc43095b8a1618",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "name": "generation",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77",
+      "X-Goog-Hash": "crc32c=KAwGng=="
+     },
+     "body": "0123456789",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "42",
+   "request": null,
+   "requests": [
+    {
+     "url": "/bucket/object?generation=42",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "cache-control": "",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "9e060c2800cc43095b8a1618",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "name": "zero generation",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77",
+      "X-Goog-Hash": "crc32c=KAwGng=="
+     },
+     "body": "0123456789",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "0",
+   "request": null,
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "cache-control": "",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "9e060c2800cc43095b8a1618",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "name": "text query",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77",
+      "X-Goog-Hash": "crc32c=KAwGng=="
+     },
+     "body": "0123456789",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "a=b",
+   "request": null,
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "cache-control": "",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "9e060c2800cc43095b8a1618",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "name": "encoding",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77",
+      "X-Goog-Hash": "crc32c=KAwGng=="
+     },
+     "body": "0123456789",
+     "cut": 0
+    }
+   ],
+   "bucket": "b c",
+   "key": "a b/c+d/%2e/ü?#&=:@$,;~!*'()[]\"<>\\^`{|}.jpg",
+   "query": "",
+   "request": null,
+   "requests": [
+    {
+     "url": "/b%20c/a%20b%2Fc+d%2F%252e%2F%C3%BC%3F%23&=:@$%2C%3B~%21%2A%27%28%29%5B%5D%22%3C%3E%5C%5E%60%7B%7C%7D.jpg",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "cache-control": "",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "9e060c2800cc43095b8a1618",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "name": "dot segment",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77",
+      "X-Goog-Hash": "crc32c=KAwGng=="
+     },
+     "body": "0123456789",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "a/./b",
+   "query": "",
+   "request": null,
+   "requests": [
+    {
+     "url": "/bucket/a%2F.%2Fb",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "cache-control": "",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "9e060c2800cc43095b8a1618",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "name": "last dot segment",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77",
+      "X-Goog-Hash": "crc32c=KAwGng=="
+     },
+     "body": "0123456789",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "a/.",
+   "query": "",
+   "request": null,
+   "requests": [
+    {
+     "url": "/bucket/a%2F.",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "cache-control": "",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "9e060c2800cc43095b8a1618",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "name": "parent segment",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77",
+      "X-Goog-Hash": "crc32c=KAwGng=="
+     },
+     "body": "0123456789",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "a/../b",
+   "query": "",
+   "request": null,
+   "requests": [
+    {
+     "url": "/bucket/a%2F..%2Fb",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "cache-control": "",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "9e060c2800cc43095b8a1618",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "name": "parent segments",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77",
+      "X-Goog-Hash": "crc32c=KAwGng=="
+     },
+     "body": "0123456789",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "../../denied/b",
+   "query": "",
+   "request": null,
+   "requests": [
+    {
+     "url": "/bucket/..%2F..%2Fdenied%2Fb",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "cache-control": "",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "9e060c2800cc43095b8a1618",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "name": "last parent segment",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77",
+      "X-Goog-Hash": "crc32c=KAwGng=="
+     },
+     "body": "0123456789",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "a/..",
+   "query": "",
+   "request": null,
+   "requests": [
+    {
+     "url": "/bucket/a%2F..",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "cache-control": "",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "9e060c2800cc43095b8a1618",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "name": "leading slash",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77",
+      "X-Goog-Hash": "crc32c=KAwGng=="
+     },
+     "body": "0123456789",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "/a//b/",
+   "query": "",
+   "request": null,
+   "requests": [
+    {
+     "url": "/bucket/%2Fa%2F%2Fb%2F",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "cache-control": "",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "9e060c2800cc43095b8a1618",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "name": "dot",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77",
+      "X-Goog-Hash": "crc32c=KAwGng=="
+     },
+     "body": "0123456789",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": ".",
+   "query": "",
+   "request": null,
+   "requests": [],
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "storage: object name \".\" is not valid",
+   "read_error": ""
+  },
+  {
+   "name": "dots",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77",
+      "X-Goog-Hash": "crc32c=KAwGng=="
+     },
+     "body": "0123456789",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "..",
+   "query": "",
+   "request": null,
+   "requests": [],
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "storage: object name \"..\" is not valid",
+   "read_error": ""
+  },
+  {
+   "name": "bucket with a slash",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77",
+      "X-Goog-Hash": "crc32c=KAwGng=="
+     },
+     "body": "0123456789",
+     "cut": 0
+    }
+   ],
+   "bucket": "a/b",
+   "key": "object",
+   "query": "",
+   "request": null,
+   "requests": [
+    {
+     "url": "/a%2Fb/object",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "cache-control": "",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "9e060c2800cc43095b8a1618",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "name": "resume",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77",
+      "X-Goog-Hash": "crc32c=KAwGng=="
+     },
+     "body": "0123456789",
+     "cut": 4
+    },
+    {
+     "status": 206,
+     "headers": {
+      "Content-Range": "bytes 4-9/10",
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77"
+     },
+     "body": "456789",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": null,
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    },
+    {
+     "url": "/bucket/object?generation=77",
+     "range": "bytes=4-",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "cache-control": "",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "9e060c2800cc43095b8a1618",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "name": "resume twice",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77",
+      "X-Goog-Hash": "crc32c=KAwGng=="
+     },
+     "body": "0123456789",
+     "cut": 4
+    },
+    {
+     "status": 206,
+     "headers": {
+      "Content-Range": "bytes 4-9/10",
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77"
+     },
+     "body": "456789",
+     "cut": 2
+    },
+    {
+     "status": 206,
+     "headers": {
+      "Content-Range": "bytes 6-9/10",
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77"
+     },
+     "body": "6789",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": null,
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    },
+    {
+     "url": "/bucket/object?generation=77",
+     "range": "bytes=4-",
+     "auth": "",
+     "quota": ""
+    },
+    {
+     "url": "/bucket/object?generation=77",
+     "range": "bytes=6-",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "cache-control": "",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "9e060c2800cc43095b8a1618",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "name": "resume with other data",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77",
+      "X-Goog-Hash": "crc32c=KAwGng=="
+     },
+     "body": "0123456789",
+     "cut": 4
+    },
+    {
+     "status": 206,
+     "headers": {
+      "Content-Range": "bytes 4-9/10",
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77"
+     },
+     "body": "xxxxxx",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": null,
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    },
+    {
+     "url": "/bucket/object?generation=77",
+     "range": "bytes=4-",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "cache-control": "",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "9e060c2800cc43095b8a1618",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123xxxxxx",
+   "error": "",
+   "read_error": "storage: checksum mismatch: bad CRC on read: got 2164092547, want 671876766"
+  },
+  {
+   "name": "resume with 200",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77",
+      "X-Goog-Hash": "crc32c=KAwGng=="
+     },
+     "body": "0123456789",
+     "cut": 4
+    },
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77",
+      "X-Goog-Hash": "crc32c=KAwGng=="
+     },
+     "body": "0123456789",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": null,
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    },
+    {
+     "url": "/bucket/object?generation=77",
+     "range": "bytes=4-",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "cache-control": "",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "9e060c2800cc43095b8a1618",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123",
+   "error": "",
+   "read_error": "storage: partial request not satisfied"
+  },
+  {
+   "name": "resume encoded with 200",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Encoding": "gzip",
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77"
+     },
+     "body": "0123456789",
+     "cut": 4
+    },
+    {
+     "status": 200,
+     "headers": {
+      "Content-Encoding": "gzip",
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77"
+     },
+     "body": "0123456789",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": null,
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    },
+    {
+     "url": "/bucket/object?generation=77",
+     "range": "bytes=4-",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "cache-control": "",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "0000000000cc43095b8a1618",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "name": "resume missing",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77",
+      "X-Goog-Hash": "crc32c=KAwGng=="
+     },
+     "body": "0123456789",
+     "cut": 4
+    },
+    {
+     "status": 404,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77"
+     },
+     "body": "",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": null,
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    },
+    {
+     "url": "/bucket/object?generation=77",
+     "range": "bytes=4-",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "cache-control": "",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "9e060c2800cc43095b8a1618",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123",
+   "error": "",
+   "read_error": "storage: object doesn't exist"
+  },
+  {
+   "name": "resume given generation",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77",
+      "X-Goog-Hash": "crc32c=KAwGng=="
+     },
+     "body": "0123456789",
+     "cut": 4
+    },
+    {
+     "status": 206,
+     "headers": {
+      "Content-Range": "bytes 4-9/10",
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77"
+     },
+     "body": "456789",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "42",
+   "request": null,
+   "requests": [
+    {
+     "url": "/bucket/object?generation=42",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    },
+    {
+     "url": "/bucket/object?generation=42",
+     "range": "bytes=4-",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "cache-control": "",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "9e060c2800cc43095b8a1618",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "name": "resume range",
+   "responses": [
+    {
+     "status": 206,
+     "headers": {
+      "Content-Range": "bytes 2-8/10",
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77"
+     },
+     "body": "2345678",
+     "cut": 3
+    },
+    {
+     "status": 206,
+     "headers": {
+      "Content-Range": "bytes 5-8/10",
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77"
+     },
+     "body": "5678",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": {
+    "Range": "bytes=2-8"
+   },
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "bytes=2-8",
+     "auth": "",
+     "quota": ""
+    },
+    {
+     "url": "/bucket/object?generation=77",
+     "range": "bytes=5-8",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 206,
+   "headers": {
+    "accept-ranges": "bytes",
+    "cache-control": "",
+    "content-length": "7",
+    "content-range": "bytes 2-8/10",
+    "content-type": "text/plain"
+   },
+   "body": "2345678",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "name": "range",
+   "responses": [
+    {
+     "status": 206,
+     "headers": {
+      "Content-Range": "bytes 2-4/10",
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77"
+     },
+     "body": "234",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": {
+    "Range": "bytes=2-4"
+   },
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "bytes=2-4",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 206,
+   "headers": {
+    "accept-ranges": "bytes",
+    "cache-control": "",
+    "content-length": "3",
+    "content-range": "bytes 2-4/10",
+    "content-type": "text/plain"
+   },
+   "body": "234",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "name": "range from",
+   "responses": [
+    {
+     "status": 206,
+     "headers": {
+      "Content-Range": "bytes 2-9/10",
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77"
+     },
+     "body": "23456789",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": {
+    "Range": "bytes=2-"
+   },
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "bytes=2-",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 206,
+   "headers": {
+    "accept-ranges": "bytes",
+    "cache-control": "",
+    "content-length": "8",
+    "content-range": "bytes 2-9/10",
+    "content-type": "text/plain"
+   },
+   "body": "23456789",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "name": "range all",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77",
+      "X-Goog-Hash": "crc32c=KAwGng=="
+     },
+     "body": "0123456789",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": {
+    "Range": "bytes=0-"
+   },
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 206,
+   "headers": {
+    "accept-ranges": "bytes",
+    "cache-control": "",
+    "content-length": "10",
+    "content-range": "bytes 0-9/10",
+    "content-type": "text/plain"
+   },
+   "body": "0123456789",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "name": "range suffix",
+   "responses": [
+    {
+     "status": 206,
+     "headers": {
+      "Content-Range": "bytes 7-9/10",
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77"
+     },
+     "body": "789",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": {
+    "Range": "bytes=-3"
+   },
+   "requests": [],
+   "status": 416,
+   "headers": {},
+   "body": "",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "name": "range first byte",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77",
+      "X-Goog-Hash": "crc32c=KAwGng=="
+     },
+     "body": "0123456789",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": {
+    "Range": "bytes=0-0"
+   },
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "cache-control": "",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "9e060c2800cc43095b8a1618",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "name": "range two",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77",
+      "X-Goog-Hash": "crc32c=KAwGng=="
+     },
+     "body": "0123456789",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": {
+    "Range": "bytes=0-1,3-4"
+   },
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "bytes=0-1",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 206,
+   "headers": {
+    "accept-ranges": "bytes",
+    "cache-control": "",
+    "content-length": "2",
+    "content-range": "bytes 0-1/10",
+    "content-type": "text/plain"
+   },
+   "body": "0123456789",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "name": "range invalid",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77",
+      "X-Goog-Hash": "crc32c=KAwGng=="
+     },
+     "body": "0123456789",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": {
+    "Range": "bytes=x"
+   },
+   "requests": [],
+   "status": 416,
+   "headers": {},
+   "body": "",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "name": "range long",
+   "responses": [
+    {
+     "status": 206,
+     "headers": {
+      "Content-Range": "bytes 2-9/10",
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77"
+     },
+     "body": "23456789",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": {
+    "Range": "bytes=2-99"
+   },
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "bytes=2-99",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 206,
+   "headers": {
+    "accept-ranges": "bytes",
+    "cache-control": "",
+    "content-length": "8",
+    "content-range": "bytes 2-9/10",
+    "content-type": "text/plain"
+   },
+   "body": "23456789",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "name": "range from zero with 200",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77",
+      "X-Goog-Hash": "crc32c=KAwGng=="
+     },
+     "body": "0123456789",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": {
+    "Range": "bytes=0-4"
+   },
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "bytes=0-4",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 206,
+   "headers": {
+    "accept-ranges": "bytes",
+    "cache-control": "",
+    "content-length": "5",
+    "content-range": "bytes 0-4/10",
+    "content-type": "text/plain"
+   },
+   "body": "0123456789",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "name": "range with 200",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77",
+      "X-Goog-Hash": "crc32c=KAwGng=="
+     },
+     "body": "0123456789",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": {
+    "Range": "bytes=2-4"
+   },
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "bytes=2-4",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "storage: partial request not satisfied",
+   "read_error": ""
+  },
+  {
+   "name": "range encoded with 200",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Encoding": "gzip",
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77"
+     },
+     "body": "0123456789",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": {
+    "Range": "bytes=2-4"
+   },
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "bytes=2-4",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 206,
+   "headers": {
+    "accept-ranges": "bytes",
+    "cache-control": "",
+    "content-length": "5",
+    "content-range": "bytes 0-4/10",
+    "content-type": "text/plain"
+   },
+   "body": "0123456789",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "name": "range missing",
+   "responses": [
+    {
+     "status": 404,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77"
+     },
+     "body": "no",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": {
+    "Range": "bytes=2-4"
+   },
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "bytes=2-4",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "storage: object doesn't exist",
+   "read_error": ""
+  },
+  {
+   "name": "range 416",
+   "responses": [
+    {
+     "status": 416,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77"
+     },
+     "body": "no",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": {
+    "Range": "bytes=20-24"
+   },
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "bytes=20-24",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "googleapi: got HTTP response code 416 with body: no",
+   "read_error": ""
+  },
+  {
+   "name": "range no header",
+   "responses": [
+    {
+     "status": 206,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77"
+     },
+     "body": "234",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": {
+    "Range": "bytes=2-4"
+   },
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "bytes=2-4",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "storage: invalid Content-Range \"\"",
+   "read_error": ""
+  },
+  {
+   "name": "range no size",
+   "responses": [
+    {
+     "status": 206,
+     "headers": {
+      "Content-Range": "bytes 2-4/*",
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77"
+     },
+     "body": "234",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": {
+    "Range": "bytes=2-4"
+   },
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "bytes=2-4",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "storage: invalid Content-Range \"bytes 2-4/*\": strconv.ParseInt: parsing \"*\": invalid syntax",
+   "read_error": ""
+  },
+  {
+   "name": "range no start",
+   "responses": [
+    {
+     "status": 206,
+     "headers": {
+      "Content-Range": "bytes x-4/10",
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77"
+     },
+     "body": "234",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": {
+    "Range": "bytes=2-4"
+   },
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "bytes=2-4",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 0,
+   "headers": {},
+   "body": "",
+   "error": "storage: invalid Content-Range \"bytes x-4/10\": strconv.ParseInt: parsing \"x\": invalid syntax",
+   "read_error": ""
+  },
+  {
+   "name": "same etag",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77",
+      "X-Goog-Hash": "crc32c=KAwGng=="
+     },
+     "body": "0123456789",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": {
+    "If-None-Match": "9e060c2800cc43095b8a1618"
+   },
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 304,
+   "headers": {
+    "etag": "9e060c2800cc43095b8a1618",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "name": "other etag",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77",
+      "X-Goog-Hash": "crc32c=KAwGng=="
+     },
+     "body": "0123456789",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": {
+    "If-None-Match": "x"
+   },
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "cache-control": "",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "9e060c2800cc43095b8a1618",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "name": "same date",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77",
+      "X-Goog-Hash": "crc32c=KAwGng=="
+     },
+     "body": "0123456789",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": {
+    "If-Modified-Since": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 304,
+   "headers": {
+    "etag": "9e060c2800cc43095b8a1618",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "",
+   "error": "",
+   "read_error": ""
+  },
+  {
+   "name": "older date",
+   "responses": [
+    {
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain",
+      "Last-Modified": "Wed, 01 Jan 2025 10:20:30 GMT",
+      "X-Goog-Generation": "77",
+      "X-Goog-Hash": "crc32c=KAwGng=="
+     },
+     "body": "0123456789",
+     "cut": 0
+    }
+   ],
+   "bucket": "bucket",
+   "key": "object",
+   "query": "",
+   "request": {
+    "If-Modified-Since": "Tue, 31 Dec 2024 10:20:30 GMT"
+   },
+   "requests": [
+    {
+     "url": "/bucket/object",
+     "range": "",
+     "auth": "",
+     "quota": ""
+    }
+   ],
+   "status": 200,
+   "headers": {
+    "accept-ranges": "bytes",
+    "cache-control": "",
+    "content-length": "10",
+    "content-type": "text/plain",
+    "etag": "9e060c2800cc43095b8a1618",
+    "last-modified": "Wed, 01 Jan 2025 10:20:30 GMT"
+   },
+   "body": "0123456789",
+   "error": "",
+   "read_error": ""
+  }
+ ],
+ "tokens": [
+  {
+   "name": "good",
+   "header": {
+    "alg": "RS256",
+    "kid": "kid",
+    "typ": "JWT"
+   },
+   "claims": {
+    "aud": "TOKENS",
+    "exp": 3600,
+    "iat": 0,
+    "iss": "a@example.com",
+    "scope": "https://www.googleapis.com/auth/devstorage.read_only"
+   },
+   "form": "urn:ietf:params:oauth:grant-type:jwt-bearer",
+   "content_type": "application/x-www-form-urlencoded",
+   "requests": 1,
+   "auth": "Bearer T",
+   "quota": "",
+   "new_error": "",
+   "get_error": ""
+  },
+  {
+   "name": "no token type",
+   "header": {
+    "alg": "RS256",
+    "kid": "kid",
+    "typ": "JWT"
+   },
+   "claims": {
+    "aud": "TOKENS",
+    "exp": 3600,
+    "iat": 0,
+    "iss": "a@example.com",
+    "scope": "https://www.googleapis.com/auth/devstorage.read_only"
+   },
+   "form": "urn:ietf:params:oauth:grant-type:jwt-bearer",
+   "content_type": "application/x-www-form-urlencoded",
+   "requests": 1,
+   "auth": "Bearer T",
+   "quota": "",
+   "new_error": "",
+   "get_error": ""
+  },
+  {
+   "name": "token error",
+   "header": {
+    "alg": "RS256",
+    "kid": "kid",
+    "typ": "JWT"
+   },
+   "claims": {
+    "aud": "TOKENS",
+    "exp": 3600,
+    "iat": 0,
+    "iss": "a@example.com",
+    "scope": "https://www.googleapis.com/auth/devstorage.read_only"
+   },
+   "form": "urn:ietf:params:oauth:grant-type:jwt-bearer",
+   "content_type": "application/x-www-form-urlencoded",
+   "requests": 2,
+   "auth": "",
+   "quota": "",
+   "new_error": "",
+   "get_error": "Get \"SERVER/bucket/object\": auth: cannot fetch token: 400\nResponse: {\"error\":\"invalid_grant\",\"error_description\":\"d\"}"
+  },
+  {
+   "name": "token 500",
+   "header": {
+    "alg": "RS256",
+    "kid": "kid",
+    "typ": "JWT"
+   },
+   "claims": {
+    "aud": "TOKENS",
+    "exp": 3600,
+    "iat": 0,
+    "iss": "a@example.com",
+    "scope": "https://www.googleapis.com/auth/devstorage.read_only"
+   },
+   "form": "urn:ietf:params:oauth:grant-type:jwt-bearer",
+   "content_type": "application/x-www-form-urlencoded",
+   "requests": 9,
+   "auth": "",
+   "quota": "",
+   "new_error": "",
+   "get_error": "retry failed with context deadline exceeded; last error: Get \"SERVER/bucket/object\": auth: cannot fetch token: 500\nResponse: x"
+  },
+  {
+   "name": "not json token",
+   "header": {
+    "alg": "RS256",
+    "kid": "kid",
+    "typ": "JWT"
+   },
+   "claims": {
+    "aud": "TOKENS",
+    "exp": 3600,
+    "iat": 0,
+    "iss": "a@example.com",
+    "scope": "https://www.googleapis.com/auth/devstorage.read_only"
+   },
+   "form": "urn:ietf:params:oauth:grant-type:jwt-bearer",
+   "content_type": "application/x-www-form-urlencoded",
+   "requests": 2,
+   "auth": "",
+   "quota": "",
+   "new_error": "",
+   "get_error": "Get \"SERVER/bucket/object\": auth: cannot fetch token: invalid character 'x' looking for beginning of value"
+  },
+  {
+   "name": "pkcs1",
+   "header": {
+    "alg": "RS256",
+    "kid": "kid",
+    "typ": "JWT"
+   },
+   "claims": {
+    "aud": "TOKENS",
+    "exp": 3600,
+    "iat": 0,
+    "iss": "a@example.com",
+    "scope": "https://www.googleapis.com/auth/devstorage.read_only"
+   },
+   "form": "urn:ietf:params:oauth:grant-type:jwt-bearer",
+   "content_type": "application/x-www-form-urlencoded",
+   "requests": 1,
+   "auth": "Bearer T",
+   "quota": "",
+   "new_error": "",
+   "get_error": ""
+  },
+  {
+   "name": "bad key",
+   "header": null,
+   "claims": null,
+   "form": "",
+   "content_type": "",
+   "requests": 0,
+   "auth": "",
+   "quota": "",
+   "new_error": "",
+   "get_error": "Get \"SERVER/bucket/object\": failed to parse private key. Tried PKCS8, PKCS1, and EC formats. Errors: [PKCS8: asn1: syntax error: truncated tag or length], [PKCS1: asn1: syntax error: truncated tag or length], [EC: x509: failed to parse EC private key: asn1: syntax error: truncated tag or length]"
+  },
+  {
+   "name": "quota project",
+   "header": {
+    "alg": "RS256",
+    "kid": "kid",
+    "typ": "JWT"
+   },
+   "claims": {
+    "aud": "TOKENS",
+    "exp": 3600,
+    "iat": 0,
+    "iss": "a@example.com",
+    "scope": "https://www.googleapis.com/auth/devstorage.read_only"
+   },
+   "form": "urn:ietf:params:oauth:grant-type:jwt-bearer",
+   "content_type": "application/x-www-form-urlencoded",
+   "requests": 1,
+   "auth": "Bearer T",
+   "quota": "q",
+   "new_error": "",
+   "get_error": ""
+  },
+  {
+   "name": "universe",
+   "header": null,
+   "claims": null,
+   "form": "",
+   "content_type": "",
+   "requests": 0,
+   "auth": "",
+   "quota": "",
+   "new_error": "",
+   "get_error": "Get \"SERVER/bucket/object\": the configured universe domain (\"googleapis.com\") does not match the universe domain found in the credentials (\"example.com\"). If you haven't configured the universe domain explicitly, \"googleapis.com\" is the default"
+  },
+  {
+   "name": "user",
+   "header": null,
+   "claims": null,
+   "form": "",
+   "content_type": "",
+   "requests": 0,
+   "auth": "",
+   "quota": "",
+   "new_error": "error creating GCS transport: credential type mismatch: got \"authorized_user\", expected \"service_account\"",
+   "get_error": ""
+  },
+  {
+   "name": "no type",
+   "header": null,
+   "claims": null,
+   "form": "",
+   "content_type": "",
+   "requests": 0,
+   "auth": "",
+   "quota": "",
+   "new_error": "error creating GCS transport: missing `type` field in credential",
+   "get_error": ""
+  },
+  {
+   "name": "not json",
+   "header": null,
+   "claims": null,
+   "form": "",
+   "content_type": "",
+   "requests": 0,
+   "auth": "",
+   "quota": "",
+   "new_error": "error creating GCS transport: unable to parse credential type: invalid character 'x' looking for beginning of value",
+   "get_error": ""
+  },
+  {
+   "name": "redirect",
+   "header": {
+    "alg": "RS256",
+    "kid": "kid",
+    "typ": "JWT"
+   },
+   "claims": {
+    "aud": "TOKENS",
+    "exp": 3600,
+    "iat": 0,
+    "iss": "a@example.com",
+    "scope": "https://www.googleapis.com/auth/devstorage.read_only"
+   },
+   "form": "urn:ietf:params:oauth:grant-type:jwt-bearer",
+   "content_type": "application/x-www-form-urlencoded",
+   "requests": 2,
+   "auth": "",
+   "quota": "",
+   "new_error": "",
+   "get_error": "Get \"SERVER/bucket/object\": auth: cannot fetch token: 307\nResponse: "
+  },
+  {
+   "name": "large answer",
+   "header": {
+    "alg": "RS256",
+    "kid": "kid",
+    "typ": "JWT"
+   },
+   "claims": {
+    "aud": "TOKENS",
+    "exp": 3600,
+    "iat": 0,
+    "iss": "a@example.com",
+    "scope": "https://www.googleapis.com/auth/devstorage.read_only"
+   },
+   "form": "urn:ietf:params:oauth:grant-type:jwt-bearer",
+   "content_type": "application/x-www-form-urlencoded",
+   "requests": 2,
+   "auth": "",
+   "quota": "",
+   "new_error": "",
+   "get_error": "Get \"SERVER/bucket/object\": auth: cannot fetch token: unexpected end of JSON input"
+  },
+  {
+   "name": "id token of two parts",
+   "header": {
+    "alg": "RS256",
+    "kid": "kid",
+    "typ": "JWT"
+   },
+   "claims": {
+    "aud": "TOKENS",
+    "exp": 3600,
+    "iat": 0,
+    "iss": "a@example.com",
+    "scope": "https://www.googleapis.com/auth/devstorage.read_only"
+   },
+   "form": "urn:ietf:params:oauth:grant-type:jwt-bearer",
+   "content_type": "application/x-www-form-urlencoded",
+   "requests": 2,
+   "auth": "",
+   "quota": "",
+   "new_error": "",
+   "get_error": "Get \"SERVER/bucket/object\": auth: error decoding JWT token: jwt: invalid token received, token must have 3 parts"
+  },
+  {
+   "name": "id token not base64",
+   "header": {
+    "alg": "RS256",
+    "kid": "kid",
+    "typ": "JWT"
+   },
+   "claims": {
+    "aud": "TOKENS",
+    "exp": 3600,
+    "iat": 0,
+    "iss": "a@example.com",
+    "scope": "https://www.googleapis.com/auth/devstorage.read_only"
+   },
+   "form": "urn:ietf:params:oauth:grant-type:jwt-bearer",
+   "content_type": "application/x-www-form-urlencoded",
+   "requests": 2,
+   "auth": "",
+   "quota": "",
+   "new_error": "",
+   "get_error": "Get \"SERVER/bucket/object\": auth: error decoding JWT token: illegal base64 data at input byte 0"
+  },
+  {
+   "name": "id token not json",
+   "header": {
+    "alg": "RS256",
+    "kid": "kid",
+    "typ": "JWT"
+   },
+   "claims": {
+    "aud": "TOKENS",
+    "exp": 3600,
+    "iat": 0,
+    "iss": "a@example.com",
+    "scope": "https://www.googleapis.com/auth/devstorage.read_only"
+   },
+   "form": "urn:ietf:params:oauth:grant-type:jwt-bearer",
+   "content_type": "application/x-www-form-urlencoded",
+   "requests": 2,
+   "auth": "",
+   "quota": "",
+   "new_error": "",
+   "get_error": "Get \"SERVER/bucket/object\": auth: error decoding JWT token: invalid character 'x' looking for beginning of value"
+  },
+  {
+   "name": "id token without claims",
+   "header": {
+    "alg": "RS256",
+    "kid": "kid",
+    "typ": "JWT"
+   },
+   "claims": {
+    "aud": "TOKENS",
+    "exp": 3600,
+    "iat": 0,
+    "iss": "a@example.com",
+    "scope": "https://www.googleapis.com/auth/devstorage.read_only"
+   },
+   "form": "urn:ietf:params:oauth:grant-type:jwt-bearer",
+   "content_type": "application/x-www-form-urlencoded",
+   "requests": 10,
+   "auth": "",
+   "quota": "",
+   "new_error": "",
+   "get_error": "retry failed with context deadline exceeded; last error: Get \"SERVER/bucket/object\": auth: error decoding JWT token: EOF"
+  },
+  {
+   "name": "id token of other types",
+   "header": {
+    "alg": "RS256",
+    "kid": "kid",
+    "typ": "JWT"
+   },
+   "claims": {
+    "aud": "TOKENS",
+    "exp": 3600,
+    "iat": 0,
+    "iss": "a@example.com",
+    "scope": "https://www.googleapis.com/auth/devstorage.read_only"
+   },
+   "form": "urn:ietf:params:oauth:grant-type:jwt-bearer",
+   "content_type": "application/x-www-form-urlencoded",
+   "requests": 2,
+   "auth": "",
+   "quota": "",
+   "new_error": "",
+   "get_error": "Get \"SERVER/bucket/object\": auth: error decoding JWT token: json: cannot unmarshal array into Go struct field Claims.aud of type string"
+  },
+  {
+   "name": "id token without expiry",
+   "header": {
+    "alg": "RS256",
+    "kid": "kid",
+    "typ": "JWT"
+   },
+   "claims": {
+    "aud": "TOKENS",
+    "exp": 3600,
+    "iat": 0,
+    "iss": "a@example.com",
+    "scope": "https://www.googleapis.com/auth/devstorage.read_only"
+   },
+   "form": "urn:ietf:params:oauth:grant-type:jwt-bearer",
+   "content_type": "application/x-www-form-urlencoded",
+   "requests": 1,
+   "auth": "Bearer T",
+   "quota": "",
+   "new_error": "",
+   "get_error": ""
+  },
+  {
+   "name": "id token expired",
+   "header": {
+    "alg": "RS256",
+    "kid": "kid",
+    "typ": "JWT"
+   },
+   "claims": {
+    "aud": "TOKENS",
+    "exp": 3600,
+    "iat": 0,
+    "iss": "a@example.com",
+    "scope": "https://www.googleapis.com/auth/devstorage.read_only"
+   },
+   "form": "urn:ietf:params:oauth:grant-type:jwt-bearer",
+   "content_type": "application/x-www-form-urlencoded",
+   "requests": 2,
+   "auth": "Bearer T",
+   "quota": "",
+   "new_error": "",
+   "get_error": ""
+  }
+ ]
+}

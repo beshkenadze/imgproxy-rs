@@ -10,7 +10,7 @@ use imgproxy_base::errctx;
 use imgproxy_env::Env;
 use imgproxy_errorreport::{self as errorreport, Reporter, TestReporter};
 use imgproxy_httpheaders as httpheaders;
-use imgproxy_monitoring::{self as monitoring, Monitoring};
+use imgproxy_monitoring::Monitoring;
 use imgproxy_responsewriter::{Aborted, Factory, WriteDeadline, new_response};
 use tokio_util::sync::CancellationToken;
 
@@ -18,7 +18,7 @@ use crate::middlewares::catch_panic;
 use crate::*;
 
 fn new_router(config: Config) -> Router {
-    let monitoring = Monitoring::new(&monitoring::Config::default(), 1, &Env::default()).unwrap();
+    let monitoring = Monitoring::without_backends(1);
     let reporter = Reporter::new(&errorreport::Config::default(), &Env::default()).unwrap();
     Router::new(
         config,
@@ -239,7 +239,7 @@ async fn replace_ip() {
     ] {
         get(&router, "/api/test", &[(header, value)]).await;
         let seen = seen.lock().unwrap().take().unwrap();
-        assert_eq!(seen.remote_addr, expected);
+        assert_eq!(&*seen.remote_addr, expected);
     }
 }
 
@@ -272,6 +272,29 @@ async fn request_metadata() {
     assert_eq!(meta.request().unwrap().uri(), "/a");
     // The request is over.
     assert_eq!(seen.context().err(), Some(ContextError::Canceled));
+}
+
+#[tokio::test]
+async fn reporters_get_the_address_of_the_peer() {
+    let (reporter, _) = Reporter::new_test();
+    let disabled = new_router(Config::default()).error_reporter;
+
+    for (reporter, expected) in [(Arc::new(reporter), Some("@")), (disabled, None)] {
+        let seen = Arc::default();
+        let mut router = new_router(Config::default());
+        router.error_reporter = reporter;
+        router.get("/*", capture("", &seen), &[]);
+
+        let mut req = request(Method::GET, "/a", &[(httpheaders::X_REAL_IP, "1.2.3.4")]);
+        req.remote_addr = "@".into();
+        serve(&router, req).await.unwrap();
+
+        let seen = seen.lock().unwrap().take().unwrap();
+        assert_eq!(&*seen.remote_addr, "1.2.3.4:80");
+        let head = seen.context().meta().request().unwrap();
+        let addr = head.extensions().get::<errorreport::RemoteAddr>();
+        assert_eq!(addr.map(|addr| &*addr.0), expected);
+    }
 }
 
 #[tokio::test]
@@ -332,7 +355,7 @@ async fn with_secret() {
 }
 
 fn reporting_router(config: Config) -> (Router, TestReporter) {
-    let monitoring = Monitoring::new(&monitoring::Config::default(), 1, &Env::default()).unwrap();
+    let monitoring = Monitoring::without_backends(1);
     let (reporter, test_reporter) = Reporter::new_test();
     let router = Router::new(
         config,
@@ -593,6 +616,14 @@ fn error_category() {
         category(std::io::Error::other(ContextError::Canceled).into()),
         "timeout"
     );
+}
+
+/// The middleware costs nothing when no backend is enabled.
+#[test]
+fn with_monitoring_without_backends() {
+    let handler = route_handler(|_, _, _| Box::pin(async { Ok(()) }));
+    let wrapped = new_router(Config::default()).with_monitoring(Arc::clone(&handler));
+    assert!(Arc::ptr_eq(&handler, &wrapped));
 }
 
 #[test]

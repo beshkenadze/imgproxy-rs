@@ -1,0 +1,394 @@
+[
+  {
+    "dsn": "https://key@example.com/7",
+    "error": "",
+    "url": "https://example.com/api/7/envelope/",
+    "public_key": "key",
+    "secret_key": ""
+  },
+  {
+    "dsn": "https://key@example.com/7/",
+    "error": "[Sentry] DsnParseError: empty project id",
+    "url": "",
+    "public_key": "",
+    "secret_key": ""
+  },
+  {
+    "dsn": "nonsense",
+    "error": "[Sentry] DsnParseError: invalid scheme",
+    "url": "",
+    "public_key": "",
+    "secret_key": ""
+  },
+  {
+    "dsn": "https://key@example.com",
+    "error": "[Sentry] DsnParseError: empty project id",
+    "url": "",
+    "public_key": "",
+    "secret_key": ""
+  },
+  {
+    "dsn": "https://key@example.com/",
+    "error": "[Sentry] DsnParseError: empty project id",
+    "url": "",
+    "public_key": "",
+    "secret_key": ""
+  },
+  {
+    "dsn": "https://key@example.com//",
+    "error": "[Sentry] DsnParseError: empty project id",
+    "url": "",
+    "public_key": "",
+    "secret_key": ""
+  },
+  {
+    "dsn": "https://key@example.com//7",
+    "error": "",
+    "url": "https://example.com//api/7/envelope/",
+    "public_key": "key",
+    "secret_key": ""
+  },
+  {
+    "dsn": "https://key:secret@example.com/a/b/7",
+    "error": "",
+    "url": "https://example.com/a/b/api/7/envelope/",
+    "public_key": "key",
+    "secret_key": "secret"
+  },
+  {
+    "dsn": "http://key@example.com:80/7",
+    "error": "",
+    "url": "http://example.com/api/7/envelope/",
+    "public_key": "key",
+    "secret_key": ""
+  },
+  {
+    "dsn": "https://key@example.com:80/7",
+    "error": "",
+    "url": "https://example.com:80/api/7/envelope/",
+    "public_key": "key",
+    "secret_key": ""
+  },
+  {
+    "dsn": "HTTPS://key@Example.com/7",
+    "error": "",
+    "url": "https://Example.com/api/7/envelope/",
+    "public_key": "key",
+    "secret_key": ""
+  },
+  {
+    "dsn": "https://key@example.com:/7",
+    "error": "",
+    "url": "https://example.com/api/7/envelope/",
+    "public_key": "key",
+    "secret_key": ""
+  },
+  {
+    "dsn": "https://key@example.com:99999/7",
+    "error": "",
+    "url": "https://example.com:99999/api/7/envelope/",
+    "public_key": "key",
+    "secret_key": ""
+  },
+  {
+    "dsn": "https://key@example.com:99999999999999999999/7",
+    "error": "[Sentry] DsnParseError: invalid port",
+    "url": "",
+    "public_key": "",
+    "secret_key": ""
+  },
+  {
+    "dsn": "https://key@example.com:a/7",
+    "error": "[Sentry] DsnParseError: invalid url: parse \"https://key@example.com:a/7\": invalid port \":a\" after host",
+    "url": "",
+    "public_key": "",
+    "secret_key": ""
+  },
+  {
+    "dsn": "https://key@example.com:1:2/7",
+    "error": "[Sentry] DsnParseError: invalid url: parse \"https://key@example.com:1:2/7\": invalid port \":1:2\" after host",
+    "url": "",
+    "public_key": "",
+    "secret_key": ""
+  },
+  {
+    "dsn": "ftp://key@a:1:2/7",
+    "error": "[Sentry] DsnParseError: invalid scheme",
+    "url": "",
+    "public_key": "",
+    "secret_key": ""
+  },
+  {
+    "dsn": "ftp://key@example.com/7",
+    "error": "[Sentry] DsnParseError: invalid scheme",
+    "url": "",
+    "public_key": "",
+    "secret_key": ""
+  },
+  {
+    "dsn": "https://example.com/7",
+    "error": "[Sentry] DsnParseError: empty username",
+    "url": "",
+    "public_key": "",
+    "secret_key": ""
+  },
+  {
+    "dsn": "https://@example.com/7",
+    "error": "[Sentry] DsnParseError: empty username",
+    "url": "",
+    "public_key": "",
+    "secret_key": ""
+  },
+  {
+    "dsn": "https://:secret@example.com/7",
+    "error": "[Sentry] DsnParseError: empty username",
+    "url": "",
+    "public_key": "",
+    "secret_key": ""
+  },
+  {
+    "dsn": "https://key@/7",
+    "error": "[Sentry] DsnParseError: empty host",
+    "url": "",
+    "public_key": "",
+    "secret_key": ""
+  },
+  {
+    "dsn": "https://key@:80/7",
+    "error": "[Sentry] DsnParseError: empty host",
+    "url": "",
+    "public_key": "",
+    "secret_key": ""
+  },
+  {
+    "dsn": "https:key@example.com/7",
+    "error": "[Sentry] DsnParseError: empty username",
+    "url": "",
+    "public_key": "",
+    "secret_key": ""
+  },
+  {
+    "dsn": "https:/key@example.com/7",
+    "error": "[Sentry] DsnParseError: empty username",
+    "url": "",
+    "public_key": "",
+    "secret_key": ""
+  },
+  {
+    "dsn": "https:///7",
+    "error": "[Sentry] DsnParseError: empty username",
+    "url": "",
+    "public_key": "",
+    "secret_key": ""
+  },
+  {
+    "dsn": "//key@example.com/7",
+    "error": "[Sentry] DsnParseError: invalid scheme",
+    "url": "",
+    "public_key": "",
+    "secret_key": ""
+  },
+  {
+    "dsn": "///7",
+    "error": "[Sentry] DsnParseError: invalid scheme",
+    "url": "",
+    "public_key": "",
+    "secret_key": ""
+  },
+  {
+    "dsn": "/7",
+    "error": "[Sentry] DsnParseError: invalid scheme",
+    "url": "",
+    "public_key": "",
+    "secret_key": ""
+  },
+  {
+    "dsn": ":foo",
+    "error": "[Sentry] DsnParseError: invalid url: parse \":foo\": missing protocol scheme",
+    "url": "",
+    "public_key": "",
+    "secret_key": ""
+  },
+  {
+    "dsn": "1a:b",
+    "error": "[Sentry] DsnParseError: invalid url: parse \"1a:b\": first path segment in URL cannot contain colon",
+    "url": "",
+    "public_key": "",
+    "secret_key": ""
+  },
+  {
+    "dsn": "a b:c",
+    "error": "[Sentry] DsnParseError: invalid url: parse \"a b:c\": first path segment in URL cannot contain colon",
+    "url": "",
+    "public_key": "",
+    "secret_key": ""
+  },
+  {
+    "dsn": "a/b:c",
+    "error": "[Sentry] DsnParseError: invalid scheme",
+    "url": "",
+    "public_key": "",
+    "secret_key": ""
+  },
+  {
+    "dsn": "https://key@example.com/7?a=b#c",
+    "error": "",
+    "url": "https://example.com/api/7/envelope/",
+    "public_key": "key",
+    "secret_key": ""
+  },
+  {
+    "dsn": "https://key@example.com/7#%zz",
+    "error": "[Sentry] DsnParseError: invalid url: parse \"https://key@example.com/7#%zz\": invalid URL escape \"%zz\"",
+    "url": "",
+    "public_key": "",
+    "secret_key": ""
+  },
+  {
+    "dsn": "https://key@example.com/%zz",
+    "error": "[Sentry] DsnParseError: invalid url: parse \"https://key@example.com/%zz\": invalid URL escape \"%zz\"",
+    "url": "",
+    "public_key": "",
+    "secret_key": ""
+  },
+  {
+    "dsn": "https://key@example.com/a%20b/7%2F8",
+    "error": "",
+    "url": "https://example.com/a%20b/7/api/8/envelope/",
+    "public_key": "key",
+    "secret_key": ""
+  },
+  {
+    "dsn": "https://key@example.com/é",
+    "error": "",
+    "url": "https://example.com/api/%C3%A9/envelope/",
+    "public_key": "key",
+    "secret_key": ""
+  },
+  {
+    "dsn": "https://k%41@example.com/7",
+    "error": "",
+    "url": "https://example.com/api/7/envelope/",
+    "public_key": "kA",
+    "secret_key": ""
+  },
+  {
+    "dsn": "https://k%4@example.com/7",
+    "error": "[Sentry] DsnParseError: invalid url: parse \"https://k%4@example.com/7\": invalid URL escape \"%4\"",
+    "url": "",
+    "public_key": "",
+    "secret_key": ""
+  },
+  {
+    "dsn": "https://k y@example.com/7",
+    "error": "[Sentry] DsnParseError: invalid url: parse \"https://k y@example.com/7\": net/url: invalid userinfo",
+    "url": "",
+    "public_key": "",
+    "secret_key": ""
+  },
+  {
+    "dsn": "https://a@b@example.com/7",
+    "error": "",
+    "url": "https://example.com/api/7/envelope/",
+    "public_key": "a@b",
+    "secret_key": ""
+  },
+  {
+    "dsn": "https://key@exa mple.com/7",
+    "error": "[Sentry] DsnParseError: invalid url: parse \"https://key@exa mple.com/7\": invalid character \" \" in host name",
+    "url": "",
+    "public_key": "",
+    "secret_key": ""
+  },
+  {
+    "dsn": "https://key@exam%41ple.com/7",
+    "error": "[Sentry] DsnParseError: invalid url: parse \"https://key@exam%41ple.com/7\": invalid URL escape \"%41\"",
+    "url": "",
+    "public_key": "",
+    "secret_key": ""
+  },
+  {
+    "dsn": "https://key@[::1]/7",
+    "error": "",
+    "url": "https://[::1]/api/7/envelope/",
+    "public_key": "key",
+    "secret_key": ""
+  },
+  {
+    "dsn": "https://key@[::1]:8080/7",
+    "error": "",
+    "url": "https://[::1]:8080/api/7/envelope/",
+    "public_key": "key",
+    "secret_key": ""
+  },
+  {
+    "dsn": "https://key@[::1/7",
+    "error": "[Sentry] DsnParseError: invalid url: parse \"https://key@[::1/7\": missing ']' in host",
+    "url": "",
+    "public_key": "",
+    "secret_key": ""
+  },
+  {
+    "dsn": "https://key@a[::1]/7",
+    "error": "[Sentry] DsnParseError: invalid url: parse \"https://key@a[::1]/7\": invalid IP-literal",
+    "url": "",
+    "public_key": "",
+    "secret_key": ""
+  },
+  {
+    "dsn": "https://key@[::1]x/7",
+    "error": "[Sentry] DsnParseError: invalid url: parse \"https://key@[::1]x/7\": invalid port \"x\" after host",
+    "url": "",
+    "public_key": "",
+    "secret_key": ""
+  },
+  {
+    "dsn": "https://key@[1.2.3.4]/7",
+    "error": "[Sentry] DsnParseError: invalid url: parse \"https://key@[1.2.3.4]/7\": invalid IP-literal",
+    "url": "",
+    "public_key": "",
+    "secret_key": ""
+  },
+  {
+    "dsn": "https://key@example.com/7\n",
+    "error": "[Sentry] DsnParseError: invalid url: parse \"https://key@example.com/7\\n\": net/url: invalid control character in URL",
+    "url": "",
+    "public_key": "",
+    "secret_key": ""
+  },
+  {
+    "dsn": " https://key@example.com/7",
+    "error": "[Sentry] DsnParseError: invalid url: parse \" https://key@example.com/7\": first path segment in URL cannot contain colon",
+    "url": "",
+    "public_key": "",
+    "secret_key": ""
+  },
+  {
+    "dsn": "https://key@example.com/7 ",
+    "error": "",
+    "url": "https://example.com/api/7%20/envelope/",
+    "public_key": "key",
+    "secret_key": ""
+  },
+  {
+    "dsn": "https://key@o1.ingest.sentry.io/7",
+    "error": "",
+    "url": "https://o1.ingest.sentry.io/api/7/envelope/",
+    "public_key": "key",
+    "secret_key": ""
+  },
+  {
+    "dsn": "%zz",
+    "error": "[Sentry] DsnParseError: invalid url: parse \"%zz\": invalid URL escape \"%zz\"",
+    "url": "",
+    "public_key": "",
+    "secret_key": ""
+  },
+  {
+    "dsn": "https%3A//key@a/7",
+    "error": "[Sentry] DsnParseError: invalid scheme",
+    "url": "",
+    "public_key": "",
+    "secret_key": ""
+  }
+]

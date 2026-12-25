@@ -28,6 +28,7 @@ pub struct Writer {
     /// `max-age` of `Cache-Control`, negative if not set.
     max_age: i64,
     before_write_done: bool,
+    observer: Option<Box<dyn Fn(u16) + Send + Sync>>,
 }
 
 impl Writer {
@@ -39,6 +40,7 @@ impl Writer {
             result: HeaderMap::new(),
             max_age: -1,
             before_write_done: false,
+            observer: None,
         }
     }
 
@@ -140,8 +142,17 @@ impl Writer {
         }
     }
 
+    /// `f` gets the status code of each `write_header`. As with the wrappers of
+    /// Go, the 200 that the first `write` implies is not one of them.
+    pub fn set_observer(&mut self, f: impl Fn(u16) + Send + Sync + 'static) {
+        self.observer = Some(Box::new(f));
+    }
+
     /// Writes the head of the response.
     pub fn write_header(&mut self, status_code: u16) {
+        if let Some(observer) = &self.observer {
+            observer(status_code);
+        }
         self.before_write(status_code);
         self.http.write_header(status_code);
     }

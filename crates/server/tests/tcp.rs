@@ -7,7 +7,7 @@ use std::time::{Duration, Instant};
 use imgproxy_base::errctx;
 use imgproxy_env::Env;
 use imgproxy_errorreport::{self as errorreport, Reporter};
-use imgproxy_monitoring::{self as monitoring, Monitoring};
+use imgproxy_monitoring::Monitoring;
 use imgproxy_server::reuseport::Addr;
 use imgproxy_server::{Config, Error, Router, Server, abort_handler, route_handler};
 use time::ext::NumericalDuration;
@@ -19,7 +19,7 @@ use tokio_util::sync::CancellationToken;
 const LIMIT: Duration = Duration::from_secs(20);
 
 fn router(config: Config) -> Router {
-    let monitoring = Monitoring::new(&monitoring::Config::default(), 1, &Env::default()).unwrap();
+    let monitoring = Monitoring::without_backends(1);
     let reporter = Reporter::new(&errorreport::Config::default(), &Env::default()).unwrap();
     let mut r = Router::new(
         config,

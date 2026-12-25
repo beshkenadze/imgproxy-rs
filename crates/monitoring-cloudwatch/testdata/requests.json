@@ -1,0 +1,666 @@
+[
+  {
+    "name": "defaults",
+    "env": {
+      "IMGPROXY_CLOUD_WATCH_SERVICE_NAME": "svc"
+    },
+    "path": "POST /service/GraniteServiceVersion20100801/operation/PutMetricData",
+    "headers": {
+      "accept": "application/cbor",
+      "content-type": "application/cbor",
+      "smithy-protocol": "rpc-v2-cbor"
+    },
+    "scope": "us-west-1/monitoring/aws4_request",
+    "body": {
+      "MetricData": [
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "Workers",
+          "Unit": "Count",
+          "Value": 4
+        },
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "RequestsInProgress",
+          "Unit": "Count",
+          "Value": 2
+        },
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "ImagesInProgress",
+          "Unit": "Count",
+          "Value": 1
+        },
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "ConcurrencyUtilization",
+          "Unit": "Percent",
+          "Value": 50
+        },
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "WorkersUtilization",
+          "Unit": "Percent",
+          "Value": 50
+        },
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "VipsMemory",
+          "Unit": "Bytes",
+          "Value": 0
+        },
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "VipsMaxMemory",
+          "Unit": "Bytes",
+          "Value": 0
+        },
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "VipsAllocs",
+          "Unit": "Count",
+          "Value": 0
+        }
+      ],
+      "Namespace": "imgproxy"
+    },
+    "status": 200,
+    "response": "",
+    "warnings": []
+  },
+  {
+    "name": "aws region",
+    "env": {
+      "AWS_REGION": "eu-west-1",
+      "IMGPROXY_CLOUD_WATCH_SERVICE_NAME": "svc"
+    },
+    "path": "POST /service/GraniteServiceVersion20100801/operation/PutMetricData",
+    "headers": {
+      "accept": "application/cbor",
+      "content-type": "application/cbor",
+      "smithy-protocol": "rpc-v2-cbor"
+    },
+    "scope": "eu-west-1/monitoring/aws4_request",
+    "body": {
+      "MetricData": [
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "Workers",
+          "Unit": "Count",
+          "Value": 4
+        },
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "RequestsInProgress",
+          "Unit": "Count",
+          "Value": 2
+        },
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "ImagesInProgress",
+          "Unit": "Count",
+          "Value": 1
+        },
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "ConcurrencyUtilization",
+          "Unit": "Percent",
+          "Value": 50
+        },
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "WorkersUtilization",
+          "Unit": "Percent",
+          "Value": 50
+        },
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "VipsMemory",
+          "Unit": "Bytes",
+          "Value": 0
+        },
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "VipsMaxMemory",
+          "Unit": "Bytes",
+          "Value": 0
+        },
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "VipsAllocs",
+          "Unit": "Count",
+          "Value": 0
+        }
+      ],
+      "Namespace": "imgproxy"
+    },
+    "status": 200,
+    "response": "",
+    "warnings": []
+  },
+  {
+    "name": "all settings",
+    "env": {
+      "AWS_REGION": "eu-west-1",
+      "IMGPROXY_CLOUD_WATCH_NAMESPACE": "ns",
+      "IMGPROXY_CLOUD_WATCH_REGION": "eu-central-1",
+      "IMGPROXY_CLOUD_WATCH_SERVICE_NAME": "svc"
+    },
+    "path": "POST /service/GraniteServiceVersion20100801/operation/PutMetricData",
+    "headers": {
+      "accept": "application/cbor",
+      "content-type": "application/cbor",
+      "smithy-protocol": "rpc-v2-cbor"
+    },
+    "scope": "eu-central-1/monitoring/aws4_request",
+    "body": {
+      "MetricData": [
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "Workers",
+          "Unit": "Count",
+          "Value": 4
+        },
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "RequestsInProgress",
+          "Unit": "Count",
+          "Value": 2
+        },
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "ImagesInProgress",
+          "Unit": "Count",
+          "Value": 1
+        },
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "ConcurrencyUtilization",
+          "Unit": "Percent",
+          "Value": 50
+        },
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "WorkersUtilization",
+          "Unit": "Percent",
+          "Value": 50
+        },
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "VipsMemory",
+          "Unit": "Bytes",
+          "Value": 0
+        },
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "VipsMaxMemory",
+          "Unit": "Bytes",
+          "Value": 0
+        },
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "VipsAllocs",
+          "Unit": "Count",
+          "Value": 0
+        }
+      ],
+      "Namespace": "ns"
+    },
+    "status": 200,
+    "response": "",
+    "warnings": []
+  },
+  {
+    "name": "compressed",
+    "env": {
+      "AWS_REQUEST_MIN_COMPRESSION_SIZE_BYTES": "1",
+      "IMGPROXY_CLOUD_WATCH_SERVICE_NAME": "svc"
+    },
+    "path": "POST /service/GraniteServiceVersion20100801/operation/PutMetricData",
+    "headers": {
+      "accept": "application/cbor",
+      "content-encoding": "gzip",
+      "content-type": "application/cbor",
+      "smithy-protocol": "rpc-v2-cbor"
+    },
+    "scope": "us-west-1/monitoring/aws4_request",
+    "body": {
+      "MetricData": [
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "Workers",
+          "Unit": "Count",
+          "Value": 4
+        },
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "RequestsInProgress",
+          "Unit": "Count",
+          "Value": 2
+        },
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "ImagesInProgress",
+          "Unit": "Count",
+          "Value": 1
+        },
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "ConcurrencyUtilization",
+          "Unit": "Percent",
+          "Value": 50
+        },
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "WorkersUtilization",
+          "Unit": "Percent",
+          "Value": 50
+        },
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "VipsMemory",
+          "Unit": "Bytes",
+          "Value": 0
+        },
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "VipsMaxMemory",
+          "Unit": "Bytes",
+          "Value": 0
+        },
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "VipsAllocs",
+          "Unit": "Count",
+          "Value": 0
+        }
+      ],
+      "Namespace": "imgproxy"
+    },
+    "status": 200,
+    "response": "",
+    "warnings": []
+  },
+  {
+    "name": "denied",
+    "env": {
+      "IMGPROXY_CLOUD_WATCH_SERVICE_NAME": "svc"
+    },
+    "path": "POST /service/GraniteServiceVersion20100801/operation/PutMetricData",
+    "headers": {
+      "accept": "application/cbor",
+      "content-type": "application/cbor",
+      "smithy-protocol": "rpc-v2-cbor"
+    },
+    "scope": "us-west-1/monitoring/aws4_request",
+    "body": {
+      "MetricData": [
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "Workers",
+          "Unit": "Count",
+          "Value": 4
+        },
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "RequestsInProgress",
+          "Unit": "Count",
+          "Value": 2
+        },
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "ImagesInProgress",
+          "Unit": "Count",
+          "Value": 1
+        },
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "ConcurrencyUtilization",
+          "Unit": "Percent",
+          "Value": 50
+        },
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "WorkersUtilization",
+          "Unit": "Percent",
+          "Value": 50
+        },
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "VipsMemory",
+          "Unit": "Bytes",
+          "Value": 0
+        },
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "VipsMaxMemory",
+          "Unit": "Bytes",
+          "Value": 0
+        },
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "VipsAllocs",
+          "Unit": "Count",
+          "Value": 0
+        }
+      ],
+      "Namespace": "imgproxy"
+    },
+    "status": 403,
+    "response": "AccessDenied",
+    "warnings": [
+      "WARN can't send CloudWatch metrics: operation error CloudWatch: PutMetricData, https response error StatusCode: 403, RequestID: id-1, api error AccessDenied: no luck"
+    ]
+  },
+  {
+    "name": "throttled",
+    "env": {
+      "IMGPROXY_CLOUD_WATCH_SERVICE_NAME": "svc"
+    },
+    "path": "POST /service/GraniteServiceVersion20100801/operation/PutMetricData",
+    "headers": {
+      "accept": "application/cbor",
+      "content-type": "application/cbor",
+      "smithy-protocol": "rpc-v2-cbor"
+    },
+    "scope": "us-west-1/monitoring/aws4_request",
+    "body": {
+      "MetricData": [
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "Workers",
+          "Unit": "Count",
+          "Value": 4
+        },
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "RequestsInProgress",
+          "Unit": "Count",
+          "Value": 2
+        },
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "ImagesInProgress",
+          "Unit": "Count",
+          "Value": 1
+        },
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "ConcurrencyUtilization",
+          "Unit": "Percent",
+          "Value": 50
+        },
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "WorkersUtilization",
+          "Unit": "Percent",
+          "Value": 50
+        },
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "VipsMemory",
+          "Unit": "Bytes",
+          "Value": 0
+        },
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "VipsMaxMemory",
+          "Unit": "Bytes",
+          "Value": 0
+        },
+        {
+          "Dimensions": [
+            {
+              "Name": "ServiceName",
+              "Value": "svc"
+            }
+          ],
+          "MetricName": "VipsAllocs",
+          "Unit": "Count",
+          "Value": 0
+        }
+      ],
+      "Namespace": "imgproxy"
+    },
+    "status": 400,
+    "response": "Throttling",
+    "warnings": [
+      "WARN can't send CloudWatch metrics: operation error CloudWatch: PutMetricData, exceeded maximum number of attempts, 1, https response error StatusCode: 400, RequestID: id-1, api error Throttling: no luck"
+    ]
+  }
+]

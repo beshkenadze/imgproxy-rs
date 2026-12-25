@@ -1,0 +1,197 @@
+{
+  "floats": {
+    "1": "5e-324",
+    "13836183955189006336": "-2.5",
+    "4532020583610935537": "1e-05",
+    "4533404827286226701": "1.2345e-05",
+    "4547007122018943789": "0.0001",
+    "4572414629676717179": "0.005",
+    "4591870180066957722": "0.1",
+    "4599676419421066581": "0.3333333333333333",
+    "4611686018427387904": "2",
+    "4627730092099895296": "25",
+    "4683220244930494464": "123456",
+    "4696837138094751744": "999999",
+    "4696837146684686336": "1e+06",
+    "4698053236609777664": "1.234567e+06",
+    "4701758010974797824": "2.097152e+06",
+    "4745064408762537738": "1.73511523456e+09",
+    "4895412794951729152": "1.8446744073709552e+19",
+    "4906019910204099648": "1e+20",
+    "4921056587992461136": "1e+21",
+    "4938594149343739995": "1.5e+22",
+    "9218868437227405311": "1.7976931348623157e+308"
+  },
+  "responses": [
+    {
+      "accept": "",
+      "accept_encoding": "identity",
+      "content_type": "text/plain; version=0.0.4; charset=utf-8; escaping=underscores",
+      "content_encoding": "",
+      "vary": [
+        "Accept",
+        "Accept-Encoding"
+      ]
+    },
+    {
+      "accept": "text/plain;version=0.0.4;escaping=allow-utf-8",
+      "accept_encoding": "identity",
+      "content_type": "text/plain; version=0.0.4; charset=utf-8; escaping=allow-utf-8",
+      "content_encoding": "",
+      "vary": [
+        "Accept",
+        "Accept-Encoding"
+      ]
+    },
+    {
+      "accept": "text/plain;version=0.0.4;escaping=dots",
+      "accept_encoding": "identity",
+      "content_type": "text/plain; version=0.0.4; charset=utf-8; escaping=dots",
+      "content_encoding": "",
+      "vary": [
+        "Accept",
+        "Accept-Encoding"
+      ]
+    },
+    {
+      "accept": "text/plain;version=0.0.4;escaping=values",
+      "accept_encoding": "identity",
+      "content_type": "text/plain; version=0.0.4; charset=utf-8; escaping=values",
+      "content_encoding": "",
+      "vary": [
+        "Accept",
+        "Accept-Encoding"
+      ]
+    },
+    {
+      "accept": "",
+      "accept_encoding": "gzip",
+      "content_type": "text/plain; version=0.0.4; charset=utf-8; escaping=underscores",
+      "content_encoding": "gzip",
+      "vary": [
+        "Accept",
+        "Accept-Encoding"
+      ]
+    },
+    {
+      "accept": "",
+      "accept_encoding": "gzip, deflate",
+      "content_type": "text/plain; version=0.0.4; charset=utf-8; escaping=underscores",
+      "content_encoding": "gzip",
+      "vary": [
+        "Accept",
+        "Accept-Encoding"
+      ]
+    },
+    {
+      "accept": "",
+      "accept_encoding": "gzip;q=0",
+      "content_type": "text/plain; version=0.0.4; charset=utf-8; escaping=underscores",
+      "content_encoding": "",
+      "vary": [
+        "Accept",
+        "Accept-Encoding"
+      ]
+    },
+    {
+      "accept": "",
+      "accept_encoding": "*",
+      "content_type": "text/plain; version=0.0.4; charset=utf-8; escaping=underscores",
+      "content_encoding": "",
+      "vary": [
+        "Accept",
+        "Accept-Encoding"
+      ]
+    },
+    {
+      "accept": "",
+      "accept_encoding": "identity;q=0.5, gzip;q=0.8",
+      "content_type": "text/plain; version=0.0.4; charset=utf-8; escaping=underscores",
+      "content_encoding": "gzip",
+      "vary": [
+        "Accept",
+        "Accept-Encoding"
+      ]
+    },
+    {
+      "accept": "",
+      "accept_encoding": "zstd",
+      "content_type": "text/plain; version=0.0.4; charset=utf-8; escaping=underscores",
+      "content_encoding": "",
+      "vary": [
+        "Accept",
+        "Accept-Encoding"
+      ]
+    },
+    {
+      "accept": "*/*",
+      "accept_encoding": "identity",
+      "content_type": "text/plain; version=0.0.4; charset=utf-8; escaping=underscores",
+      "content_encoding": "",
+      "vary": [
+        "Accept",
+        "Accept-Encoding"
+      ]
+    },
+    {
+      "accept": "text/plain;version=1.0.0;escaping=dots",
+      "accept_encoding": "identity",
+      "content_type": "text/plain; version=0.0.4; charset=utf-8; escaping=dots",
+      "content_encoding": "",
+      "vary": [
+        "Accept",
+        "Accept-Encoding"
+      ]
+    },
+    {
+      "accept": "application/openmetrics-text;version=1.0.0;escaping=allow-utf-8;q=0.6,text/plain;version=0.0.4;q=0.5,*/*;q=0.1",
+      "accept_encoding": "gzip",
+      "content_type": "text/plain; version=0.0.4; charset=utf-8; escaping=allow-utf-8",
+      "content_encoding": "gzip",
+      "vary": [
+        "Accept",
+        "Accept-Encoding"
+      ]
+    },
+    {
+      "accept": "text/plain;q=0.5;escaping=values,text/html;escaping=dots;q=0.9",
+      "accept_encoding": "identity",
+      "content_type": "text/plain; version=0.0.4; charset=utf-8; escaping=values",
+      "content_encoding": "",
+      "vary": [
+        "Accept",
+        "Accept-Encoding"
+      ]
+    },
+    {
+      "accept": "text/plain;escaping=unknown",
+      "accept_encoding": "identity",
+      "content_type": "text/plain; version=0.0.4; charset=utf-8; escaping=underscores",
+      "content_encoding": "",
+      "vary": [
+        "Accept",
+        "Accept-Encoding"
+      ]
+    },
+    {
+      "accept": "text/*;version=0.0.4;escaping=dots, text/plain;escaping=values",
+      "accept_encoding": "identity",
+      "content_type": "text/plain; version=0.0.4; charset=utf-8; escaping=values",
+      "content_encoding": "",
+      "vary": [
+        "Accept",
+        "Accept-Encoding"
+      ]
+    },
+    {
+      "accept": "text/*;version=0.0.4;escaping=dots, text/plain;escaping=values;q=0.5",
+      "accept_encoding": "identity",
+      "content_type": "text/plain; version=0.0.4; charset=utf-8; escaping=values",
+      "content_encoding": "",
+      "vary": [
+        "Accept",
+        "Accept-Encoding"
+      ]
+    }
+  ]
+}

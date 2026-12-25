@@ -152,7 +152,7 @@ async fn accept_loop(
         match listener.accept().await {
             Ok((stream, remote_addr)) => {
                 delay = Duration::ZERO;
-                let conn = serve_connection(Arc::clone(&shared), stream, remote_addr, slot);
+                let conn = serve_connection(Arc::clone(&shared), stream, remote_addr.into(), slot);
                 shared.tasks.spawn(conn);
             }
             Err(err) if is_temporary(&err) => {
@@ -184,7 +184,7 @@ fn is_temporary(err: &io::Error) -> bool {
 async fn serve_connection(
     shared: Arc<Shared>,
     stream: Box<dyn Stream>,
-    remote_addr: String,
+    remote_addr: Arc<str>,
     slot: Slot,
 ) {
     let state = Arc::new(ConnState::default());
@@ -199,7 +199,7 @@ async fn serve_connection(
             Arc::clone(&shared),
             &state,
             req,
-            remote_addr.clone(),
+            Arc::clone(&remote_addr),
             slot.clone(),
         )
     });
@@ -223,7 +223,7 @@ fn serve_request(
     shared: Arc<Shared>,
     state: &Arc<ConnState>,
     req: http::Request<Incoming>,
-    remote_addr: String,
+    remote_addr: Arc<str>,
     slot: Slot,
 ) -> impl Future<Output = Result<Response<GuardedBody>, Aborted>> + use<> {
     let guard = RequestGuard::new(state);
@@ -269,7 +269,7 @@ async fn serve_http(
     router: &Router,
     mut rw: HttpResponseWriter,
     req: http::Request<()>,
-    remote_addr: &str,
+    remote_addr: &Arc<str>,
     disconnected: CancellationToken,
 ) {
     if req.version() == Version::HTTP_11
@@ -285,7 +285,7 @@ async fn serve_http(
         return;
     }
 
-    match Request::new(req, remote_addr.to_owned(), Context::new(disconnected)) {
+    match Request::new(req, Arc::clone(remote_addr), Context::new(disconnected)) {
         Some(req) => router.serve_http(rw, req).await,
         None => bad_request(rw, "400 Bad Request").await,
     }

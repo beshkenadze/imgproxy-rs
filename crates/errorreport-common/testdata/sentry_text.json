@@ -1,0 +1,108 @@
+{
+  "body": [
+    {
+      "dsn": "http://public@127.0.0.1:54919/7",
+      "event_id": "2cef7e0863c24964a0c45310be66d4e8",
+      "sdk": {
+        "integrations": [
+          "Environment",
+          "GlobalTags",
+          "IgnoreErrors",
+          "IgnoreTransactions",
+          "Modules"
+        ],
+        "name": "sentry.go",
+        "packages": [
+          {
+            "name": "sentry-go",
+            "version": "0.50.1"
+          }
+        ],
+        "version": "0.50.1"
+      },
+      "sent_at": "2026-12-25T08:48:52.027062+02:00",
+      "trace": {
+        "environment": "production",
+        "public_key": "public",
+        "release": "imgproxy@4.0.28",
+        "trace_id": "120a35a25776324cd3e4486bd7048290"
+      }
+    },
+    {
+      "length": 3829,
+      "type": "event"
+    },
+    {
+      "contexts": {
+        "device": {
+          "arch": "arm64",
+          "num_cpu": 10
+        },
+        "os": {
+          "name": "darwin"
+        },
+        "runtime": {
+          "go_maxprocs": 10,
+          "go_numcgocalls": 1,
+          "go_numroutines": 10,
+          "name": "go",
+          "version": "go1.27.4"
+        },
+        "trace": {
+          "span_id": "058b0462f8513722",
+          "trace_id": "120a35a25776324cd3e4486bd7048290"
+        }
+      },
+      "environment": "production",
+      "event_id": "2cef7e0863c24964a0c45310be66d4e8",
+      "exception": [
+        {
+          "stacktrace": {
+            "frames": [
+              {
+                "abs_path": "/Volumes/DATA/imgproxy-rs/crates/errorreport-common/testdata/gen/main.go",
+                "function": "main",
+                "in_app": true,
+                "lineno": 147,
+                "module": "main"
+              }
+            ]
+          },
+          "type": "*errctx.TextError",
+          "value": "boom"
+        }
+      ],
+      "level": "error",
+      "platform": "go",
+      "release": "imgproxy@4.0.28",
+      "sdk": {
+        "integrations": [
+          "Environment",
+          "GlobalTags",
+          "IgnoreErrors",
+          "IgnoreTransactions",
+          "Modules"
+        ],
+        "name": "sentry.go",
+        "packages": [
+          {
+            "name": "sentry-go",
+            "version": "0.50.1"
+          }
+        ],
+        "version": "0.50.1"
+      },
+      "server_name": "host",
+      "timestamp": "2026-12-25T08:48:52.027031+02:00"
+    }
+  ],
+  "headers": {
+    "Accept-Encoding": "gzip",
+    "Content-Length": "4316",
+    "Content-Type": "application/x-sentry-envelope",
+    "User-Agent": "sentry.go/0.50.1",
+    "X-Sentry-Auth": "Sentry sentry_version=7, sentry_client=sentry.go/0.50.1, sentry_key=public"
+  },
+  "method": "POST",
+  "uri": "/api/7/envelope/"
+}

@@ -5,28 +5,12 @@ use crate::{Env, dotenv, parsers, types};
 pub static IMGPROXY_ENV_LOCAL_FILE_PATH: types::ExistingFilePath =
     types::existing_file_path("IMGPROXY_ENV_LOCAL_FILE_PATH");
 
-/// The variables that make Go read AWS Secrets Manager, AWS Systems Manager
-/// and GCP Secret Manager. These sources are not ported.
-const UNPORTED_SOURCES: [&str; 3] = [
-    "IMGPROXY_ENV_AWS_SECRET_ID",
-    "IMGPROXY_ENV_AWS_SSM_PARAMETERS_PATH",
-    "IMGPROXY_ENV_GCP_SECRET_ID",
-];
-
-/// Completes `env` with the variables of the configured sources; they
-/// override the ones that are already set.
+/// Completes `env` with the variables of the local file; they override the ones
+/// that are already set.
 ///
-/// Unlike Go it fails when a cloud source is configured: ignoring it could
-/// start the server without the keys that the source holds.
+/// Go reads the sources in the cloud here first. They are in
+/// `imgproxy-env-cloud`, which the application calls before this function.
 pub fn load(env: &mut Env) -> Result<()> {
-    for name in UNPORTED_SOURCES {
-        if env.get(name).is_some_and(|value| !value.is_empty()) {
-            return Err(Error::text(format!(
-                "{name} is set, but cloud config sources are not ported"
-            )));
-        }
-    }
-
     load_local_file(env)
 }
 

@@ -35,7 +35,13 @@ impl Router {
         let monitoring = Arc::clone(&self.monitoring);
         route_handler(move |req_id, rw, req| {
             let h = Arc::clone(&h);
-            let (meta, span) = monitoring.start_request(req.context().meta(), req.head());
+            let (meta, span) = monitoring.start_request(
+                req.context().meta(),
+                rw,
+                req.head(),
+                &req.request_uri,
+                &req.remote_addr,
+            );
             let mut req = req.clone();
             req.set_context(req.context().with_meta(meta));
 

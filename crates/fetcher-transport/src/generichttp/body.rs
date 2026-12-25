@@ -11,7 +11,7 @@ use crate::error_chain;
 
 /// The body of an HTTP response. The context of the request limits the reading
 /// too: when it is done, the download stops and the reads fail.
-pub(super) struct HttpBody<R> {
+pub(crate) struct HttpBody<R> {
     state: State<R>,
     ctx_done: Pin<Box<dyn Future<Output = ContextError> + Send>>,
     ends_with_connection: bool,
@@ -24,7 +24,7 @@ enum State<R> {
 }
 
 impl<R> HttpBody<R> {
-    pub(super) fn new(reader: R, ctx: &Context, ends_with_connection: bool) -> Self {
+    pub(crate) fn new(reader: R, ctx: &Context, ends_with_connection: bool) -> Self {
         Self {
             state: State::Reading(Box::pin(reader)),
             ctx_done: Box::pin(ctx.clone().done()),

@@ -1,5 +1,4 @@
-//! Port of the Go `errorreport` package without its backends (Airbrake,
-//! Bugsnag, Honeybadger, Sentry).
+//! Port of the Go `errorreport` package. Its backends are crates of their own.
 
 mod config;
 mod test_reporter;
@@ -10,16 +9,46 @@ use std::sync::Arc;
 use http::Request;
 use imgproxy_base::errctx::{Error, Result};
 use imgproxy_env::Env;
+use imgproxy_errorreport_airbrake as airbrake;
+use imgproxy_errorreport_bugsnag as bugsnag;
+use imgproxy_errorreport_honeybadger as honeybadger;
+use imgproxy_errorreport_sentry as sentry;
 use imgproxy_meta::{Meta, Value};
 use imgproxy_options::Options;
 
 pub use config::Config;
+pub use imgproxy_errorreport_common::RemoteAddr;
 pub use test_reporter::{TestReport, TestReporter};
 
 /// What an error reporter must implement (the Go `reporter` interface).
 trait Backend: Send + Sync {
     fn report(&self, err: &Error, req: Option<&Arc<Request<()>>>, meta: &HashMap<String, Value>);
     fn close(&self);
+}
+
+macro_rules! impl_backend {
+    ($($backend:ident),*) => {$(
+        impl Backend for $backend::Reporter {
+            fn report(
+                &self,
+                err: &Error,
+                req: Option<&Arc<Request<()>>>,
+                meta: &HashMap<String, Value>,
+            ) {
+                $backend::Reporter::report(self, err, req, meta);
+            }
+
+            fn close(&self) {
+                $backend::Reporter::close(self);
+            }
+        }
+    )*};
+}
+
+impl_backend!(airbrake, bugsnag, honeybadger, sentry);
+
+fn boxed<B: Backend + 'static>(backend: B) -> Box<dyn Backend> {
+    Box::new(backend)
 }
 
 pub struct Reporter {
@@ -30,8 +59,15 @@ impl Reporter {
     pub fn new(config: &Config, env: &Env) -> Result<Self> {
         config.validate(env)?;
 
+        let reporters = [
+            bugsnag::Reporter::new(&config.bugsnag)?.map(boxed),
+            honeybadger::Reporter::new(&config.honeybadger)?.map(boxed),
+            sentry::Reporter::new(&config.sentry)?.map(boxed),
+            airbrake::Reporter::new(&config.airbrake)?.map(boxed),
+        ];
+
         Ok(Self {
-            reporters: Vec::new(),
+            reporters: reporters.into_iter().flatten().collect(),
         })
     }
 
@@ -45,10 +81,15 @@ impl Reporter {
         (reporter, test_reporter)
     }
 
+    /// Whether [`Reporter::report`] does anything.
+    pub fn is_enabled(&self) -> bool {
+        !self.reporters.is_empty()
+    }
+
     /// Reports an error with the request and the metadata of `ctx`. There may
     /// be no request if the error does not come from one.
     pub fn report(&self, ctx: &Meta, err: &Error) {
-        if self.reporters.is_empty() {
+        if !self.is_enabled() {
             return;
         }
 
@@ -80,6 +121,7 @@ impl Reporter {
 
 #[cfg(test)]
 mod tests {
+    use imgproxy_errorreport_common::testing::{FakeServer, Response};
     use imgproxy_meta::KEY_REQ_ID;
 
     use super::*;
@@ -194,8 +236,58 @@ mod tests {
     }
 
     #[test]
+    fn every_backend_gets_the_report() {
+        let server = FakeServer::start(|_| Response::new(200, "{}"));
+        let mut config = Config::load_from_env(&Env::from_pairs([
+            (
+                "IMGPROXY_SENTRY_DSN",
+                &*format!("{}/7", server.url.replace("http://", "http://key@")),
+            ),
+            ("IMGPROXY_HONEYBADGER_KEY", "key"),
+            ("HONEYBADGER_ENDPOINT", &server.url),
+            ("IMGPROXY_BUGSNAG_KEY", "166f5ad3590596f9aa8d601ea89af845"),
+            ("IMGPROXY_AIRBRAKE_PROJECT_ID", "42"),
+            ("IMGPROXY_AIRBRAKE_PROJECT_KEY", "key"),
+        ]))
+        .unwrap();
+        // No variable sets these.
+        config.bugsnag.endpoint = Some(format!("{}/bugsnag", server.url));
+        config.airbrake.host.clone_from(&server.url);
+        config.airbrake.remote_config_host.clone_from(&server.url);
+
+        let r = Reporter::new(&config, &Env::default()).unwrap();
+        r.report(
+            &Meta::background().new_context(Some(request())),
+            &Error::text("boom"),
+        );
+        r.close();
+
+        let mut uris = Vec::new();
+        while uris.len() < 4 {
+            let received = server.next();
+            // The other request is for the remote configuration of Airbrake.
+            if received.method == "POST" {
+                assert!(String::from_utf8_lossy(&received.body).contains("boom"));
+                uris.push(received.uri);
+            }
+        }
+        uris.sort();
+        assert_eq!(
+            uris,
+            [
+                "/api/7/envelope/",
+                "/api/v3/projects/42/notices",
+                "/bugsnag",
+                "/v1/notices"
+            ]
+        );
+    }
+
+    #[test]
     fn report_without_backends() {
-        let r = Reporter::new(&Config::default(), &Env::default()).unwrap();
+        let config = Config::load_from_env(&Env::default()).unwrap();
+        let r = Reporter::new(&config, &Env::default()).unwrap();
+        assert!(!r.is_enabled());
         r.report(&Meta::background(), &Error::text("boom"));
         r.close();
     }

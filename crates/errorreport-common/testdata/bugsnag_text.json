@@ -1,0 +1,63 @@
+{
+  "body": [
+    {
+      "apiKey": "166f5ad3590596f9aa8d601ea89af845",
+      "events": [
+        {
+          "app": {
+            "releaseStage": "production"
+          },
+          "device": {
+            "hostname": "host",
+            "osName": "darwin",
+            "runtimeVersions": {
+              "go": "go1.27.4"
+            }
+          },
+          "exceptions": [
+            {
+              "errorClass": "*errctx.TextError",
+              "message": "boom",
+              "stacktrace": [
+                {
+                  "file": "/Volumes/DATA/imgproxy-rs/crates/errorreport-common/testdata/gen/main.go",
+                  "inProject": true,
+                  "lineNumber": 159,
+                  "method": "main"
+                },
+                {
+                  "file": "runtime/proc.go",
+                  "lineNumber": 302,
+                  "method": "main"
+                }
+              ]
+            }
+          ],
+          "metaData": {},
+          "payloadVersion": "4",
+          "severity": "warning",
+          "severityReason": {
+            "type": "handledError"
+          },
+          "unhandled": false
+        }
+      ],
+      "notifier": {
+        "name": "Bugsnag Go",
+        "url": "https://github.com/bugsnag/bugsnag-go",
+        "version": "2.6.4"
+      }
+    }
+  ],
+  "headers": {
+    "Accept-Encoding": "gzip",
+    "Bugsnag-Api-Key": "166f5ad3590596f9aa8d601ea89af845",
+    "Bugsnag-Payload-Version": "4",
+    "Bugsnag-Sent-At": "2026-12-25T06:48:52Z",
+    "Content-Length": "675",
+    "Content-Type": "application/json",
+    "User-Agent": "Go-http-client/1.1"
+  },
+  "method": "POST",
+  "uri": "/notify"
+}

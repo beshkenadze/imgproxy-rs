@@ -1,0 +1,87 @@
+# HELP U__img_2d_proxy__errors__total A counter of the occurred errors separated by type.
+# TYPE U__img_2d_proxy__errors__total counter
+U__img_2d_proxy__errors__total{type="a \"b\"\\\n"} 1
+U__img_2d_proxy__errors__total{type="timeout"} 1
+# HELP U__img_2d_proxy__images__in__progress A gauge of the number of images currently being in progress.
+# TYPE U__img_2d_proxy__images__in__progress gauge
+U__img_2d_proxy__images__in__progress 1
+# HELP U__img_2d_proxy__request__duration__seconds A histogram of the response latency.
+# TYPE U__img_2d_proxy__request__duration__seconds histogram
+U__img_2d_proxy__request__duration__seconds_bucket{le="0.005"} 5
+U__img_2d_proxy__request__duration__seconds_bucket{le="0.01"} 5
+U__img_2d_proxy__request__duration__seconds_bucket{le="0.025"} 5
+U__img_2d_proxy__request__duration__seconds_bucket{le="0.05"} 5
+U__img_2d_proxy__request__duration__seconds_bucket{le="0.1"} 5
+U__img_2d_proxy__request__duration__seconds_bucket{le="0.25"} 5
+U__img_2d_proxy__request__duration__seconds_bucket{le="0.5"} 5
+U__img_2d_proxy__request__duration__seconds_bucket{le="1"} 5
+U__img_2d_proxy__request__duration__seconds_bucket{le="2.5"} 5
+U__img_2d_proxy__request__duration__seconds_bucket{le="5"} 5
+U__img_2d_proxy__request__duration__seconds_bucket{le="10"} 5
+U__img_2d_proxy__request__duration__seconds_bucket{le="+Inf"} 5
+U__img_2d_proxy__request__duration__seconds_sum X
+U__img_2d_proxy__request__duration__seconds_count 5
+# HELP U__img_2d_proxy__request__span__duration__seconds A histogram of the request spans duration separated by span name.
+# TYPE U__img_2d_proxy__request__span__duration__seconds histogram
+U__img_2d_proxy__request__span__duration__seconds_bucket{span="downloading_image",le="0.005"} 1
+U__img_2d_proxy__request__span__duration__seconds_bucket{span="downloading_image",le="0.01"} 1
+U__img_2d_proxy__request__span__duration__seconds_bucket{span="downloading_image",le="0.025"} 1
+U__img_2d_proxy__request__span__duration__seconds_bucket{span="downloading_image",le="0.05"} 1
+U__img_2d_proxy__request__span__duration__seconds_bucket{span="downloading_image",le="0.1"} 1
+U__img_2d_proxy__request__span__duration__seconds_bucket{span="downloading_image",le="0.25"} 1
+U__img_2d_proxy__request__span__duration__seconds_bucket{span="downloading_image",le="0.5"} 1
+U__img_2d_proxy__request__span__duration__seconds_bucket{span="downloading_image",le="1"} 1
+U__img_2d_proxy__request__span__duration__seconds_bucket{span="downloading_image",le="2.5"} 1
+U__img_2d_proxy__request__span__duration__seconds_bucket{span="downloading_image",le="5"} 1
+U__img_2d_proxy__request__span__duration__seconds_bucket{span="downloading_image",le="10"} 1
+U__img_2d_proxy__request__span__duration__seconds_bucket{span="downloading_image",le="+Inf"} 1
+U__img_2d_proxy__request__span__duration__seconds_sum{span="downloading_image"} X
+U__img_2d_proxy__request__span__duration__seconds_count{span="downloading_image"} 1
+U__img_2d_proxy__request__span__duration__seconds_bucket{span="queue",le="0.005"} 2
+U__img_2d_proxy__request__span__duration__seconds_bucket{span="queue",le="0.01"} 2
+U__img_2d_proxy__request__span__duration__seconds_bucket{span="queue",le="0.025"} 2
+U__img_2d_proxy__request__span__duration__seconds_bucket{span="queue",le="0.05"} 2
+U__img_2d_proxy__request__span__duration__seconds_bucket{span="queue",le="0.1"} 2
+U__img_2d_proxy__request__span__duration__seconds_bucket{span="queue",le="0.25"} 2
+U__img_2d_proxy__request__span__duration__seconds_bucket{span="queue",le="0.5"} 2
+U__img_2d_proxy__request__span__duration__seconds_bucket{span="queue",le="1"} 2
+U__img_2d_proxy__request__span__duration__seconds_bucket{span="queue",le="2.5"} 2
+U__img_2d_proxy__request__span__duration__seconds_bucket{span="queue",le="5"} 2
+U__img_2d_proxy__request__span__duration__seconds_bucket{span="queue",le="10"} 2
+U__img_2d_proxy__request__span__duration__seconds_bucket{span="queue",le="+Inf"} 2
+U__img_2d_proxy__request__span__duration__seconds_sum{span="queue"} X
+U__img_2d_proxy__request__span__duration__seconds_count{span="queue"} 2
+# HELP U__img_2d_proxy__requests__in__progress A gauge of the number of requests currently being in progress.
+# TYPE U__img_2d_proxy__requests__in__progress gauge
+U__img_2d_proxy__requests__in__progress 1
+# HELP U__img_2d_proxy__requests__total A counter of the total number of HTTP requests imgproxy processed.
+# TYPE U__img_2d_proxy__requests__total counter
+U__img_2d_proxy__requests__total 5
+# HELP U__img_2d_proxy__status__codes__total A counter of the response status codes.
+# TYPE U__img_2d_proxy__status__codes__total counter
+U__img_2d_proxy__status__codes__total{status="200"} 2
+U__img_2d_proxy__status__codes__total{status="304"} 1
+U__img_2d_proxy__status__codes__total{status="404"} 1
+# HELP U__img_2d_proxy__vips__allocs A gauge of the number of active vips allocations.
+# TYPE U__img_2d_proxy__vips__allocs gauge
+U__img_2d_proxy__vips__allocs X
+# HELP U__img_2d_proxy__vips__max__memory__bytes A gauge of the max vips tracked memory usage in bytes.
+# TYPE U__img_2d_proxy__vips__max__memory__bytes gauge
+U__img_2d_proxy__vips__max__memory__bytes X
+# HELP U__img_2d_proxy__vips__memory__bytes A gauge of the vips tracked memory usage in bytes.
+# TYPE U__img_2d_proxy__vips__memory__bytes gauge
+U__img_2d_proxy__vips__memory__bytes X
+# HELP U__img_2d_proxy__workers A gauge of the number of running workers.
+# TYPE U__img_2d_proxy__workers gauge
+U__img_2d_proxy__workers 4
+# HELP U__img_2d_proxy__workers__utilization A gauge of the workers utilization in percents.
+# TYPE U__img_2d_proxy__workers__utilization gauge
+U__img_2d_proxy__workers__utilization 25
+# HELP promhttp_metric_handler_requests_in_flight Current number of scrapes being served.
+# TYPE promhttp_metric_handler_requests_in_flight gauge
+promhttp_metric_handler_requests_in_flight 1
+# HELP promhttp_metric_handler_requests_total Total number of scrapes by HTTP status code.
+# TYPE promhttp_metric_handler_requests_total counter
+promhttp_metric_handler_requests_total{code="200"} 3
+promhttp_metric_handler_requests_total{code="500"} 0
+promhttp_metric_handler_requests_total{code="503"} 0

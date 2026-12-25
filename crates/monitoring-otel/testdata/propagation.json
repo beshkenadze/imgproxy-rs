@@ -1,0 +1,351 @@
+[
+  {
+    "propagators": "tracecontext,baggage",
+    "in": {
+      "baggage": "k=v%20w",
+      "traceparent": "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01",
+      "tracestate": "a=b,c=d"
+    },
+    "out": {
+      "baggage": "k=v%20w",
+      "traceparent": "00-0af7651916cd43dd8448eb211c80319c-<16>-01",
+      "tracestate": "a=b,c=d"
+    }
+  },
+  {
+    "propagators": "tracecontext,baggage",
+    "in": {
+      "traceparent": "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-00"
+    },
+    "out": {
+      "traceparent": "00-0af7651916cd43dd8448eb211c80319c-<16>-00"
+    }
+  },
+  {
+    "propagators": "tracecontext",
+    "in": {},
+    "out": {
+      "traceparent": "00-<32>-<16>-01"
+    }
+  },
+  {
+    "propagators": "b3",
+    "in": {
+      "b3": "0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-1"
+    },
+    "out": {
+      "b3": "0af7651916cd43dd8448eb211c80319c-<16>-1"
+    }
+  },
+  {
+    "propagators": "b3",
+    "in": {
+      "b3": "0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-d"
+    },
+    "out": {
+      "b3": "0af7651916cd43dd8448eb211c80319c-<16>-d"
+    }
+  },
+  {
+    "propagators": "b3",
+    "in": {
+      "x-b3-sampled": "0",
+      "x-b3-spanid": "b7ad6b7169203331",
+      "x-b3-traceid": "0af7651916cd43dd8448eb211c80319c"
+    },
+    "out": {
+      "b3": "0af7651916cd43dd8448eb211c80319c-<16>-0"
+    }
+  },
+  {
+    "propagators": "b3multi",
+    "in": {
+      "x-b3-sampled": "1",
+      "x-b3-spanid": "b7ad6b7169203331",
+      "x-b3-traceid": "0af7651916cd43dd8448eb211c80319c"
+    },
+    "out": {
+      "x-b3-sampled": "1",
+      "x-b3-spanid": "<16>",
+      "x-b3-traceid": "0af7651916cd43dd8448eb211c80319c"
+    }
+  },
+  {
+    "propagators": "b3multi",
+    "in": {
+      "b3": "0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-0"
+    },
+    "out": {
+      "x-b3-sampled": "0",
+      "x-b3-spanid": "<16>",
+      "x-b3-traceid": "0af7651916cd43dd8448eb211c80319c"
+    }
+  },
+  {
+    "propagators": "b3multi",
+    "in": {
+      "x-b3-flags": "1",
+      "x-b3-spanid": "b7ad6b7169203331",
+      "x-b3-traceid": "8448eb211c80319c"
+    },
+    "out": {
+      "x-b3-flags": "1",
+      "x-b3-spanid": "<16>",
+      "x-b3-traceid": "00000000000000008448eb211c80319c"
+    }
+  },
+  {
+    "propagators": "b3multi",
+    "in": {
+      "x-b3-spanid": "b7ad6b7169203331",
+      "x-b3-traceid": "0af7651916cd43dd8448eb211c80319c"
+    },
+    "out": {
+      "x-b3-spanid": "<16>",
+      "x-b3-traceid": "0af7651916cd43dd8448eb211c80319c"
+    }
+  },
+  {
+    "propagators": "b3",
+    "in": {
+      "b3": "8448eb211c80319c-b7ad6b7169203331"
+    },
+    "out": {
+      "b3": "00000000000000008448eb211c80319c-<16>"
+    }
+  },
+  {
+    "propagators": "b3",
+    "in": {
+      "b3": "0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-1-b7ad6b7169203331"
+    },
+    "out": {
+      "b3": "0af7651916cd43dd8448eb211c80319c-<16>-1"
+    }
+  },
+  {
+    "propagators": "b3",
+    "in": {
+      "b3": "0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-b7ad6b7169203331"
+    },
+    "out": {
+      "b3": "<32>-<16>-1"
+    }
+  },
+  {
+    "propagators": "b3",
+    "in": {
+      "b3": "0"
+    },
+    "out": {
+      "b3": "<32>-<16>-1"
+    }
+  },
+  {
+    "propagators": "b3",
+    "in": {
+      "b3": "d"
+    },
+    "out": {
+      "b3": "<32>-<16>-d"
+    }
+  },
+  {
+    "propagators": "b3",
+    "in": {
+      "b3": "bad",
+      "x-b3-parentspanid": "x",
+      "x-b3-sampled": "true",
+      "x-b3-spanid": "b7ad6b7169203331",
+      "x-b3-traceid": "0af7651916cd43dd8448eb211c80319c"
+    },
+    "out": {
+      "b3": "<32>-<16>-1"
+    }
+  },
+  {
+    "propagators": "jaeger",
+    "in": {
+      "uber-trace-id": "0af7651916cd43dd8448eb211c80319c:b7ad6b7169203331:0:1"
+    },
+    "out": {
+      "uber-trace-id": "0af7651916cd43dd8448eb211c80319c:<16>:0:1"
+    }
+  },
+  {
+    "propagators": "jaeger",
+    "in": {
+      "uber-trace-id": "8448eb211c80319c:69203331:0:3"
+    },
+    "out": {
+      "uber-trace-id": "00000000000000008448eb211c80319c:<16>:0:3"
+    }
+  },
+  {
+    "propagators": "jaeger",
+    "in": {
+      "uber-trace-id": "0af7651916cd43dd8448eb211c80319c:b7ad6b7169203331:0:0"
+    },
+    "out": {
+      "uber-trace-id": "0af7651916cd43dd8448eb211c80319c:<16>:0:0"
+    }
+  },
+  {
+    "propagators": "jaeger",
+    "in": {
+      "uber-trace-id": "x"
+    },
+    "out": {
+      "uber-trace-id": "<32>:<16>:0:1"
+    }
+  },
+  {
+    "propagators": "xray",
+    "in": {
+      "x-amzn-trace-id": "Root=1-0af76519-16cd43dd8448eb211c80319c;Parent=b7ad6b7169203331;Sampled=1"
+    },
+    "out": {
+      "x-amzn-trace-id": "Root=1-0af76519-16cd43dd8448eb211c80319c;Parent=<16>;Sampled=1"
+    }
+  },
+  {
+    "propagators": "xray",
+    "in": {
+      "x-amzn-trace-id": "Root=1-0af76519-16cd43dd8448eb211c80319c;Parent=b7ad6b7169203331;Sampled=0"
+    },
+    "out": {
+      "x-amzn-trace-id": "Root=1-0af76519-16cd43dd8448eb211c80319c;Parent=<16>;Sampled=0"
+    }
+  },
+  {
+    "propagators": "ottrace",
+    "in": {
+      "ot-baggage-k": "v",
+      "ot-tracer-sampled": "true",
+      "ot-tracer-spanid": "b7ad6b7169203331",
+      "ot-tracer-traceid": "8448eb211c80319c"
+    },
+    "out": {
+      "ot-baggage-k": "v",
+      "ot-tracer-sampled": "true",
+      "ot-tracer-spanid": "<16>",
+      "ot-tracer-traceid": "8448eb211c80319c"
+    }
+  },
+  {
+    "propagators": "ottrace",
+    "in": {
+      "ot-tracer-sampled": "0",
+      "ot-tracer-spanid": "b7ad6b7169203331",
+      "ot-tracer-traceid": "0af7651916cd43dd8448eb211c80319c"
+    },
+    "out": {
+      "ot-tracer-sampled": "false",
+      "ot-tracer-spanid": "<16>",
+      "ot-tracer-traceid": "8448eb211c80319c"
+    }
+  },
+  {
+    "propagators": "tracecontext,b3,jaeger",
+    "in": {
+      "traceparent": "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01"
+    },
+    "out": {
+      "b3": "0af7651916cd43dd8448eb211c80319c-<16>-1",
+      "traceparent": "00-0af7651916cd43dd8448eb211c80319c-<16>-01",
+      "uber-trace-id": "0af7651916cd43dd8448eb211c80319c:<16>:0:1"
+    }
+  },
+  {
+    "propagators": "tracecontext,none",
+    "in": {
+      "traceparent": "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01"
+    },
+    "out": {}
+  },
+  {
+    "propagators": "tracecontext,baggage",
+    "in": {
+      "baggage": "a=1\nb=2",
+      "traceparent": "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01",
+      "tracestate": "a=b\nc=d"
+    },
+    "out": {
+      "baggage": "a=1,b=2",
+      "traceparent": "00-0af7651916cd43dd8448eb211c80319c-<16>-01",
+      "tracestate": "a=b,c=d"
+    }
+  },
+  {
+    "propagators": "tracecontext",
+    "in": {
+      "traceparent": "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-03"
+    },
+    "out": {
+      "traceparent": "00-0af7651916cd43dd8448eb211c80319c-<16>-03"
+    }
+  },
+  {
+    "propagators": "tracecontext",
+    "in": {
+      "traceparent": "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-02"
+    },
+    "out": {
+      "traceparent": "00-0af7651916cd43dd8448eb211c80319c-<16>-02"
+    }
+  },
+  {
+    "propagators": "tracecontext",
+    "in": {
+      "traceparent": "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-04"
+    },
+    "out": {
+      "traceparent": "00-<32>-<16>-01"
+    }
+  },
+  {
+    "propagators": "tracecontext",
+    "in": {
+      "traceparent": "00-1-2-00"
+    },
+    "out": {
+      "traceparent": "00-<32>-<16>-01"
+    }
+  },
+  {
+    "propagators": "tracecontext",
+    "in": {
+      "traceparent": "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-00-"
+    },
+    "out": {
+      "traceparent": "00-0af7651916cd43dd8448eb211c80319c-<16>-00"
+    }
+  },
+  {
+    "propagators": "tracecontext",
+    "in": {
+      "traceparent": "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-00-x"
+    },
+    "out": {
+      "traceparent": "00-<32>-<16>-01"
+    }
+  },
+  {
+    "propagators": "tracecontext",
+    "in": {
+      "traceparent": "01-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-07-x"
+    },
+    "out": {
+      "traceparent": "00-0af7651916cd43dd8448eb211c80319c-<16>-03"
+    }
+  },
+  {
+    "propagators": "tracecontext",
+    "in": {
+      "traceparent": "ff-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-00"
+    },
+    "out": {
+      "traceparent": "00-<32>-<16>-01"
+    }
+  }
+]

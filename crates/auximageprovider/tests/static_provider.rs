@@ -47,7 +47,7 @@ async fn start_server() -> String {
 async fn provider(base64_data: &str, path: &str, url: &str) -> Result<Option<StaticProvider>> {
     let mut config = Config::default();
     config.transport.http.allow_loopback_source_addresses = true;
-    let idf = Factory::new(Fetcher::new(config).unwrap(), None);
+    let idf = Factory::new(Fetcher::new(config, &Env::default()).await.unwrap(), None);
 
     let config = StaticConfig {
         base64_data: base64_data.to_owned(),

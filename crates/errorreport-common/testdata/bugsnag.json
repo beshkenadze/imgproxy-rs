@@ -1,0 +1,116 @@
+{
+  "body": [
+    {
+      "apiKey": "166f5ad3590596f9aa8d601ea89af845",
+      "events": [
+        {
+          "app": {
+            "releaseStage": "production"
+          },
+          "context": "/unsafe/rs:fit/plain/a b.jpg",
+          "device": {
+            "hostname": "host",
+            "osName": "darwin",
+            "runtimeVersions": {
+              "go": "go1.27.4"
+            }
+          },
+          "exceptions": [
+            {
+              "errorClass": "*fmt.wrapError",
+              "message": "prefix: outer: inner",
+              "stacktrace": [
+                {
+                  "file": "/Volumes/DATA/imgproxy-rs/crates/errorreport-common/testdata/gen/main.go",
+                  "inProject": true,
+                  "lineNumber": 136,
+                  "method": "main"
+                },
+                {
+                  "file": "runtime/proc.go",
+                  "lineNumber": 302,
+                  "method": "main"
+                }
+              ]
+            },
+            {
+              "errorClass": "*fmt.wrapError",
+              "message": "outer: inner",
+              "stacktrace": []
+            },
+            {
+              "errorClass": "*errors.errorString",
+              "message": "inner",
+              "stacktrace": []
+            }
+          ],
+          "metaData": {
+            "Processing Context": {
+              "Options": {
+                "crop": {
+                  "gravity": "ce"
+                },
+                "password": "[FILTERED]",
+                "width": 10
+              },
+              "Request ID": "req-1"
+            },
+            "request": {
+              "params": {
+                "a": [
+                  "1"
+                ],
+                "b": [
+                  "2"
+                ],
+                "token": [
+                  "secret"
+                ]
+              }
+            }
+          },
+          "payloadVersion": "4",
+          "request": {
+            "clientIp": "192.0.2.1:1234",
+            "headers": {
+              "Accept": "image/webp,image/avif",
+              "Authorization": "[FILTERED]",
+              "Cookie": "[FILTERED]",
+              "Referer": "https://example.com/page",
+              "User-Agent": "test-agent",
+              "X-Forwarded-For": "10.0.0.1, 10.0.0.2",
+              "X-Request-Id": "req-1"
+            },
+            "httpMethod": "GET",
+            "referer": "https://example.com/page",
+            "url": "http://img.example.com/unsafe/rs:fit/plain/a%20b.jpg?token=secret\u0026b=2\u0026a=1"
+          },
+          "severity": "warning",
+          "severityReason": {
+            "type": "handledError"
+          },
+          "unhandled": false,
+          "user": {
+            "id": "192.0.2.1"
+          }
+        }
+      ],
+      "notifier": {
+        "name": "Bugsnag Go",
+        "url": "https://github.com/bugsnag/bugsnag-go",
+        "version": "2.6.4"
+      }
+    }
+  ],
+  "headers": {
+    "Accept-Encoding": "gzip",
+    "Bugsnag-Api-Key": "166f5ad3590596f9aa8d601ea89af845",
+    "Bugsnag-Payload-Version": "4",
+    "Bugsnag-Sent-At": "2026-12-25T06:48:52Z",
+    "Content-Length": "1484",
+    "Content-Type": "application/json",
+    "User-Agent": "Go-http-client/1.1"
+  },
+  "method": "POST",
+  "uri": "/notify"
+}
