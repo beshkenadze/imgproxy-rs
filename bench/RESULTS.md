@@ -13,8 +13,8 @@ Environment: Apple M1 Max (8P+2E), 32 GB, macOS 27.2, Homebrew libvips 8.19.0, k
 
 Go: imgproxy 4.0.28, commit 5fea4fb, Go 1.27.4 (sha256 e26fd3679a4c79b2). Rust: this repository, release
 build with thin LTO (sha256 bdf73075f8910b15). The two binaries answer all 825 requests of
-`bench/diff-all.sh` with the same bytes, the 12 benchmark URLs among them. Three alternating rounds per
-mode, the Rust binary first in each round. The load average was 6 to 7 before the first run; the runs with
+`bench/diff-all.sh` with the same bytes, the 12 benchmark URLs among them. Each mode has three alternating
+rounds, with the Rust binary first in each round. The load average was 6 to 7 before the first run. The runs with
 20 clients raise it themselves.
 
 | | Go, 1 client | Rust, 1 client | Go, 20 clients | Rust, 20 clients |
@@ -32,7 +32,7 @@ Reading:
 - Throughput and CPU time are the same: the differences are smaller than the spread between runs. The time
   goes to the same libvips calls in both.
 - With one client the port needs less memory, 85 MB against 137 MB, in both comparisons. With 20 clients
-  this build peaked at 394 to 399 MB against 497 to 521 MB; the build before the read buffer (next section)
+  this build peaked at 394 to 399 MB against 497 to 521 MB. The build before the read buffer (next section)
   peaked at 470 to 564 MB, so take the 20-client figure as measured for this build only.
 - Median latency per image group (tables below): within 7 % with one client and within 11 % with 20
   clients, in both directions. Two exceptions with one client: `gif_anim`, 22.0 ms against 25.8 ms in
@@ -169,12 +169,12 @@ more often and served 15 to 20 % fewer requests per second with 20 clients. The 
 read 4 KiB at a time (`imgproxy_asyncbuffer::CHUNK_SIZE`, as in Go), and each read of a `tokio::fs::File`
 is a round trip to the blocking thread pool, about 410 round trips per request for these sources. Go reads
 the file with plain `read` calls. The fix is a 64 KiB `BufReader` around the file in
-`crates/storage-fs/src/reader.rs`; it removed the whole difference (the tables above).
+`crates/storage-fs/src/reader.rs`. It removed the whole difference (the tables above).
 
 ## First baseline of the Go original (24 Dec, machine under heavy load)
 
-Taken before the port existed, while other workloads kept the load average between 300 and 550.
-Kept for the record; the comparison above supersedes it.
+This run is from the time before the port existed, while other workloads kept the load average between 300 and 550.
+It stays for the record. The comparison above replaces it.
 
 ### go-c20
 
