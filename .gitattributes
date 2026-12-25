@@ -1,0 +1,2 @@
+# Tests compare fixtures byte for byte, so git must never change line endings.
+* -text

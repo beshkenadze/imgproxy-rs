@@ -25,7 +25,9 @@ mod tests {
 
     #[test]
     fn os_errors_read_as_in_go() {
-        let refused = io::Error::from_raw_os_error(61);
+        // ECONNREFUSED
+        let code = if cfg!(target_os = "linux") { 111 } else { 61 };
+        let refused = io::Error::from_raw_os_error(code);
         assert_eq!(errno_text(&refused), "connection refused");
         assert_eq!(
             syscall_error("connect", refused).to_string(),
