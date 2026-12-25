@@ -600,6 +600,23 @@ async fn partial_content_from_a_real_source() {
 }
 
 #[tokio::test]
+async fn known_length_across_multiple_stream_buffers() {
+    let data: Vec<u8> = (0..=250).cycle().take(2 * 65536 + 37).collect();
+    let mut response =
+        format!("HTTP/1.1 200 OK\r\nContent-Length: {}\r\n\r\n", data.len()).into_bytes();
+    response.extend_from_slice(&data);
+    let (url, _source) = tcp_origin(response, true).await;
+    let res = TestCase::new().execute(&url, &[], Options::new()).await;
+
+    assert_eq!(res.status(), 200);
+    assert_eq!(
+        header(&res, httpheaders::CONTENT_LENGTH),
+        data.len().to_string()
+    );
+    assert_eq!(res.body().as_ref(), data);
+}
+
+#[tokio::test]
 async fn unknown_length_has_no_content_length() {
     let mut response = b"HTTP/1.1 200 OK\r\nConnection: close\r\n\r\n".to_vec();
     response.extend([7; 5000]);

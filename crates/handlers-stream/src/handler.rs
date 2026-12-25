@@ -17,6 +17,7 @@ use tokio::io::AsyncReadExt;
 use crate::{Config, options_log_value};
 
 const STREAM_BUFFER_SIZE: usize = 4096;
+const MAX_STREAM_BUFFER_SIZE: usize = 64 * 1024;
 
 const ERR_CATEGORY_STREAMING: &str = "streaming";
 
@@ -93,14 +94,15 @@ impl Handler {
 
         rw.set_origin_headers(res.headers().clone());
         rw.passthrough(&self.config.passthrough_response_headers);
-        rw.set_content_length(content_length(&res));
+        let length = content_length(&res);
+        rw.set_content_length(length);
         rw.set_canonical(image_url);
         rw.set_expires(o.get_time(keys::EXPIRES));
         self.set_content_disposition(image_url, &res, o, rw);
 
         rw.write_header(status);
 
-        let copied = copy_body(res.body_mut(), rw).await;
+        let copied = copy_body(res.body_mut(), length, rw).await;
 
         log_response(
             req_id,
@@ -150,14 +152,27 @@ impl Handler {
 /// reason is not logged.
 struct CopyFailed;
 
-async fn copy_body(body: &mut Body, rw: &mut ResponseWriter) -> Result<(), CopyFailed> {
+async fn copy_body(
+    body: &mut Body,
+    length: i64,
+    rw: &mut ResponseWriter,
+) -> Result<(), CopyFailed> {
     let mut buf = BytesMut::new();
+    let mut remaining = length.max(0) as u64;
 
     loop {
-        buf.reserve(STREAM_BUFFER_SIZE);
-        if body.read_buf(&mut buf).await.map_err(|_| CopyFailed)? == 0 {
+        // Each write crosses a bounded channel. Let a ready source supply
+        // several 4 KiB blocks at once, without waiting to fill the buffer.
+        if buf.capacity() < STREAM_BUFFER_SIZE {
+            buf.reserve(
+                remaining.clamp(STREAM_BUFFER_SIZE as u64, MAX_STREAM_BUFFER_SIZE as u64) as usize,
+            );
+        }
+        let n = body.read_buf(&mut buf).await.map_err(|_| CopyFailed)?;
+        if n == 0 {
             return Ok(());
         }
+        remaining = remaining.saturating_sub(n as u64);
 
         match rw.write(buf.split()).await {
             Ok(()) => {}

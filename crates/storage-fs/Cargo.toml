@@ -16,7 +16,7 @@ imgproxy-httprange.workspace = true
 imgproxy-storage.workspace = true
 jiff = "1.1.1"
 sha2 = "0.11.3"
-tokio = { version = "1.55.0", features = ["fs", "io-util"] }
+tokio = { version = "1.55.0", features = ["fs", "io-util", "rt"] }
 tracing = "0.1.45"
 
 [dev-dependencies]

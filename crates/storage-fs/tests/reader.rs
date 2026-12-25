@@ -80,6 +80,20 @@ async fn full_object() {
 }
 
 #[tokio::test]
+async fn large_file_and_range_cross_buffer_boundaries() {
+    let s = Suite::new();
+    let data: Vec<u8> = (0..=250).cycle().take(600_000).collect();
+    fs::write(s.dir.path().join(KEY), &data).unwrap();
+    let full = s.get(KEY, None).await;
+    assert_eq!(read(full).await, data);
+
+    let range = s.get(KEY, Some((RANGE, "bytes=17-550000"))).await;
+    assert_eq!(range.status, 206);
+    assert_eq!(range.content_length(), 550_000 - 17 + 1);
+    assert_eq!(read(range).await, data[17..=550_000]);
+}
+
+#[tokio::test]
 async fn if_none_match_returns_304() {
     Suite::new()
         .check_conditional_header(IF_NONE_MATCH, ETAG)
