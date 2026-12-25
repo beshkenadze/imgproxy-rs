@@ -1,21 +1,33 @@
 # Benchmark results
 
-Method: `bench/run.sh <binary> <label>` starts the binary on `127.0.0.1`, warms it up with 300 requests and
-measures it with the upstream `k6/index.js` over `bench/urls.json` (12 URL groups, sources read from the
-local filesystem, so no network is involved). `bench/compare.sh` runs two binaries in alternating runs, each
-run on a fresh process, so that the load of the machine falls on both alike. `c20` is 20 concurrent clients
-and 3000 requests per run, `c1` is one client and 400 requests per run. Both binaries get the same
-environment (`bench/server-env.sh`) and the same defaults: 20 workers, libvips concurrency 1.
+## Method
 
-Environment: Apple M1 Max (8P+2E), 32 GB, macOS 27.2, Homebrew libvips 8.19.0, k6 2.4.0.
+The script `bench/run.sh <binary> <label>` starts the binary on `127.0.0.1`.
+Then it sends 300 requests that are not part of the measurement.
+Then it measures the binary with the `k6/index.js` of imgproxy and the URLs of `bench/urls.json`.
+This file has 12 URL groups.
+The server reads each source from the local filesystem.
+Thus the benchmark does not use the network.
 
-## Go original against the Rust port (25 Dec 2026, final build)
+The script `bench/compare.sh` runs two binaries in alternating runs.
+Each run uses a new process.
+The purpose is to give the load of the machine the same effect on the two binaries.
+`c20` is 20 concurrent clients and 3000 requests per run.
+`c1` is one client and 400 requests per run.
+The two binaries get the same environment (`bench/server-env.sh`) and the same defaults: 20 workers and libvips concurrency 1.
 
-Go: imgproxy 4.0.28, commit 5fea4fb, Go 1.27.4 (sha256 e26fd3679a4c79b2). Rust: this repository, release
-build with thin LTO (sha256 bdf73075f8910b15). The two binaries answer all 825 requests of
-`bench/diff-all.sh` with the same bytes, the 12 benchmark URLs among them. Each mode has three alternating
-rounds, with the Rust binary first in each round. The load average was 6 to 7 before the first run. The runs with
-20 clients raise it themselves.
+The environment was an Apple M1 Max (8P+2E) with 32 GB, macOS 27.2, Homebrew libvips 8.19.0 and k6 2.4.0.
+
+## The Go binary against the Rust binary (25 Dec 2026, final build)
+
+The Go binary is imgproxy 4.0.28, commit 5fea4fb, built with Go 1.27.4 (sha256 e26fd3679a4c79b2).
+The Rust binary is a release build of this repository with thin LTO (sha256 bdf73075f8910b15).
+The two binaries answer all 825 requests of `bench/diff-all.sh` with the same bytes.
+The 12 benchmark URLs are among these requests.
+
+Each mode has three alternating rounds, and the Rust binary is first in each round.
+The load average was 6 to 7 before the first run.
+The runs with 20 clients increase the load average.
 
 | | Go, 1 client | Rust, 1 client | Go, 20 clients | Rust, 20 clients |
 |---|---:|---:|---:|---:|
@@ -26,26 +38,37 @@ rounds, with the Rust binary first in each round. The load average was 6 to 7 be
 | involuntary context switches per run | 0.33 to 0.36 M | 0.29 to 0.33 M | 1.25 to 1.32 M | 1.34 to 1.68 M |
 | peak RSS per run | 135, 137, 136 MB | 85, 85, 83 MB | 497, 521, 499 MB | 394, 399, 394 MB |
 
-Reading:
+The results show these points:
 
-- Scope: every source of this benchmark is a local file. Sources fetched over HTTP were not benchmarked.
-- Throughput and CPU time are the same: the differences are smaller than the spread between runs. The time
-  goes to the same libvips calls in both.
-- With one client the port needs less memory, 85 MB against 137 MB, in both comparisons. With 20 clients
-  this build peaked at 394 to 399 MB against 497 to 521 MB. The build before the read buffer (next section)
-  peaked at 470 to 564 MB, so take the 20-client figure as measured for this build only.
-- Median latency per image group (tables below): within 7 % with one client and within 11 % with 20
-  clients, in both directions. Two exceptions with one client: `gif_anim`, 22.0 ms against 25.8 ms in
-  favour of the port (the p95 is equal), and `raw` below.
-- The p95 with 20 clients moves by 20 to 40 % from run to run for the short groups, and the ranges of the
-  two binaries overlap. Per run, Go then Rust: `webp_blur_to_jpg` 214/168/180 against 174/242/211 ms,
-  `gif_anim` 168/148/174 against 210/188/149 ms, `svg_to_png` 112/83/81 against 83/96/92 ms.
-- `raw` (a 64 KB file streamed through without processing) is slower in the port: 0.5 ms against 0.3 ms
-  with one client, 1.1 ms against 0.5 ms with 20. Every `tokio::fs` operation (open, stat, read, seek) is
-  a round trip to the blocking thread pool, and Go makes plain system calls.
-- On byte equality: this run of `bench/diff-all.sh` gave 825 identical answers of 825. Earlier runs had up
-  to 3 TIFF answers with different bytes and the same pixels. That is not a difference of the port: two
-  runs of the Go binary against itself differ in the same way.
+- **Scope.** Each source of this benchmark is a local file.
+  This benchmark did not measure sources that the server fetches over HTTP.
+- **Throughput and CPU time.** They are the same for the two binaries.
+  The differences are smaller than the spread between runs.
+  The two binaries use the time in the same libvips calls.
+- **Memory.** With one client, the Rust binary uses less memory in the two comparisons: 85 MB against 137 MB.
+  With 20 clients, the peak of this build was 394 to 399 MB against 497 to 521 MB.
+  The peak of the build before the read buffer (see the next section) was 470 to 564 MB.
+  Thus the figure for 20 clients applies to this build only.
+- **Median latency for each image group (see the tables below).**
+  The difference is not more than 7 % with one client and not more than 11 % with 20 clients.
+  The difference occurs in the two directions.
+  There are two exceptions with one client.
+  The first exception is `gif_anim`: 22.0 ms for the Rust binary against 25.8 ms, with an equal p95.
+  The second exception is `raw` (see below).
+- **The p95 with 20 clients.** For the short groups, it changes by 20 to 40 % between runs.
+  The ranges of the two binaries overlap.
+  These are the values for each run, with the Go binary first:
+  - `webp_blur_to_jpg`: 214/168/180 against 174/242/211 ms
+  - `gif_anim`: 168/148/174 against 210/188/149 ms
+  - `svg_to_png`: 112/83/81 against 83/96/92 ms
+- **The group `raw`.** The server streams a 64 KB file to the client and does not process it.
+  The Rust binary is slower: 0.5 ms against 0.3 ms with one client, and 1.1 ms against 0.5 ms with 20 clients.
+  Each `tokio::fs` operation (open, stat, read, seek) is a round trip to the blocking thread pool.
+  Go makes plain system calls.
+- **Byte equality.** This run of `bench/diff-all.sh` gave 825 identical answers of 825.
+  Earlier runs had a maximum of 3 TIFF answers with different bytes and the same pixels.
+  The port does not cause this difference.
+  Two runs of the Go binary against itself differ in the same way.
 
 ### cmp2-rs-c1
 
@@ -153,8 +176,9 @@ Reading:
 
 ## The first comparison, before the read buffer of the file source
 
-The first build of the port (sha256 469818149db44a1f) was measured the same way, Go first in each round.
-Raw data: `results/cmp-*`, summaries: `results/compare/c1.md` and `c20.md`.
+The same method measured the first build of the port (sha256 469818149db44a1f), with the Go binary first in each round.
+The raw data is in `results/cmp-*`.
+The summaries are in `results/compare/c1.md` and `c20.md`.
 
 | | Go, 1 client | Rust, 1 client | Go, 20 clients | Rust, 20 clients |
 |---|---:|---:|---:|---:|
@@ -164,17 +188,26 @@ Raw data: `results/cmp-*`, summaries: `results/compare/c1.md` and `c20.md`.
 | involuntary context switches per run | 0.32 to 0.36 M | 1.07 to 1.12 M | 1.2 to 1.4 M | 6.1 to 6.5 M |
 | peak RSS per run | 137 MB (max) | 85 MB (max) | 506, 492, 492 MB | 470, 527, 564 MB |
 
-User CPU time was equal, but the port spent three times more system time, was preempted three to five times
-more often and served 15 to 20 % fewer requests per second with 20 clients. The cause: the source body is
-read 4 KiB at a time (`imgproxy_asyncbuffer::CHUNK_SIZE`, as in Go), and each read of a `tokio::fs::File`
-is a round trip to the blocking thread pool, about 410 round trips per request for these sources. Go reads
-the file with plain `read` calls. The fix is a 64 KiB `BufReader` around the file in
-`crates/storage-fs/src/reader.rs`. It removed the whole difference (the tables above).
+User CPU time was equal.
+But the first build of the port used three times more system time.
+The system preempted it three to five times more frequently.
+With 20 clients, it served 15 to 20 % fewer requests per second.
 
-## First baseline of the Go original (24 Dec, machine under heavy load)
+The cause was the method that reads the source body.
+The port reads the source body 4 KiB at a time (`imgproxy_asyncbuffer::CHUNK_SIZE`, as in Go).
+Each read of a `tokio::fs::File` is a round trip to the blocking thread pool.
+For these sources, this is about 410 round trips for each request.
+Go reads the file with plain `read` calls.
 
-This run is from the time before the port existed, while other workloads kept the load average between 300 and 550.
-It stays for the record. The comparison above replaces it.
+The correction is a 64 KiB `BufReader` around the file in `crates/storage-fs/src/reader.rs`.
+It removed the full difference (see the tables above).
+
+## First baseline of the Go binary (24 Dec, machine under heavy load)
+
+This run is from the time before the port existed.
+At that time, other workloads kept the load average between 300 and 550.
+The run stays here as a record.
+The comparison above replaces it.
 
 ### go-c20
 

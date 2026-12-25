@@ -49,11 +49,11 @@ These checks compared the port with the Go code:
   One response had IPTC records in a different sequence (see [Known differences](#known-differences)).
 - A second test compared the exit code and the output of 134 command lines. It found no difference.
 
-These items have no test against the real service:
+The tests have these limits:
 
-- The cloud storages, the secret sources, the monitoring backends and the error reporters.
-  Their tests use local servers that simulate the service.
-- The `linux/amd64` image. No test started a container from it.
+- No test used a real cloud storage, secrets source, monitoring backend or error reporter.
+  The tests use local servers that simulate these services.
+- No test started a container from the `linux/amd64` image.
 
 ## Known differences
 

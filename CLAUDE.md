@@ -1,58 +1,102 @@
 # imgproxy-rs
 
-A Rust port of [imgproxy](https://github.com/imgproxy/imgproxy) on the same libvips.
+This repository is a Rust port of [imgproxy](https://github.com/imgproxy/imgproxy).
+It uses the same libvips as imgproxy.
 
-The Go sources in `/Volumes/DATA/imgproxy` (v4.0.28, commit `5fea4fb`) are the source of truth.
-Port the behaviour 1:1: same env variable names, same URL grammar, same error messages and status codes, same order of processing steps.
-Do not redesign, do not add features, do not "improve" behaviour. If the Go code looks wrong, port it as it is and report it.
+The Go sources in `/Volumes/DATA/imgproxy` (v4.0.28, commit `5fea4fb`) are the specification of the port.
+Port the behavior 1:1. Keep these items the same as in the Go code:
+
+- the names of the environment variables
+- the URL grammar
+- the error messages and the status codes
+- the order of the processing steps
+
+Do not redesign the code. Do not add features. Do not "improve" the behavior.
+If the Go code looks wrong, port it as it is. Then report the problem.
 
 ## Rules
 
-- **Everything stays on `/Volumes/DATA`.** Start every shell command that runs `cargo` or `go` with `source /Volumes/DATA/imgproxy-rs/env.sh &&`. It moves `CARGO_HOME`, `TMPDIR` and the Go caches to `.cache/` in this repository. Do not write to the home directory or to `/tmp`. Do not run `rustup`, `brew`, `cargo install` or anything else that installs software.
-- **No servers, no benchmarks.** Do not start the imgproxy binary (Go or Rust) and do not run `bench/`. A test may listen on `127.0.0.1:0` inside the test process.
-- **No git writes.** Do not commit, stash, reset or check out.
-- **Edit only the crates that your task names.** If another crate has a bug or lacks an API you need, work around it in your crate and report it.
-- **Add external crates with `cargo add -p <crate> <dep>`**, never by typing a version into `Cargo.toml`. **Never run `cargo remove`**: it deletes entries from the shared `[workspace.dependencies]`. To drop a dependency, delete its line from your crate's `Cargo.toml`. Do not edit the root `Cargo.toml`. Prefer the crates already in `Cargo.lock`.
-- **Every `cargo` command can need the network**, because other agents add dependencies to the shared `Cargo.lock` while you work: always put `index.crates.io`, `static.crates.io` and `crates.io` in the command's `allowed_domains`.
-- **`unsafe` only in `imgproxy-vips`.**
-- The machine is shared and busy. Build and test only your crates: `cargo test -p <crate>`, `cargo clippy -p <crate> --all-targets -- -D warnings`, `cargo fmt -p <crate>`. "Blocking waiting for file lock" means another build holds the target directory: wait for it.
-- Search the Go code with `accio` (`accio symbol`, `accio references`, `accio locate`) in `/Volumes/DATA/imgproxy`, read named files directly.
+- **Keep everything on `/Volumes/DATA`.** Start each shell command that runs `cargo` or `go` with `source /Volumes/DATA/imgproxy-rs/env.sh &&`. This script moves `CARGO_HOME`, `TMPDIR` and the Go caches to `.cache/` in this repository. Do not write to the home directory or to `/tmp`. Do not run `rustup`, `brew`, `cargo install` or other commands that install software.
+- **Do not start servers. Do not run benchmarks.** Do not start the imgproxy binary (Go or Rust). Do not run anything in `bench/`. A test can listen on `127.0.0.1:0` inside the test process.
+- **Do not write to git.** Do not make a commit, a stash, a reset or a checkout.
+- **Edit only the crates that your task names.** If another crate has a bug or lacks an API that you need, use a workaround in your crate. Then report the problem.
+- **Add external crates with `cargo add -p <crate> <dep>`.** Never add an external crate by typing a version into `Cargo.toml`. Do not edit the root `Cargo.toml`. Prefer the crates that are already in `Cargo.lock`.
+- **Never run `cargo remove`.** It deletes entries from the shared `[workspace.dependencies]`. To remove a dependency, delete its line from the `Cargo.toml` of your crate.
+- **Each `cargo` command can need the network.** Other agents add dependencies to the shared `Cargo.lock` while you work. Always put `index.crates.io`, `static.crates.io` and `crates.io` in the `allowed_domains` of the command.
+- **Use `unsafe` only in `imgproxy-vips`.**
+- The machine is shared and busy. Build and test only your crates. Use these commands:
+  - `cargo test -p <crate>`
+  - `cargo clippy -p <crate> --all-targets -- -D warnings`
+  - `cargo fmt -p <crate>`
+- The message "Blocking waiting for file lock" means that another build holds the target directory. Wait until that build releases the directory.
+- Search the Go code in `/Volumes/DATA/imgproxy` with `accio` (`accio symbol`, `accio references`, `accio locate`). Read named files directly.
 
 ## Layout
 
-One crate per Go package: `crates/<name>`, package `imgproxy-<name>`, where `<name>` is the Go package path with `/` replaced by `-`. A small nested package may be a module of its parent crate. Internal dependencies are declared in `[workspace.dependencies]` of the root `Cargo.toml` and used as `imgproxy-x.workspace = true`.
+Each Go package has one crate.
+The crate is in `crates/<name>`, and its package name is `imgproxy-<name>`.
+`<name>` is the path of the Go package with `-` in the place of each `/`.
+A small nested package can be a module of its parent crate.
+The root `Cargo.toml` declares the internal dependencies in `[workspace.dependencies]`.
+A crate uses them as `imgproxy-x.workspace = true`.
 
 ## Translation conventions
 
-- Go `int` is `i64`, `float64` is `f64`. Convert to C types only at the libvips boundary.
-- Errors are `imgproxy_base::errctx::Error`. Read `crates/base/src/errctx.rs` first. It is `Clone` and one pointer wide. Go returns such errors from body readers. To send one through `io::Read`/`AsyncRead`, convert it with `io::Error::from(err)`. Wrapping that `io::Error`, or an error with it in its `source()` chain, gives the original `Error` back. A Go error type that embeds `errctx.TextError` or `errctx.WrappedError` becomes a small struct that implements `std::error::Error`. Add a constructor that wraps it in `errctx::Error` with the same options (`with_status_code`, `with_public_message`, `with_should_report`, `with_prefix`). Match error types with `Error::downcast_ref` where Go uses `errors.As`.
-- A Go `Config` with `NewDefaultConfig`, `LoadConfigFromEnv` and `Validate` becomes `Config` with `impl Default`, `Config::load_from_env(env: &imgproxy_env::Env) -> Result<Self>` and `Config::validate(&self) -> Result<()>`. Build it on the descriptors of `imgproxy-env`. The worked example is `crates/env/tests/config_usage.rs`. Copy its shape. `validate` takes a second argument `env: &Env` only when it calls `DESC.warn(env, "...")`, which logs the current value. A constructor that validates its config then takes `&Env` last. Do not thread `&Env` through code that does not warn. `warn` takes no extra fields: a Go warning with fields becomes a direct `tracing::warn!`. No code reads the configuration from the process environment directly. `Env` is a snapshot that `main` takes once. Tests build their own `Env`. Thus no code calls `std::env::set_var`.
+- Go `int` becomes `i64`. Go `float64` becomes `f64`. Convert to C types only at the libvips boundary.
+- The error type is `imgproxy_base::errctx::Error`. Read `crates/base/src/errctx.rs` first.
+  - `Error` is `Clone`, and its size is one pointer.
+  - Go returns such errors from body readers. To send an `Error` through `io::Read`/`AsyncRead`, convert it with `io::Error::from(err)`.
+  - When you wrap that `io::Error`, the result is the original `Error`. The same is true for an error that has that `io::Error` in its `source()` chain.
+  - A Go error type that embeds `errctx.TextError` or `errctx.WrappedError` becomes a small struct that implements `std::error::Error`.
+  - Add a constructor that wraps this struct in `errctx::Error` with the same options (`with_status_code`, `with_public_message`, `with_should_report`, `with_prefix`).
+  - Where Go uses `errors.As`, match the error type with `Error::downcast_ref`.
+- When a Go `Config` has `NewDefaultConfig`, `LoadConfigFromEnv` and `Validate`, it becomes a Rust `Config` with these parts:
+  - `impl Default`
+  - `Config::load_from_env(env: &imgproxy_env::Env) -> Result<Self>`
+  - `Config::validate(&self) -> Result<()>`
+- Build `Config` on the descriptors of `imgproxy-env`. The example is `crates/env/tests/config_usage.rs`. Copy its structure.
+  - `validate` takes a second argument `env: &Env` only when it calls `DESC.warn(env, "...")`. This call logs the current value.
+  - A constructor that validates such a config takes `&Env` as its last argument.
+  - Do not pass `&Env` through code that does not warn.
+  - `warn` takes no extra fields. A Go warning with fields becomes a direct `tracing::warn!`.
+  - Never read the configuration from the process environment directly. `Env` is a snapshot that `main` takes one time. Tests build their own `Env`. Thus no code calls `std::env::set_var`.
 - Go `slog` calls become `tracing` macros of the same level.
-- Async code runs on `tokio`. HTTP types come from the `http` crate. The server side is `hyper` 1 with `hyper-util` and `http-body-util`. The HTTP client is `reqwest` with `rustls`. Do not add another HTTP stack or a web framework: the port keeps the Go router and middlewares as they are.
-- **libvips work never runs on a tokio worker thread.** Go pins the OS thread for the whole of `Processor.ProcessImage` (`runtime.LockOSThread`), because libvips keeps per-thread state (the error buffer, `vips_thread_shutdown`). In Rust the whole synchronous pipeline of one request runs inside one `tokio::task::spawn_blocking` closure, start to finish, with no `.await` inside. Code in `imgproxy-vips`, `imgproxy-processing` and the image parsers is plain synchronous Rust.
-- The blocking forms of `imgproxy-asyncbuffer` (`wait`, `read_at`, `reader()`) follow the same rule: call them only from blocking threads. Async code uses `wait_async` and `read_at_async`.
-- **A variable that selects a feature that is not ported is a startup error, never ignored.** A crate can omit part of a Go config: a cloud storage, a monitoring backend, an error reporter or a secrets source. Then `load_from_env` returns an error when one of the omitted variables is set. The error gives the name of the variable and says that the feature is not ported.
-- Go `context.Context` cancellation becomes a `tokio_util::sync::CancellationToken` or the dropped future, whichever is closer to the Go code.
-- Translate the `_test.go` files of the package into Rust tests: they are the acceptance criteria. Keep the test names recognisable. Copy the fixtures a test needs from `/Volumes/DATA/imgproxy/testdata` into `crates/<name>/testdata`.
-- **Tests of one binary run as parallel threads of one process.** Go runs the tests of a package one after another. Start libvips in a test only with `imgproxy_vips::init_for_tests()`. Outside the `vips` and `logger` crates, a test never calls `imgproxy_vips::init`, `imgproxy_vips::shutdown` or `imgproxy_logger::init`. Some tests change process-global state (`disable_load_support`, `disable_save_support`, `reset_*_support`, `imgproxy_logger::mute`). Such a test holds a `static Mutex`. Every test of that binary that depends on the same state holds the same `Mutex`.
-- Write comments only for what the code does not say: a deviation from Go, an invariant, a libvips quirk.
+- Async code runs on `tokio`. HTTP types come from the `http` crate. The server side is `hyper` 1 with `hyper-util` and `http-body-util`. The HTTP client is `reqwest` with `rustls`. Do not add a different HTTP stack or a web framework. Port the Go router and the Go middlewares as they are.
+- **Never run libvips work on a tokio worker thread.** libvips keeps per-thread state (the error buffer, `vips_thread_shutdown`). Thus Go pins the OS thread for all of `Processor.ProcessImage` (`runtime.LockOSThread`).
+  - In Rust, the synchronous pipeline of one request runs inside one `tokio::task::spawn_blocking` closure.
+  - This closure contains the full pipeline, from its start to its end.
+  - Do not put `.await` inside this closure.
+  - Code in `imgproxy-vips`, `imgproxy-processing` and the image parsers is plain synchronous Rust.
+- The same rule applies to the blocking forms of `imgproxy-asyncbuffer` (`wait`, `read_at`, `reader()`). Call them only from blocking threads. Async code uses `wait_async` and `read_at_async`.
+- **A variable that selects a feature that is not ported is a startup error. Never ignore such a variable.** This rule applies to a crate that does not port a part of a Go config. Examples of such parts are a cloud storage, a monitoring backend, an error reporter and a secrets source.
+  - `load_from_env` of that crate must return an error when one of the variables of that part is set.
+  - The error must give the name of the variable.
+  - The error must say that the feature is not ported.
+- The cancellation of a Go `context.Context` becomes a `tokio_util::sync::CancellationToken` or a dropped future. Use the one that is nearer to the Go code.
+- Translate the `_test.go` files of the package into Rust tests. These tests are the acceptance criteria. Give each test a name that a reader can match with the Go name. Copy the fixtures that a test needs from `/Volumes/DATA/imgproxy/testdata` into `crates/<name>/testdata`.
+- **The tests of one binary run as parallel threads of one process.** Go runs the tests of a package in sequence.
+  - Start libvips in a test only with `imgproxy_vips::init_for_tests()`.
+  - Outside the `vips` and `logger` crates, a test must never call `imgproxy_vips::init`, `imgproxy_vips::shutdown` or `imgproxy_logger::init`.
+  - A test that changes process-global state (`disable_load_support`, `disable_save_support`, `reset_*_support`, `imgproxy_logger::mute`) must hold a `static Mutex`.
+  - Each test of that binary that depends on the same state must hold the same `Mutex`.
+- Write a comment only for information that the code does not show. Examples are a difference from Go, an invariant and a libvips quirk.
 
 ## Working here as a delegated agent
 
-- Do the work yourself: do not start subagents.
-- Do not use browser tools (`mcp__Claude_Browser__*`, `mcp__claude-in-chrome__*`) or any other browser automation.
-- Every wait has a limit. Wrap a long command in `timeout <sec>`. Start a build or test run that can take more than about 5 minutes with `run_in_background`. Then wait for its notification. Builds are slow here because the machine is loaded.
-- If a step fails twice in the same way, stop and report what you saw instead of trying a third way in silence.
+- Do the work yourself. Do not start subagents.
+- Do not use browser tools (`mcp__Claude_Browser__*`, `mcp__claude-in-chrome__*`) or other browser automation.
+- Each wait must have a limit. Run a long command with `timeout <sec>`. If a build or a test run can take more than about 5 minutes, start it with `run_in_background`. Then wait for its notification. Builds are slow here because the machine is busy.
+- If a step fails two times in the same way, stop. Report what you saw. Do not try a third method silently.
 - Write logs and helper scripts only to `/Volumes/DATA/imgproxy-rs/.cache/scratch/<your agent name>/`.
-- A crate is done when all of these conditions are true:
-  - Every non-test Go file of its package is ported, or listed as not ported with the reason.
-  - The Go tests are translated.
+- A crate is complete when all of these conditions are true:
+  - Each non-test Go file of its package is ported, or is listed as not ported with the reason.
+  - The Go tests have Rust translations.
   - `cargo test -p <crate>` passes.
-  - `cargo clippy -p <crate> --all-targets -- -D warnings` is clean.
-  - `cargo fmt -p <crate>` was applied.
-- Your final message is the only thing the manager reads. Keep it under 70 lines:
-  1. A table `Go file | Rust module | status` (ported, partial, not ported, with the reason).
+  - `cargo clippy -p <crate> --all-targets -- -D warnings` completes with no errors and no warnings.
+  - The code of the crate has the format of `cargo fmt -p <crate>`.
+- The manager reads only your final message. Keep it under 70 lines. Put these items in it:
+  1. A table `Go file | Rust module | status`. The status is ported, partial or not ported, with the reason.
   2. The last lines of `cargo test` and `cargo clippy` for each crate.
-  3. The public API that other crates will call: main types and function signatures.
-  4. Deviations from the Go behaviour, and what you are not sure about.
-  5. Problems you found in crates that you do not own.
+  3. The public API that other crates will call: the main types and the function signatures.
+  4. The differences from the Go behavior, and the items that you are not sure about.
+  5. The problems that you found in crates that you do not own.
