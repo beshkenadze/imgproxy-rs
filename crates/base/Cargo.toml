@@ -1,0 +1,13 @@
+[package]
+name = "imgproxy-base"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+tokio = { version = "1.55.0", features = ["time", "macros", "rt"] }
+tokio-util = "0.7.20"
+
+[dev-dependencies]
+tokio = { version = "1.55.0", features = ["macros", "rt", "test-util"] }

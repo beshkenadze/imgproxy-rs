@@ -1,0 +1,13 @@
+[package]
+name = "imgproxy-logger"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+imgproxy-base.workspace = true
+imgproxy-env.workspace = true
+jiff = "1.1.1"
+tracing = "0.1.45"
+tracing-subscriber = { version = "0.3.24", default-features = false, features = ["registry"] }

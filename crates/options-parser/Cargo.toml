@@ -1,0 +1,22 @@
+[package]
+name = "imgproxy-options-parser"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+base64 = "0.23.1"
+imgproxy-base.workspace = true
+imgproxy-clientfeatures.workspace = true
+imgproxy-color.workspace = true
+imgproxy-env.workspace = true
+imgproxy-imagetype.workspace = true
+imgproxy-options.workspace = true
+imgproxy-processing.workspace = true
+regex = "1.13.2"
+tracing = "0.1.45"
+
+[dev-dependencies]
+serde_json = "1.0.157"
+tempfile = "3.27.0"

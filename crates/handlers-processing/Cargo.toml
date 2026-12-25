@@ -1,0 +1,34 @@
+[package]
+name = "imgproxy-handlers-processing"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+http = "1.6.0"
+imgproxy-auximageprovider.workspace = true
+imgproxy-base.workspace = true
+imgproxy-clientfeatures.workspace = true
+imgproxy-conditionalheaders.workspace = true
+imgproxy-cookies.workspace = true
+imgproxy-env.workspace = true
+imgproxy-errorreport.workspace = true
+imgproxy-fetcher.workspace = true
+imgproxy-handlers.workspace = true
+imgproxy-handlers-stream.workspace = true
+imgproxy-httpheaders.workspace = true
+imgproxy-imagedata.workspace = true
+imgproxy-imagetype.workspace = true
+imgproxy-logger.workspace = true
+imgproxy-meta.workspace = true
+imgproxy-monitoring.workspace = true
+imgproxy-options.workspace = true
+imgproxy-options-parser.workspace = true
+imgproxy-processing.workspace = true
+imgproxy-security.workspace = true
+imgproxy-server.workspace = true
+imgproxy-vips.workspace = true
+imgproxy-workers.workspace = true
+tokio = { version = "1.55.0", features = ["rt", "macros"] }
+tracing = "0.1.45"

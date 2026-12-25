@@ -1,0 +1,25 @@
+[package]
+name = "imgproxy-storage-fs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+async-trait = "0.1.92"
+base64 = "0.23.1"
+http = "1.6.0"
+imgproxy-base.workspace = true
+imgproxy-env.workspace = true
+imgproxy-httpheaders.workspace = true
+imgproxy-httprange.workspace = true
+imgproxy-storage.workspace = true
+jiff = "1.1.1"
+sha2 = "0.11.3"
+tokio = { version = "1.55.0", features = ["fs", "io-util"] }
+tracing = "0.1.45"
+
+[dev-dependencies]
+httpdate = "1.0.4"
+tempfile = "3.27.0"
+tokio = { version = "1.55.0", features = ["macros", "rt"] }

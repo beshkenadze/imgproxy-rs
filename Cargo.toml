@@ -1,0 +1,56 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[workspace.dependencies]
+imgproxy-app = { path = "crates/app" }
+imgproxy-asyncbuffer = { path = "crates/asyncbuffer" }
+imgproxy-auximageprovider = { path = "crates/auximageprovider" }
+imgproxy-base = { path = "crates/base" }
+imgproxy-bufreader = { path = "crates/bufreader" }
+imgproxy-clientfeatures = { path = "crates/clientfeatures" }
+imgproxy-color = { path = "crates/color" }
+imgproxy-conditionalheaders = { path = "crates/conditionalheaders" }
+imgproxy-cookiejar = { path = "crates/cookiejar" }
+imgproxy-cookies = { path = "crates/cookies" }
+imgproxy-env = { path = "crates/env" }
+imgproxy-errorreport = { path = "crates/errorreport" }
+imgproxy-fetcher = { path = "crates/fetcher" }
+imgproxy-fetcher-transport = { path = "crates/fetcher-transport" }
+imgproxy-handlers = { path = "crates/handlers" }
+imgproxy-handlers-processing = { path = "crates/handlers-processing" }
+imgproxy-handlers-stream = { path = "crates/handlers-stream" }
+imgproxy-httpheaders = { path = "crates/httpheaders" }
+imgproxy-httprange = { path = "crates/httprange" }
+imgproxy-imagedata = { path = "crates/imagedata" }
+imgproxy-imagemeta-iptc = { path = "crates/imagemeta-iptc" }
+imgproxy-imagemeta-photoshop = { path = "crates/imagemeta-photoshop" }
+imgproxy-imagetype = { path = "crates/imagetype" }
+imgproxy-logger = { path = "crates/logger" }
+imgproxy-memory = { path = "crates/memory" }
+imgproxy-meta = { path = "crates/meta" }
+imgproxy-monitoring = { path = "crates/monitoring" }
+imgproxy-options = { path = "crates/options" }
+imgproxy-options-parser = { path = "crates/options-parser" }
+imgproxy-privatenet = { path = "crates/privatenet" }
+imgproxy-processing = { path = "crates/processing" }
+imgproxy-processing-svg = { path = "crates/processing-svg" }
+imgproxy-responsewriter = { path = "crates/responsewriter" }
+imgproxy-security = { path = "crates/security" }
+imgproxy-server = { path = "crates/server" }
+imgproxy-storage = { path = "crates/storage" }
+imgproxy-storage-fs = { path = "crates/storage-fs" }
+imgproxy-vips = { path = "crates/vips" }
+imgproxy-workers = { path = "crates/workers" }
+imgproxy-xmlparser = { path = "crates/xmlparser" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+debug = "line-tables-only"

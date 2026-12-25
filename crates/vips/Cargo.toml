@@ -1,0 +1,22 @@
+[package]
+name = "imgproxy-vips"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+imgproxy-base.workspace = true
+imgproxy-imagetype.workspace = true
+imgproxy-color.workspace = true
+imgproxy-env.workspace = true
+tracing = "0.1.45"
+
+[build-dependencies]
+bindgen = "0.73.2"
+cc = "1.15.0"
+pkg-config = "0.3.34"
+
+[dev-dependencies]
+png = "0.18.1"
+tracing-subscriber = "0.3.24"

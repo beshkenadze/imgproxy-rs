@@ -1,0 +1,22 @@
+# http sources
+/unsafe/w:100/plain/{http}/photo-small.jpg
+/unsafe/rs:fill:200:200/g:sm/plain/{http}/photo-2mp.jpg@webp
+/unsafe/w:100/plain/{http}/photo%2Dsmall.jpg
+/unsafe/w:300/plain/{http}/photo-2mp.png
+/unsafe/w:200/plain/{http}/anim.gif
+/unsafe/w:300/plain/{http}/logo.svg
+/unsafe/plain/{http}/photo-small.jpg
+/unsafe/raw:1/plain/{http}/photo-small.jpg
+# origin errors
+/unsafe/w:100/plain/{http}/missing.jpg
+/unsafe/raw:1/plain/{http}/missing.jpg
+/unsafe/w:100/plain/http://127.0.0.1:1/photo-small.jpg
+/unsafe/w:100/plain/{http}/urls.json
+# request headers
+/unsafe/raw:1/plain/{http}/photo-small.jpg	Range: bytes=0-99
+/unsafe/raw:1/plain/{http}/photo-small.jpg	Range: bytes=100-
+/unsafe/w:100/plain/{http}/photo-small.jpg	If-Modified-Since: Wed, 21 Oct 2100 07:28:00 GMT
+/unsafe/w:100/plain/{http}/photo-small.jpg	If-Modified-Since: Wed, 21 Oct 2000 07:28:00 GMT
+/unsafe/raw:1/plain/{http}/photo-small.jpg	If-Modified-Since: Wed, 21 Oct 2100 07:28:00 GMT
+/unsafe/w:100/plain/{http}/photo-small.jpg	Accept: image/avif,image/webp,*/*
+/unsafe/w:100/plain/{http}/photo-small.jpg	Accept-Encoding: gzip

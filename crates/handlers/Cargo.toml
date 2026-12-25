@@ -1,0 +1,26 @@
+[package]
+name = "imgproxy-handlers"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+http = "1.6.0"
+imgproxy-base.workspace = true
+imgproxy-fetcher-transport.workspace = true
+imgproxy-httpheaders.workspace = true
+imgproxy-imagetype.workspace = true
+imgproxy-server.workspace = true
+imgproxy-vips.workspace = true
+regex = "1.13.2"
+tokio = { version = "1.55.0", features = ["rt"] }
+
+[dev-dependencies]
+http-body-util = "0.1.5"
+imgproxy-env.workspace = true
+imgproxy-errorreport.workspace = true
+imgproxy-monitoring.workspace = true
+imgproxy-responsewriter.workspace = true
+tokio = { version = "1.55.0", features = ["macros"] }
+tokio-util = "0.7.20"

@@ -1,0 +1,12 @@
+[1;32m[INF][0m fl [32ma[0m=100000 [32mb[0m=1e+06 [32mc[0m=1.2345675e+06 [32md[0m=1e+20 [32me[0m=1e+21 [32mf[0m=0.0001 [32mg[0m=1e-05 [32mh[0m=1.5e-07 [32mi[0m=-0 [32mj[0m=1e+100 [32mk[0m=1e+08 [32ml[0m=5e-324
+[1;32m[INF][0m nan [32ma[0m=NaN [32mb[0m=+Inf [32mc[0m=-Inf
+[1;32m[INF][0m esc "\
+	 é   ​ 󠀁 😀 � ́   [32m"ké"[0m="v é\x01\x7f\"\\\a\b\f\n\r\t\v\u2028\u200b\U000e0001😀́\u00a0<>&" [32mempty[0m= [32m[0m=emptykey
+[1;32m[INF][0m dur [32ma[0m=0s [32mb[0m=1ns [32mc[0m="1.5µs" [32md[0m=1.5ms [32me[0m=1.5s [32mf[0m=1h30m0s [32mg[0m=100h0m0.000000001s [32mh[0m=2562047h47m16.854775807s
+[1;32m[INF][0m groups [32mx[0m=1 [32mc[0m={ [32my[0m=2 [32mz[0m=3 }
+[1;32m[INF][0m special [32merror[0m="[a b=c d n=1]" [32msource[0m=5
+[2m1.5[0m
+[1;33m[WRN][0m prefixed [33mg[0m={ [33mk[0m=1 [33merror[0m=inner } [33merror[0m="boom boom" [33msource[0m=s
+[1;31m[ERR][0m empty group [31merror[0m=boom [31merror_docs_url[0m="http://e.com"
+[1;31m[CRT][0m crit [31mg[0m={ [31ma[0m=1 }
+[1;32m[INF][0m dup [32mtime[0m=t [32mmsg[0m=m [32merror[0m=two

@@ -1,0 +1,19 @@
+[package]
+name = "imgproxy-auximageprovider"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+http = "1.6.0"
+imgproxy-base.workspace = true
+imgproxy-env.workspace = true
+imgproxy-meta.workspace = true
+imgproxy-imagedata.workspace = true
+imgproxy-options.workspace = true
+
+[dev-dependencies]
+imgproxy-fetcher.workspace = true
+base64 = "0.23.1"
+tokio = { version = "1.55.0", features = ["rt-multi-thread", "macros", "net", "io-util"] }

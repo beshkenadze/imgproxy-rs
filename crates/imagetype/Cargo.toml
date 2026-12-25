@@ -1,0 +1,11 @@
+[package]
+name = "imgproxy-imagetype"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+imgproxy-base.workspace = true
+imgproxy-bufreader.workspace = true
+imgproxy-xmlparser.workspace = true

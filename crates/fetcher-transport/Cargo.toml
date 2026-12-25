@@ -1,0 +1,30 @@
+[package]
+name = "imgproxy-fetcher-transport"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+async-trait = "0.1.92"
+futures-util = { version = "0.3.34", default-features = false, features = ["std"] }
+http = "1.6.0"
+hyper = { version = "1.13.1", default-features = false }
+imgproxy-base.workspace = true
+imgproxy-env.workspace = true
+imgproxy-httpheaders.workspace = true
+imgproxy-privatenet.workspace = true
+imgproxy-storage.workspace = true
+imgproxy-storage-fs.workspace = true
+ipnet = "2.12.3"
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "socks", "stream"] }
+time = "0.3.55"
+tokio = { version = "1.55.0", features = ["net", "io-util", "time", "macros"] }
+tokio-util = { version = "0.7.20", features = ["io"] }
+tower = { version = "0.5.3", default-features = false, features = ["util"] }
+tracing = "0.1.45"
+url = "2.5.9"
+
+[dev-dependencies]
+tokio = { version = "1.55.0", features = ["macros", "rt-multi-thread", "sync"] }
+tokio-rustls = "0.26.6"

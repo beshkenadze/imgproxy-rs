@@ -1,0 +1,16 @@
+[package]
+name = "imgproxy-cookies"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+http = "1.6.0"
+imgproxy-base.workspace = true
+imgproxy-cookiejar.workspace = true
+imgproxy-env.workspace = true
+imgproxy-fetcher.workspace = true
+imgproxy-httpheaders.workspace = true
+psl = "2.1.284"
+url = "2.5.9"

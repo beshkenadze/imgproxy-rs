@@ -1,0 +1,29 @@
+[package]
+name = "imgproxy-handlers-stream"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+imgproxy-base.workspace = true
+imgproxy-cookies.workspace = true
+imgproxy-env.workspace = true
+imgproxy-fetcher.workspace = true
+imgproxy-fetcher-transport.workspace = true
+imgproxy-httpheaders.workspace = true
+imgproxy-logger.workspace = true
+imgproxy-monitoring.workspace = true
+imgproxy-options.workspace = true
+imgproxy-server.workspace = true
+imgproxy-responsewriter.workspace = true
+bytes = "1.12.2"
+http = "1.6.0"
+tokio = { version = "1.55.0", features = ["io-util"] }
+
+[dev-dependencies]
+async-trait = "0.1.92"
+http-body-util = "0.1.5"
+httpdate = "1.0.4"
+tokio = { version = "1.55.0", features = ["macros", "rt", "net", "time", "sync"] }
+tokio-util = "0.7.20"

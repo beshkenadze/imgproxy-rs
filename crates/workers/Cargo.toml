@@ -1,0 +1,15 @@
+[package]
+name = "imgproxy-workers"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+imgproxy-base.workspace = true
+imgproxy-env.workspace = true
+tokio = { version = "1.55.0", features = ["sync"] }
+tracing = "0.1.45"
+
+[dev-dependencies]
+tokio = { version = "1.55.0", features = ["sync", "time", "rt", "macros"] }

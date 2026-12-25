@@ -1,0 +1,15 @@
+[package]
+name = "imgproxy-cookiejar"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+http = "1.6.0"
+idna = "1.1.0"
+percent-encoding = "2.3.2"
+time = { version = "0.3.55", features = ["parsing", "macros"] }
+
+[dev-dependencies]
+psl = "2.1.284"

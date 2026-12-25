@@ -1,0 +1,12 @@
+[package]
+name = "imgproxy-clientfeatures"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+http = "1.6.0"
+imgproxy-base.workspace = true
+imgproxy-env.workspace = true
+imgproxy-httpheaders.workspace = true

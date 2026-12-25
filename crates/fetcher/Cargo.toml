@@ -1,0 +1,27 @@
+[package]
+name = "imgproxy-fetcher"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+imgproxy-base.workspace = true
+imgproxy-cookiejar.workspace = true
+imgproxy-env.workspace = true
+imgproxy-httpheaders.workspace = true
+imgproxy-fetcher-transport.workspace = true
+http = "1.6.0"
+time = "0.3.55"
+regex = "1.13.2"
+url = "2.5.9"
+tokio = { version = "1.55.0", features = ["io-util", "time"] }
+async-compression = { version = "0.4.54", features = ["tokio", "gzip"] }
+base64 = "0.23.1"
+
+[dev-dependencies]
+async-trait = "0.1.92"
+flate2 = "1.1.11"
+tempfile = "3.27.0"
+tokio = { version = "1.55.0", features = ["rt-multi-thread", "macros", "net"] }
+tokio-util = "0.7.20"

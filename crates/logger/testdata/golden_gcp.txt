@@ -1,0 +1,10 @@
+"severity":"INFO","message":"fl","a":100000,"b":1000000,"c":1234567.5,"d":100000000000000000000,"e":1e+21,"f":0.0001,"g":0.00001,"h":1.5e-7,"i":-0,"j":1e+100,"k":100000000,"l":5e-324}
+"severity":"INFO","message":"nan","a":"<json marshal error>","b":"<json marshal error>","c":"<json marshal error>"}
+"severity":"INFO","message":"esc \u0001\"\\\u0007\b\f\n\r\t\u000b é \u2028 ​ 󠀁 😀 � ́  ","ké":"v é\u0001\"\\\u0007\b\f\n\r\t\u000b\u2028​󠀁😀́ <>&","empty":"","":"emptykey"}
+"severity":"INFO","message":"dur","a":0,"b":1,"c":1500,"d":1500000,"e":1500000000,"f":5400000000000,"g":360000000000001,"h":9223372036854775807}
+"severity":"INFO","message":"groups","x":1,"c":{"y":2,"z":3}}
+"severity":"INFO","message":"special","error":[{"Key":"a b","Value":{}},{"Key":"n","Value":{}}],"source":5,"stack":1.5}
+"severity":"WARNING","message":"prefixed","g":{"k":1,"error":"inner"},"error":"boom boom","source":"s"}
+"severity":"ERROR","message":"empty group","error":"boom","error_docs_url":"http://e.com"}
+"severity":"CRITICAL","message":"crit","g":{"a":1}}
+"severity":"INFO","message":"dup","time":"t","msg":"m","error":"two"}

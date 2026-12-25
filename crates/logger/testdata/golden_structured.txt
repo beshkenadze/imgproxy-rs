@@ -1,0 +1,10 @@
+level="INFO" msg="fl" a=100000 b=1e+06 c=1.2345675e+06 d=1e+20 e=1e+21 f=0.0001 g=1e-05 h=1.5e-07 i=-0 j=1e+100 k=1e+08 l=5e-324
+level="INFO" msg="nan" a=NaN b=+Inf c=-Inf
+level="INFO" msg="esc \x01\x7f\"\\\a\b\f\n\r\t\v é \u2028 \u200b \U000e0001 😀 � ́ \u00a0" "ké"="v é\x01\x7f\"\\\a\b\f\n\r\t\v\u2028\u200b\U000e0001😀́\u00a0<>&" empty="" ="emptykey"
+level="INFO" msg="dur" a="0s" b="1ns" c="1.5µs" d="1.5ms" e="1.5s" f="1h30m0s" g="100h0m0.000000001s" h="2562047h47m16.854775807s"
+level="INFO" msg="groups" x=1 c.y=2 c.z=3
+level="INFO" msg="special" error="[a b=c d n=1]" source=5 stack=1.5
+level="WARNING" msg="prefixed" g.k=1 g.error="inner" g.error="boom boom" g.source="s"
+level="ERROR" msg="empty group" error="boom" error_docs_url="http://e.com"
+level="CRITICAL" msg="crit" g.a=1
+level="INFO" msg="dup" time="t" msg="m" error="two"

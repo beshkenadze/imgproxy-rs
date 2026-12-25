@@ -1,0 +1,16 @@
+[package]
+name = "imgproxy-env"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+imgproxy-base.workspace = true
+imgproxy-imagetype.workspace = true
+regex = "1.13.2"
+time = { version = "0.3.55", features = ["parsing"] }
+tracing = "0.1.45"
+
+[dev-dependencies]
+tempfile = "3.27.0"

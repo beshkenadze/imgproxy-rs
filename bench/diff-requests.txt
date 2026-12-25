@@ -1,0 +1,151 @@
+# resize
+/unsafe/rs:fit:300:200/plain/local:///photo-2mp.jpg
+/unsafe/rs:fill:300:200/plain/local:///photo-2mp.jpg
+/unsafe/rs:fill-down:300:200/plain/local:///photo-2mp.jpg
+/unsafe/rs:force:300:200/plain/local:///photo-2mp.jpg
+/unsafe/rs:auto:300:200/plain/local:///photo-2mp.jpg
+/unsafe/rs:fill-down:3000:2000/plain/local:///photo-2mp.jpg
+/unsafe/rs:fit:300:0/plain/local:///photo-2mp.jpg
+/unsafe/rs:fit:0:200/plain/local:///photo-2mp.jpg
+/unsafe/rs:fit:3000:3000:1/plain/local:///photo-small.jpg
+/unsafe/rs:fit:800:800:0:1/plain/local:///photo-small.jpg
+/unsafe/s:320:240/plain/local:///photo-2mp.jpg
+/unsafe/rt:fill/w:300/h:300/plain/local:///photo-2mp.jpg
+/unsafe/w:300/plain/local:///photo-2mp.jpg
+/unsafe/h:300/plain/local:///photo-2mp.jpg
+/unsafe/z:0.5/plain/local:///photo-small.jpg
+/unsafe/z:0.5:0.25/plain/local:///photo-small.jpg
+/unsafe/dpr:2/w:200/plain/local:///photo-2mp.jpg
+/unsafe/el:1/w:1000/plain/local:///photo-small.jpg
+/unsafe/w:1000/plain/local:///photo-small.jpg
+/unsafe/ex:1:nowe:10:10/rs:fit:500:500/plain/local:///photo-small.jpg
+/unsafe/ex:1/rs:fit:500:500/plain/local:///photo-small.jpg
+/unsafe/exar:1/rs:fit:500:300/plain/local:///photo-small.jpg
+/unsafe/mw:100/mh:100/rs:fit:50:50/plain/local:///photo-small.jpg
+# gravity
+/unsafe/rs:fill:200:200/g:no/plain/local:///photo-2mp.jpg
+/unsafe/rs:fill:200:200/g:so/plain/local:///photo-2mp.jpg
+/unsafe/rs:fill:200:200/g:ea/plain/local:///photo-2mp.jpg
+/unsafe/rs:fill:200:200/g:we/plain/local:///photo-2mp.jpg
+/unsafe/rs:fill:200:200/g:noea/plain/local:///photo-2mp.jpg
+/unsafe/rs:fill:200:200/g:nowe/plain/local:///photo-2mp.jpg
+/unsafe/rs:fill:200:200/g:soea/plain/local:///photo-2mp.jpg
+/unsafe/rs:fill:200:200/g:sowe/plain/local:///photo-2mp.jpg
+/unsafe/rs:fill:200:200/g:ce/plain/local:///photo-2mp.jpg
+/unsafe/rs:fill:200:200/g:sm/plain/local:///photo-2mp.jpg
+/unsafe/rs:fill:200:200/g:fp:0.3:0.7/plain/local:///photo-2mp.jpg
+/unsafe/rs:fill:200:200/g:ce:10:20/plain/local:///photo-2mp.jpg
+# crop
+/unsafe/c:500:400/plain/local:///photo-2mp.jpg
+/unsafe/c:500:400:nowe/plain/local:///photo-2mp.jpg
+/unsafe/c:0.5:0.5/plain/local:///photo-2mp.jpg
+/unsafe/c:500:400:fp:0.25:0.75/plain/local:///photo-2mp.jpg
+/unsafe/c:500:400/rs:fit:200:200/plain/local:///photo-2mp.jpg
+# trim
+/unsafe/t:10/plain/local:///logo.svg@png
+/unsafe/t:10:ffffff/plain/local:///photo-2mp.png
+/unsafe/t:20::1:1/plain/local:///photo-2mp.png
+# padding and background
+/unsafe/pd:10/bg:ff0000/plain/local:///photo-small.jpg
+/unsafe/pd:10:20/bg:255:0:0/plain/local:///photo-small.jpg
+/unsafe/pd:10:20:30:40/bg:00ff00/plain/local:///photo-small.jpg
+/unsafe/bg:0:0:255/plain/local:///logo.svg@jpg
+/unsafe/bg:ff00ff/w:300/plain/local:///logo.svg@png
+# rotate and flip
+/unsafe/rot:90/plain/local:///photo-small.jpg
+/unsafe/rot:180/plain/local:///photo-small.jpg
+/unsafe/rot:270/plain/local:///photo-small.jpg
+/unsafe/ar:0/plain/local:///photo-small.jpg
+/unsafe/fl:1:0/plain/local:///photo-small.jpg
+/unsafe/fl:0:1/plain/local:///photo-small.jpg
+/unsafe/fl:1:1/rot:90/plain/local:///photo-small.jpg
+# filters
+/unsafe/bl:3/plain/local:///photo-small.jpg
+/unsafe/sh:1.5/plain/local:///photo-small.jpg
+/unsafe/pix:10/plain/local:///photo-small.jpg
+/unsafe/bl:2/sh:1/pix:4/w:300/plain/local:///photo-2mp.jpg
+# watermark
+/unsafe/wm:0.5/plain/local:///photo-small.jpg
+/unsafe/wm:1:ce/plain/local:///photo-small.jpg
+/unsafe/wm:0.8:soea:10:10:0.2/plain/local:///photo-2mp.jpg
+/unsafe/wm:1:re/plain/local:///photo-small.jpg
+/unsafe/wm:0.5:nowe:5:5/w:300/plain/local:///photo-2mp.jpg
+# metadata
+/unsafe/sm:0/plain/local:///photo-small.jpg
+/unsafe/kcr:0/plain/local:///photo-small.jpg
+/unsafe/scp:0/plain/local:///photo-small.jpg
+/unsafe/sm:0/scp:0/w:300/plain/local:///photo-2mp.jpg
+# quality and output formats
+/unsafe/q:50/plain/local:///photo-small.jpg
+/unsafe/q:95/plain/local:///photo-small.jpg
+/unsafe/fq:webp:40:jpeg:70/plain/local:///photo-small.jpg@webp
+/unsafe/mb:8000/plain/local:///photo-small.jpg
+/unsafe/w:300/plain/local:///photo-2mp.jpg@jpg
+/unsafe/w:300/plain/local:///photo-2mp.jpg@png
+/unsafe/w:300/plain/local:///photo-2mp.jpg@webp
+/unsafe/w:300/plain/local:///photo-2mp.jpg@avif
+/unsafe/w:300/plain/local:///photo-2mp.jpg@gif
+/unsafe/w:300/plain/local:///photo-2mp.jpg@tiff
+/unsafe/w:300/plain/local:///photo-2mp.jpg@bmp
+/unsafe/w:300/plain/local:///photo-2mp.jpg@ico
+/unsafe/w:300/plain/local:///photo-2mp.jpg@jxl
+/unsafe/f:png/w:200/plain/local:///photo-small.jpg
+/unsafe/ext:webp/w:200/plain/local:///photo-small.jpg
+# source formats
+/unsafe/w:300/plain/local:///photo-2mp.png
+/unsafe/w:300/plain/local:///photo-2mp.webp
+/unsafe/w:300/plain/local:///photo-2mp.png@webp
+/unsafe/w:300/plain/local:///photo-2mp.webp@png
+/unsafe/w:200/plain/local:///anim.gif
+/unsafe/w:200/plain/local:///anim.gif@webp
+/unsafe/w:200/plain/local:///anim.gif@jpg
+/unsafe/maf:5/w:200/plain/local:///anim.gif
+/unsafe/w:300/plain/local:///logo.svg
+/unsafe/w:300/plain/local:///logo.svg@png
+/unsafe/plain/local:///logo.svg
+/unsafe/rs:fit:800:600/plain/local:///photo-12mp.jpg
+/unsafe/rs:fill:400:400/g:sm/plain/local:///photo-12mp.jpg@webp
+# misc options
+/unsafe/skp:jpg/w:100/plain/local:///photo-small.jpg
+/unsafe/raw:1/plain/local:///photo-small.jpg
+/unsafe/cb:123/w:100/plain/local:///photo-small.jpg
+/unsafe/exp:4102444800/w:100/plain/local:///photo-small.jpg
+/unsafe/exp:1/w:100/plain/local:///photo-small.jpg
+/unsafe/fn:custom-name/w:100/plain/local:///photo-small.jpg
+/unsafe/att:1/w:100/plain/local:///photo-small.jpg
+/unsafe/msr:1/plain/local:///photo-2mp.jpg
+/unsafe/msfs:1000/plain/local:///photo-small.jpg
+/unsafe/mrd:100/w:300/plain/local:///photo-small.jpg
+/unsafe/eth:1/w:100/plain/local:///photo-small.jpg
+/unsafe/ph:1/w:100/plain/local:///photo-small.jpg
+# url forms
+/unsafe/w:100/bG9jYWw6Ly8vcGhvdG8tc21hbGwuanBn
+/unsafe/w:100/bG9jYWw6Ly8vcGhvdG8tc21hbGwuanBn.png
+/unsafe/w:100/plain/local:///photo%2Dsmall.jpg
+/unsafe/resize:fit:100:100/width:120/plain/local:///photo-small.jpg@png
+/unsafe/plain/local:///photo-small.jpg
+/unsafe/bG9jYWw6Ly8vcGhvdG8tc21hbGwuanBn
+# errors and service paths
+/unsafe/w:100/plain/local:///missing.jpg
+/unsafe/nosuchoption:1/plain/local:///photo-small.jpg
+/unsafe/rs:fit:abc:100/plain/local:///photo-small.jpg
+/unsafe/w:100/plain/local:///../../etc/passwd
+/unsafe/w:100/plain/ftp://example.com/a.jpg
+/unsafe/w:100/!!!notbase64
+/
+/health
+/favicon.ico
+/.well-known/security.txt
+/unsafe
+/unsafe/
+/notasignature/w:100/plain/local:///photo-small.jpg
+/unsafe/w:100/plain/local:///photo-small.jpg@nosuchformat
+/unsafe/g:nosuch/w:100/plain/local:///photo-small.jpg
+/unsafe/q:500/plain/local:///photo-small.jpg
+/unsafe/wm:5/plain/local:///photo-small.jpg
+# request headers
+/unsafe/w:100/plain/local:///photo-small.jpg	Accept: image/avif,image/webp,*/*
+/unsafe/raw:1/plain/local:///photo-small.jpg	Range: bytes=0-99
+/unsafe/w:100/plain/local:///photo-small.jpg	If-None-Match: "nope"
+/unsafe/w:100/plain/local:///photo-small.jpg	If-Modified-Since: Wed, 21 Oct 2100 07:28:00 GMT
+/unsafe/w:100/plain/local:///photo-small.jpg	Origin: https://example.com

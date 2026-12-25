@@ -1,0 +1,14 @@
+[
+  { "group": "jpg_fit", "weight": 6, "url": "/rs:fit:800:600/plain/local:///photo-12mp.jpg" },
+  { "group": "jpg_fill_smart", "weight": 3, "url": "/rs:fill:400:400/g:sm/plain/local:///photo-2mp.jpg" },
+  { "group": "jpg_complex", "weight": 3, "url": "/rs:fit:500:500/crop:1000:1000/sh:2/rot:90/wm:1/pd:10/plain/local:///photo-12mp.jpg" },
+  { "group": "jpg_to_webp", "weight": 4, "url": "/rs:fit:1200:1200/plain/local:///photo-12mp.jpg@webp" },
+  { "group": "jpg_to_avif", "weight": 1, "url": "/rs:fit:400:400/plain/local:///photo-2mp.jpg@avif" },
+  { "group": "jpg_small", "weight": 6, "url": "/rs:fit:200:200/plain/local:///photo-small.jpg" },
+  { "group": "png", "weight": 2, "url": "/rs:fit:500:0/plain/local:///photo-2mp.png" },
+  { "group": "png_to_jpg_extend", "weight": 2, "url": "/rs:fit:300:300/dpr:2/ex:1/bg:255:255:255/plain/local:///photo-2mp.png@jpg" },
+  { "group": "webp_blur_to_jpg", "weight": 2, "url": "/rs:fit:600:600/bl:5/q:60/plain/local:///photo-2mp.webp@jpg" },
+  { "group": "gif_anim", "weight": 1, "url": "/rs:fill:300:0/wm:0.5:re:::0.2/plain/local:///anim.gif" },
+  { "group": "svg_to_png", "weight": 1, "url": "/rs:fit:500:500/plain/local:///logo.svg@png" },
+  { "group": "raw", "weight": 2, "url": "/raw:1/plain/local:///photo-small.jpg" }
+]

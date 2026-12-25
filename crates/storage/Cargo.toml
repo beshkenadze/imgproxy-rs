@@ -1,0 +1,18 @@
+[package]
+name = "imgproxy-storage"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+async-trait = "0.1.92"
+http = "1.6.0"
+imgproxy-base.workspace = true
+imgproxy-httpheaders.workspace = true
+thiserror = "2.0.24"
+tokio = { version = "1.55.0", features = ["io-util", "time", "macros"] }
+tokio-util = "0.7.20"
+
+[dev-dependencies]
+tokio = { version = "1.55.0", features = ["test-util", "rt"] }

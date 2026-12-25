@@ -1,0 +1,15 @@
+[package]
+name = "imgproxy-monitoring"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+imgproxy-base.workspace = true
+imgproxy-env.workspace = true
+imgproxy-options.workspace = true
+imgproxy-meta.workspace = true
+http = "1.6.0"
+tokio-util = "0.7.20"
+tracing = "0.1.45"
