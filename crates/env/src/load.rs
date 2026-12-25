@@ -46,7 +46,9 @@ fn load_local_file(env: &mut Env) -> Result<()> {
     unmarshal_env(&data, "local file", env)
 }
 
-fn unmarshal_env(data: &str, source: &str, env: &mut Env) -> Result<()> {
+/// Parses `data` as a dotenv document and adds its variables to `env`, like Go
+/// `unmarshalEnv`. `source` names the origin in the errors.
+pub fn unmarshal_env(data: &str, source: &str, env: &mut Env) -> Result<()> {
     let vars = dotenv::unmarshal(data, env)
         .map_err(|err| Error::text(format!("can't parse config from {source}: {err}")))?;
 

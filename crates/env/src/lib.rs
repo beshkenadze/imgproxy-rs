@@ -44,7 +44,7 @@ mod types;
 
 pub use desc::Desc;
 pub use join::{JoinError, join};
-pub use load::{IMGPROXY_ENV_LOCAL_FILE_PATH, load};
+pub use load::{IMGPROXY_ENV_LOCAL_FILE_PATH, load, unmarshal_env};
 pub use parsers::{UrlReplacement, regexp_from_pattern};
 pub use snapshot::Env;
 pub use types::*;

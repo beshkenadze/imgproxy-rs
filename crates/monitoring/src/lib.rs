@@ -6,10 +6,11 @@
 //! place of `context.Context`.
 
 mod config;
-pub mod defs;
-pub mod format;
 mod meta;
-pub mod stats;
+
+pub use imgproxy_monitoring_defs as defs;
+pub use imgproxy_monitoring_format as format;
+pub use imgproxy_monitoring_stats as stats;
 
 use std::sync::Arc;
 

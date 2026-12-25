@@ -1056,10 +1056,28 @@ dependencies = [
  "imgproxy-base",
  "imgproxy-env",
  "imgproxy-meta",
+ "imgproxy-monitoring-defs",
+ "imgproxy-monitoring-format",
+ "imgproxy-monitoring-stats",
  "imgproxy-options",
  "tokio-util",
  "tracing",
 ]
+
+[[package]]
+name = "imgproxy-monitoring-defs"
+version = "0.1.0"
+
+[[package]]
+name = "imgproxy-monitoring-format"
+version = "0.1.0"
+dependencies = [
+ "imgproxy-base",
+]
+
+[[package]]
+name = "imgproxy-monitoring-stats"
+version = "0.1.0"
 
 [[package]]
 name = "imgproxy-options"

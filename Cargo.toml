@@ -36,6 +36,9 @@ imgproxy-logger = { path = "crates/logger" }
 imgproxy-memory = { path = "crates/memory" }
 imgproxy-meta = { path = "crates/meta" }
 imgproxy-monitoring = { path = "crates/monitoring" }
+imgproxy-monitoring-defs = { path = "crates/monitoring-defs" }
+imgproxy-monitoring-format = { path = "crates/monitoring-format" }
+imgproxy-monitoring-stats = { path = "crates/monitoring-stats" }
 imgproxy-options = { path = "crates/options" }
 imgproxy-options-parser = { path = "crates/options-parser" }
 imgproxy-privatenet = { path = "crates/privatenet" }
