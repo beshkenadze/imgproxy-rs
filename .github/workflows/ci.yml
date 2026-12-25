@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  # The commit of imgproxy that this repository ports (v4.0.28). The tests of
+  # crates/processing compare with the images that its Go code produces.
+  IMGPROXY_GO_REF: 5fea4fbeaaeb4674fd25f9539d4ee059e1d43ce2
+  IMGPROXY_GO_SRC: ${{ github.workspace }}/.cache/imgproxy-go
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Checkout imgproxy
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          repository: imgproxy/imgproxy
+          ref: ${{ env.IMGPROXY_GO_REF }}
+          path: .cache/imgproxy-go
+          submodules: true
+          persist-credentials: false
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@4d04d5d9486b7bd6fa91e7baf45bbb4f8b9deedd # v4.0.0
+      # Every check runs in the toolchain stage of the Dockerfile: the build
+      # image of imgproxy with its libvips, plus Rust and libclang.
+      - name: Build the toolchain image
+        uses: docker/build-push-action@bcafcacb16a39f128d818304e6c9c0c18556b85f # v7.1.0
+        with:
+          context: .
+          file: ./docker/Dockerfile
+          target: toolchain
+          tags: imgproxy-rs-toolchain
+          load: true
+          cache-from: type=gha,scope=toolchain
+          cache-to: type=gha,scope=toolchain,mode=max
+      - name: Setup cache
+        uses: actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5.0.5
+        with:
+          path: |
+            .cache/toolchain
+            target/toolchain
+          key: toolchain-${{ runner.arch }}-${{ hashFiles('docker/Dockerfile', 'Cargo.lock') }}
+          restore-keys: |
+            toolchain-${{ runner.arch }}-
+      - name: Format
+        run: docker/toolchain-run.sh cargo fmt --all -- --check
+      - name: Lint
+        run: docker/toolchain-run.sh cargo clippy --workspace --all-targets --locked -- -D warnings
+      - name: Generate the Go reference images
+        run: docker/toolchain-run.sh crates/processing/testdata/gen-go-reference.sh
+      - name: Test
+        run: docker/toolchain-run.sh cargo test --workspace --locked

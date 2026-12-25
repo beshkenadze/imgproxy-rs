@@ -1,0 +1,36 @@
+name: On push
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  # A pull request only builds the image, with a token that cannot push.
+  build:
+    if: github.event_name == 'pull_request'
+    needs: [ci]
+    uses: ./.github/workflows/build.yml
+    permissions:
+      contents: read
+
+  # main pushes the image with the tag `edge`.
+  publish:
+    if: github.event_name == 'push'
+    needs: [ci]
+    uses: ./.github/workflows/build.yml
+    permissions:
+      contents: read
+      packages: write
+    with:
+      push: true

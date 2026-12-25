@@ -20,9 +20,13 @@ ROOT="$(cd "$HERE/../../.." && pwd)"
 GO_SRC="${IMGPROXY_GO_SRC:-/Volumes/DATA/imgproxy}"
 OUT="$HERE/go-reference"
 
-source "$ROOT/env.sh"
-# Homebrew builds libvips without the deprecated vips7compat.h header.
-export CGO_CFLAGS="-O2 -g -I$ROOT/bench/shim"
+if [[ "$(uname)" == Darwin ]]; then
+  # The local setup: env.sh keeps the Go caches on /Volumes/DATA, and Homebrew
+  # builds libvips without the deprecated vips7compat.h header. CI runs this
+  # script in the build image of imgproxy, which needs neither.
+  source "$ROOT/env.sh"
+  export CGO_CFLAGS="-O2 -g -I$ROOT/bench/shim"
+fi
 
 rm -rf -- "$OUT"
 mkdir -p "$OUT"

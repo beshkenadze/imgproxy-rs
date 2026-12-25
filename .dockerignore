@@ -1,0 +1,6 @@
+/.agents/
+/.cache/
+/.git/
+/.github/
+/bench/
+/target/

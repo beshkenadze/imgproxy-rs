@@ -1,0 +1,50 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+# One release at a time: two releases share the tags `latest` and `vX.Y`.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  # Keeps a release pull request up to date with the commits on main. Merging
+  # it creates the tag and the GitHub release. The repository setting "Allow
+  # GitHub Actions to create and approve pull requests" must be on.
+  release-please:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
+      sha: ${{ steps.release.outputs.sha }}
+    steps:
+      - name: Release Please
+        id: release
+        uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  # A tag that GITHUB_TOKEN creates starts no workflow, so the images of a
+  # release are built here, in the run that created it, from the tagged commit:
+  # it is not the commit of this run when an earlier run failed.
+  publish:
+    needs: [release-please]
+    if: needs.release-please.outputs.release_created == 'true'
+    uses: ./.github/workflows/build.yml
+    permissions:
+      contents: read
+      packages: write
+    with:
+      push: true
+      version: ${{ needs.release-please.outputs.tag_name }}
+      ref: ${{ needs.release-please.outputs.sha }}
