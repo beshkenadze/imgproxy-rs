@@ -44,6 +44,7 @@ These checks compared the port with the Go code:
   The Rust tests compare their output with these images.
 - A differential test sent 825 HTTP requests to the Go binary and to the Rust binary on macOS arm64.
   It compared the status, the headers and the body.
+  It ignored four headers that change with each request: `Date`, `Expires`, `Server-Timing` and `X-Request-ID`.
   824 responses were the same, byte for byte.
   One response had IPTC records in a different sequence (see [Known differences](#known-differences)).
 - A second test compared the exit code and the output of 134 command lines. It found no difference.
@@ -63,9 +64,9 @@ The error message gives the name of the variable.
 
 - New Relic (`IMGPROXY_NEW_RELIC_KEY`).
 - pprof (`IMGPROXY_PPROF_BIND`).
-- Datadog: runtime metrics, sampling rules, client statistics, partial flush, debug mode and OTLP export.
+- Datadog, when `IMGPROXY_DATADOG_ENABLE` is on: runtime metrics, sampling rules, client statistics, partial flush, debug mode, OTLP export and AWS Lambda.
   The file `crates/monitoring-datadog/src/settings.rs` has the full list of variables.
-- OpenTelemetry: `OTEL_METRIC_EXPORT_MAX_BATCH_SIZE` and the `OTEL_GO_X_*` variables.
+- OpenTelemetry, when `IMGPROXY_OPEN_TELEMETRY_ENABLE` is on: `OTEL_METRIC_EXPORT_MAX_BATCH_SIZE` and the `OTEL_GO_X_*` variables.
 - Google Cloud Storage: credentials of the types `external_account_authorized_user` and `gdch_service_account`.
 - Azure Blob Storage: login with a client certificate, with a user name and password, or with Azure PowerShell.
 
